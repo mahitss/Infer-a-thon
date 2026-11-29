@@ -1,0 +1,23 @@
+{
+  "baseline_exit": 0,
+  "baseline_output": "PASS C00 valid state passes | \nPASS C01 duplicate content under new source id rejected | \nPASS C02 cross-candidate attribution rejected | \nPASS C03 legitimate derived association passes | \nCANARY_PASS 4/4",
+  "total": 2,
+  "detected": 2,
+  "survived": [],
+  "mutants": [
+    {
+      "mutation": "M1_duplicate_content_detection_removed",
+      "detected": true,
+      "exit": 1,
+      "output": "PASS C00 valid state passes | \nFAIL C01 duplicate content under new source id rejected | \nPASS C02 cross-candidate attribution rejected | \nPASS C03 legitimate derived association passes | \nCANARY_PASS 3/4",
+      "error": ""
+    },
+    {
+      "mutation": "M2_source_attribution_removed",
+      "detected": true,
+      "exit": 1,
+      "output": "PASS C00 valid state passes | \nPASS C01 duplicate content under new source id rejected | \nFAIL C02 cross-candidate attribution rejected | \nPASS C03 legitimate derived association passes | \nCANARY_PASS 3/4",
+      "error": ""
+    }
+  ]
+}

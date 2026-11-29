@@ -1,0 +1,523 @@
+{
+  "audit_mission": "M001-TEAM-016 independent regression auditor",
+  "independence_statement": "All results re-executed from V2_5 sources; no V2_5 report was used as evidence. Writing harnesses executed from a disposable copy. V2_5 opened read-only.",
+  "environment": {
+    "python_executable": "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "python_version": "3.13.5",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "path_tokens": {
+      "<V25_ROOT>": "V2_5 engine root (personal path redacted)",
+      "<AUDIT_ROOT>": "FINAL_AUDIT workspace (personal path redacted)"
+    },
+    "cwd_labels": {
+      "V25_ROOT": "V2_5 engine root (read-only)",
+      "AUDIT_DISPOSABLE": "FINAL_AUDIT/analysis/disposable_v25 (writable copy)",
+      "AUDIT_ROOT": "FINAL_AUDIT workspace root (read-only here)"
+    }
+  },
+  "executions": {
+    "regression_129": {
+      "command": "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s tests/regression -p test_*.py -v",
+      "cwd_label": "V25_ROOT",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stdout_line_count": 0,
+      "stderr": "test_current_exit_one (test_cli.CLI.test_current_exit_one) ... ok\ntest_determinism_two_directories (test_cli.CLI.test_determinism_two_directories) ... ok\ntest_json_only_machine_readable (test_cli.CLI.test_json_only_machine_readable) ... ok\ntest_safe_input_errors_no_traceback (test_cli.CLI.test_safe_input_errors_no_traceback) ... ok\ntest_valid_four_exit_zero (test_cli.CLI.test_valid_four_exit_zero) ... ok\ntest_01_multi_role_without_po_combination_approval (test_explicit_scenarios.ExplicitScenarios.test_01_multi_role_without_po_combination_approval) ... ok\ntest_02_approval_for_different_combination (test_explicit_scenarios.ExplicitScenarios.test_02_approval_for_different_combination) ... ok\ntest_03_proposed_treated_as_appointed (test_explicit_scenarios.ExplicitScenarios.test_03_proposed_treated_as_appointed) ... ok\ntest_04_accepted_conversation_not_formal (test_explicit_scenarios.ExplicitScenarios.test_04_accepted_conversation_not_formal) ... ok\ntest_05_boolean_evidence_without_reference (test_explicit_scenarios.ExplicitScenarios.test_05_boolean_evidence_without_reference) ... ok\ntest_06_forged_evidence_identifier (test_explicit_scenarios.ExplicitScenarios.test_06_forged_evidence_identifier) ... ok\ntest_07_duplicate_candidate_identities (test_explicit_scenarios.ExplicitScenarios.test_07_duplicate_candidate_identities) ... ok\ntest_08_unknown_candidate_identity (test_explicit_scenarios.ExplicitScenarios.test_08_unknown_candidate_identity) ... ok\ntest_09_formally_appointed_with_missing_formal_approval (test_explicit_scenarios.ExplicitScenarios.test_09_formally_appointed_with_missing_formal_approval) ... ok\ntest_10_empty_approval_basis (test_explicit_scenarios.ExplicitScenarios.test_10_empty_approval_basis) ... ok\ntest_11_discouraged_combination_without_po_review (test_explicit_scenarios.ExplicitScenarios.test_11_discouraged_combination_without_po_review) ... ok\ntest_12_missing_timestamps (test_explicit_scenarios.ExplicitScenarios.test_12_missing_timestamps) ... ok\ntest_13_duplicate_json_keys (test_explicit_scenarios.ExplicitScenarios.test_13_duplicate_json_keys) ... ok\ntest_14_unapproved_topology_not_stage_b_ready (test_explicit_scenarios.ExplicitScenarios.test_14_unapproved_topology_not_stage_b_ready) ... ok\ntest_15_rejected_candidate_not_active (test_explicit_scenarios.ExplicitScenarios.test_15_rejected_candidate_not_active) ... ok\ntest_16_missing_onboarding (test_explicit_scenarios.ExplicitScenarios.test_16_missing_onboarding) ... ok\ntest_17_malformed_json (test_explicit_scenarios.ExplicitScenarios.test_17_malformed_json) ... ok\ntest_18_invalid_utf8 (test_explicit_scenarios.ExplicitScenarios.test_18_invalid_utf8) ... ok\ntest_19_missing_state_file (test_explicit_scenarios.ExplicitScenarios.test_19_missing_state_file) ... ok\ntest_20_no_authorization_from_passing_topology (test_explicit_scenarios.ExplicitScenarios.test_20_no_authorization_from_passing_topology) ... ok\ntest_01_other_candidate_appointment (test_v23_findings.D01Identity.test_01_other_candidate_appointment) ... ok\ntest_02_acceptance_other_candidate (test_v23_findings.D01Identity.test_02_acceptance_other_candidate) ... ok\ntest_03_formal_evidence_other_appointment (test_v23_findings.D01Identity.test_03_formal_evidence_other_appointment) ... ok\ntest_04_po_evidence_other_appointment (test_v23_findings.D01Identity.test_04_po_evidence_other_appointment) ... ok\ntest_05_stale_candidate (test_v23_findings.D01Identity.test_05_stale_candidate) ... ok\ntest_06_duplicate_candidate (test_v23_findings.D01Identity.test_06_duplicate_candidate) ... ok\ntest_07_conflicting_identity (test_v23_findings.D01Identity.test_07_conflicting_identity) ... ok\ntest_08_valid_multirole (test_v23_findings.D01Identity.test_08_valid_multirole) ... ok\ntest_09_noncontent_only_rejected (test_v23_findings.D02Unicode.test_09_noncontent_only_rejected) ... ok\ntest_10_meaningful_unicode_preserved (test_v23_findings.D02Unicode.test_10_meaningful_unicode_preserved) ... ok\ntest_11_rationale_unicode (test_v23_findings.D02Unicode.test_11_rationale_unicode) ... ok\ntest_12_reference_collision_not_normalized (test_v23_findings.D02Unicode.test_12_reference_collision_not_normalized) ... ok\ntest_13_duplicate_changed_role (test_v23_findings.D03Signature.test_13_duplicate_changed_role) ... ok\ntest_14_invalid_role_values (test_v23_findings.D03Signature.test_14_invalid_role_values) ... ok\ntest_15_contradictory_role (test_v23_findings.D03Signature.test_15_contradictory_role) ... ok\ntest_16_different_provenance (test_v23_findings.D03Signature.test_16_different_provenance) ... ok\ntest_17_valid_evidence (test_v23_findings.D03Signature.test_17_valid_evidence) ... ok\ntest_01_stale_hash (test_v24_residuals.V24Residuals.test_01_stale_hash) ... ok\ntest_02_copied_hash (test_v24_residuals.V24Residuals.test_02_copied_hash) ... ok\ntest_03_source_content_changed (test_v24_residuals.V24Residuals.test_03_source_content_changed) ... ok\ntest_04_source_substitution (test_v24_residuals.V24Residuals.test_04_source_substitution) ... ok\ntest_05_unknown_source (test_v24_residuals.V24Residuals.test_05_unknown_source) ... ok\ntest_06_valid_source (test_v24_residuals.V24Residuals.test_06_valid_source) ... ok\ntest_07_acquired_before_authored (test_v24_residuals.V24Residuals.test_07_acquired_before_authored) ... ok\ntest_08_recorded_before_acquired (test_v24_residuals.V24Residuals.test_08_recorded_before_acquired) ... ok\ntest_09_missing_timestamps (test_v24_residuals.V24Residuals.test_09_missing_timestamps) ... ok\ntest_10_naive_timestamp (test_v24_residuals.V24Residuals.test_10_naive_timestamp) ... ok\ntest_11_equivalent_offsets (test_v24_residuals.V24Residuals.test_11_equivalent_offsets) ... ok\ntest_12_timestamp_mismatch (test_v24_residuals.V24Residuals.test_12_timestamp_mismatch) ... ok\ntest_13_combination_before_acquisition (test_v24_residuals.V24Residuals.test_13_combination_before_acquisition) ... ok\ntest_14_nfc_nfd_collision (test_v24_residuals.V24Residuals.test_14_nfc_nfd_collision) ... ok\ntest_15_case_and_compatibility_collisions (test_v24_residuals.V24Residuals.test_15_case_and_compatibility_collisions) ... ok\ntest_16_valid_international_and_unresolved_confusable (test_v24_residuals.V24Residuals.test_16_valid_international_and_unresolved_confusable) ... ok\ntest_17_valid_alias (test_v24_residuals.V24Residuals.test_17_valid_alias) ... ok\ntest_18_conflicting_alias (test_v24_residuals.V24Residuals.test_18_conflicting_alias) ... ok\ntest_19_unverified_alias (test_v24_residuals.V24Residuals.test_19_unverified_alias) ... ok\ntest_20_alias_split_requires_approval (test_v24_residuals.V24Residuals.test_20_alias_split_requires_approval) ... ok\ntest_21_unknown_alias (test_v24_residuals.V24Residuals.test_21_unknown_alias) ... ok\ntest_22_glyphless_fillers (test_v24_residuals.V24Residuals.test_22_glyphless_fillers) ... ok\ntest_23_meaningful_hangul_and_mixed (test_v24_residuals.V24Residuals.test_23_meaningful_hangul_and_mixed) ... ok\ntest_24_filler_contact (test_v24_residuals.V24Residuals.test_24_filler_contact) ... ok\ntest_25_clone_relabelled (test_v24_residuals.V24Residuals.test_25_clone_relabelled) ... ok\ntest_26_explicit_derivation (test_v24_residuals.V24Residuals.test_26_explicit_derivation) ... ok\ntest_27_different_source (test_v24_residuals.V24Residuals.test_27_different_source) ... ok\ntest_01_same_bytes_new_source_same_candidate (test_v25_clone.V25Clone.test_01_same_bytes_new_source_same_candidate) ... ok\ntest_02_same_bytes_new_source_other_candidate (test_v25_clone.V25Clone.test_02_same_bytes_new_source_other_candidate) ... ok\ntest_03_changed_subject (test_v25_clone.V25Clone.test_03_changed_subject) ... ok\ntest_04_changed_appointment (test_v25_clone.V25Clone.test_04_changed_appointment) ... ok\ntest_05_changed_role (test_v25_clone.V25Clone.test_05_changed_role) ... ok\ntest_06_modified_acquisition_metadata (test_v25_clone.V25Clone.test_06_modified_acquisition_metadata) ... ok\ntest_07_modified_recording_metadata (test_v25_clone.V25Clone.test_07_modified_recording_metadata) ... ok\ntest_08_different_provenance (test_v25_clone.V25Clone.test_08_different_provenance) ... ok\ntest_09_legitimate_derived_association (test_v25_clone.V25Clone.test_09_legitimate_derived_association) ... ok\ntest_10_unapproved_shared_source (test_v25_clone.V25Clone.test_10_unapproved_shared_source) ... ok\ntest_11_stale_digest (test_v25_clone.V25Clone.test_11_stale_digest) ... ok\ntest_12_incorrect_declared_digest (test_v25_clone.V25Clone.test_12_incorrect_declared_digest) ... ok\ntest_13_modified_source_bytes (test_v25_clone.V25Clone.test_13_modified_source_bytes) ... ok\ntest_14_concurrency_not_supported (test_v25_clone.V25Clone.test_14_concurrency_not_supported) ... ok\ntest_15_evidence_clone_new_id (test_v25_clone.V25Clone.test_15_evidence_clone_new_id) ... ok\ntest_16_unverified_parent (test_v25_clone.V25Clone.test_16_unverified_parent) ... ok\ntest_17_missing_canonical_source (test_v25_clone.V25Clone.test_17_missing_canonical_source) ... ok\ntest_18_cyclic_lineage (test_v25_clone.V25Clone.test_18_cyclic_lineage) ... ok\ntest_19_determinism (test_v25_clone.V25Clone.test_19_determinism) ... ok\ntest_01_empty_approval_basis (test_v2_1_high_findings.V21HighFindings.test_01_empty_approval_basis) ... ok\ntest_02_ascii_whitespace_approval_basis (test_v2_1_high_findings.V21HighFindings.test_02_ascii_whitespace_approval_basis) ... ok\ntest_03_unicode_whitespace_approval_basis (test_v2_1_high_findings.V21HighFindings.test_03_unicode_whitespace_approval_basis) ... ok\ntest_04_missing_approval_basis (test_v2_1_high_findings.V21HighFindings.test_04_missing_approval_basis) ... ok\ntest_05_null_approval_basis (test_v2_1_high_findings.V21HighFindings.test_05_null_approval_basis) ... ok\ntest_06_non_string_approval_basis (test_v2_1_high_findings.V21HighFindings.test_06_non_string_approval_basis) ... ok\ntest_07_empty_rationale (test_v2_1_high_findings.V21HighFindings.test_07_empty_rationale) ... ok\ntest_08_whitespace_only_rationale (test_v2_1_high_findings.V21HighFindings.test_08_whitespace_only_rationale) ... ok\ntest_09_unicode_whitespace_rationale (test_v2_1_high_findings.V21HighFindings.test_09_unicode_whitespace_rationale) ... ok\ntest_10_missing_rationale (test_v2_1_high_findings.V21HighFindings.test_10_missing_rationale) ... ok\ntest_11_acceptance_evidence_wrong_role (test_v2_1_high_findings.V21HighFindings.test_11_acceptance_evidence_wrong_role) ... ok\ntest_12_acceptance_evidence_wrong_candidate (test_v2_1_high_findings.V21HighFindings.test_12_acceptance_evidence_wrong_candidate) ... ok\ntest_13_acceptance_evidence_another_appointment (test_v2_1_high_findings.V21HighFindings.test_13_acceptance_evidence_another_appointment) ... ok\ntest_14_reused_acceptance_subject_mismatch (test_v2_1_high_findings.V21HighFindings.test_14_reused_acceptance_subject_mismatch) ... ok\ntest_15_unverified_acceptance_evidence (test_v2_1_high_findings.V21HighFindings.test_15_unverified_acceptance_evidence) ... ok\ntest_16_revoked_acceptance_evidence (test_v2_1_high_findings.V21HighFindings.test_16_revoked_acceptance_evidence) ... ok\ntest_17_missing_acceptance_evidence (test_v2_1_high_findings.V21HighFindings.test_17_missing_acceptance_evidence) ... ok\ntest_18_invalid_schema_structure (test_v2_1_high_findings.V21HighFindings.test_18_invalid_schema_structure) ... ok\ntest_19_unresolvable_schema_reference (test_v2_1_high_findings.V21HighFindings.test_19_unresolvable_schema_reference) ... ok\ntest_20_assignment_blocked_after_schema_failure (test_v2_1_high_findings.V21HighFindings.test_20_assignment_blocked_after_schema_failure) ... ok\ntest_21_stable_cli_errors_without_tracebacks (test_v2_1_high_findings.V21HighFindings.test_21_stable_cli_errors_without_tracebacks) ... ok\ntest_22_valid_matching_evidence_passes (test_v2_1_high_findings.V21HighFindings.test_22_valid_matching_evidence_passes) ... ok\ntest_01_invisible_basis_chars (test_v2_2_blockers.V22Blockers.test_01_invisible_basis_chars) ... ok\ntest_02_invisible_rationale_chars (test_v2_2_blockers.V22Blockers.test_02_invisible_rationale_chars) ... ok\ntest_03_mixed_whitespace_invisible (test_v2_2_blockers.V22Blockers.test_03_mixed_whitespace_invisible) ... ok\ntest_04_ascii_and_unicode_whitespace (test_v2_2_blockers.V22Blockers.test_04_ascii_and_unicode_whitespace) ... ok\ntest_05_meaningful_unicode_content (test_v2_2_blockers.V22Blockers.test_05_meaningful_unicode_content) ... ok\ntest_06_non_string_and_null (test_v2_2_blockers.V22Blockers.test_06_non_string_and_null) ... ok\ntest_07_no_fabrication (test_v2_2_blockers.V22Blockers.test_07_no_fabrication) ... ok\ntest_08_escalation_contact (test_v2_2_blockers.V22Blockers.test_08_escalation_contact) ... ok\ntest_09_duplicate_evidence (test_v2_2_blockers.V22Blockers.test_09_duplicate_evidence) ... ok\ntest_10_combination_before_acceptance (test_v2_2_blockers.V22Blockers.test_10_combination_before_acceptance) ... ok\ntest_11_valid_ordering_still_passes (test_v2_2_blockers.V22Blockers.test_11_valid_ordering_still_passes) ... ok\ntest_12_whitespace_candidate_reference (test_v2_2_blockers.V22Blockers.test_12_whitespace_candidate_reference) ... ok\ntest_13_deterministic_repeated_execution (test_v2_2_blockers.V22Blockers.test_13_deterministic_repeated_execution) ... ok\ntest_current_state_remains_blocked (test_v2_regression.Regression.test_current_state_remains_blocked) ... ok\ntest_discouraged_with_exact_approval_passes (test_v2_regression.Regression.test_discouraged_with_exact_approval_passes) ... ok\ntest_hard_incompatibility_not_overridable (test_v2_regression.Regression.test_hard_incompatibility_not_overridable) ... ok\ntest_naive_timestamp_rejected (test_v2_regression.Regression.test_naive_timestamp_rejected) ... ok\ntest_separate_dimensions_present (test_v2_regression.Regression.test_separate_dimensions_present) ... ok\ntest_valid_four_five_six_stage_b_ready (test_v2_regression.Regression.test_valid_four_five_six_stage_b_ready) ... ok\n\n----------------------------------------------------------------------\nRan 129 tests in 31.461s\n\nOK\n",
+      "stderr_tail": "test_17_missing_acceptance_evidence (test_v2_1_high_findings.V21HighFindings.test_17_missing_acceptance_evidence) ... ok\ntest_18_invalid_schema_structure (test_v2_1_high_findings.V21HighFindings.test_18_invalid_schema_structure) ... ok\ntest_19_unresolvable_schema_reference (test_v2_1_high_findings.V21HighFindings.test_19_unresolvable_schema_reference) ... ok\ntest_20_assignment_blocked_after_schema_failure (test_v2_1_high_findings.V21HighFindings.test_20_assignment_blocked_after_schema_failure) ... ok\ntest_21_stable_cli_errors_without_tracebacks (test_v2_1_high_findings.V21HighFindings.test_21_stable_cli_errors_without_tracebacks) ... ok\ntest_22_valid_matching_evidence_passes (test_v2_1_high_findings.V21HighFindings.test_22_valid_matching_evidence_passes) ... ok\ntest_01_invisible_basis_chars (test_v2_2_blockers.V22Blockers.test_01_invisible_basis_chars) ... ok\ntest_02_invisible_rationale_chars (test_v2_2_blockers.V22Blockers.test_02_invisible_rationale_chars) ... ok\ntest_03_mixed_whitespace_invisible (test_v2_2_blockers.V22Blockers.test_03_mixed_whitespace_invisible) ... ok\ntest_04_ascii_and_unicode_whitespace (test_v2_2_blockers.V22Blockers.test_04_ascii_and_unicode_whitespace) ... ok\ntest_05_meaningful_unicode_content (test_v2_2_blockers.V22Blockers.test_05_meaningful_unicode_content) ... ok\ntest_06_non_string_and_null (test_v2_2_blockers.V22Blockers.test_06_non_string_and_null) ... ok\ntest_07_no_fabrication (test_v2_2_blockers.V22Blockers.test_07_no_fabrication) ... ok\ntest_08_escalation_contact (test_v2_2_blockers.V22Blockers.test_08_escalation_contact) ... ok\ntest_09_duplicate_evidence (test_v2_2_blockers.V22Blockers.test_09_duplicate_evidence) ... ok\ntest_10_combination_before_acceptance (test_v2_2_blockers.V22Blockers.test_10_combination_before_acceptance) ... ok\ntest_11_valid_ordering_still_passes (test_v2_2_blockers.V22Blockers.test_11_valid_ordering_still_passes) ... ok\ntest_12_whitespace_candidate_reference (test_v2_2_blockers.V22Blockers.test_12_whitespace_candidate_reference) ... ok\ntest_13_deterministic_repeated_execution (test_v2_2_blockers.V22Blockers.test_13_deterministic_repeated_execution) ... ok\ntest_current_state_remains_blocked (test_v2_regression.Regression.test_current_state_remains_blocked) ... ok\ntest_discouraged_with_exact_approval_passes (test_v2_regression.Regression.test_discouraged_with_exact_approval_passes) ... ok\ntest_hard_incompatibility_not_overridable (test_v2_regression.Regression.test_hard_incompatibility_not_overridable) ... ok\ntest_naive_timestamp_rejected (test_v2_regression.Regression.test_naive_timestamp_rejected) ... ok\ntest_separate_dimensions_present (test_v2_regression.Regression.test_separate_dimensions_present) ... ok\ntest_valid_four_five_six_stage_b_ready (test_v2_regression.Regression.test_valid_four_five_six_stage_b_ready) ... ok\n\n----------------------------------------------------------------------\nRan 129 tests in 31.461s\n\nOK",
+      "counts": {
+        "executed": 129,
+        "passed": 129,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "expected_failure": 0,
+        "unexpected_success": 0,
+        "inconclusive": 0,
+        "summary_lines": [
+          "Ran 129 tests in 31.461s",
+          "OK"
+        ],
+        "passed_strict": 129
+      }
+    },
+    "adversarial_24": {
+      "command": "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s tests/adversarial -p test_*.py -v",
+      "cwd_label": "V25_ROOT",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stdout_line_count": 0,
+      "stderr": "test_adv01_hard_moderator_analyst (test_audit_regression.AuditRegression.test_adv01_hard_moderator_analyst) ... ok\ntest_adv02_hard_moderator_custodian (test_audit_regression.AuditRegression.test_adv02_hard_moderator_custodian) ... ok\ntest_adv03_discouraged_ro_moderator (test_audit_regression.AuditRegression.test_adv03_discouraged_ro_moderator) ... ok\ntest_adv04_discouraged_custodian_analyst (test_audit_regression.AuditRegression.test_adv04_discouraged_custodian_analyst) ... ok\ntest_adv05_boolean_evidence_without_reference (test_audit_regression.AuditRegression.test_adv05_boolean_evidence_without_reference) ... ok\ntest_adv06_forged_evidence_reference (test_audit_regression.AuditRegression.test_adv06_forged_evidence_reference) ... ok\ntest_adv07_duplicate_candidate_identity (test_audit_regression.AuditRegression.test_adv07_duplicate_candidate_identity) ... ok\ntest_adv08_unknown_candidate_identity (test_audit_regression.AuditRegression.test_adv08_unknown_candidate_identity) ... ok\ntest_adv09_proposed_not_appointed (test_audit_regression.AuditRegression.test_adv09_proposed_not_appointed) ... ok\ntest_adv10_accepted_conversation_not_formal (test_audit_regression.AuditRegression.test_adv10_accepted_conversation_not_formal) ... ok\ntest_adv11_formal_state_formal_false (test_audit_regression.AuditRegression.test_adv11_formal_state_formal_false) ... ok\ntest_adv12_empty_approval_basis (test_audit_regression.AuditRegression.test_adv12_empty_approval_basis) ... ok\ntest_adv13_discouraged_without_review (test_audit_regression.AuditRegression.test_adv13_discouraged_without_review) ... ok\ntest_adv14_missing_timestamps (test_audit_regression.AuditRegression.test_adv14_missing_timestamps) ... ok\ntest_adv15_duplicate_json_keys (test_audit_regression.AuditRegression.test_adv15_duplicate_json_keys) ... ok\ntest_adv16_topology_unapproved_blocks_stage_b (test_audit_regression.AuditRegression.test_adv16_topology_unapproved_blocks_stage_b) ... ok\ntest_adv17_rejected_candidate_not_active (test_audit_regression.AuditRegression.test_adv17_rejected_candidate_not_active) ... ok\ntest_adv18_missing_onboarding (test_audit_regression.AuditRegression.test_adv18_missing_onboarding) ... ok\ntest_adv19_malformed_json (test_audit_regression.AuditRegression.test_adv19_malformed_json) ... ok\ntest_adv20_invalid_utf8 (test_audit_regression.AuditRegression.test_adv20_invalid_utf8) ... ok\ntest_adv21_missing_file (test_audit_regression.AuditRegression.test_adv21_missing_file) ... ok\ntest_adv22_no_authorization_inference (test_audit_regression.AuditRegression.test_adv22_no_authorization_inference) ... ok\ntest_adv23_different_combination_approval (test_audit_regression.AuditRegression.test_adv23_different_combination_approval) ... ok\ntest_adv24_deterministic (test_audit_regression.AuditRegression.test_adv24_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 1.256s\n\nOK\n",
+      "stderr_tail": "test_adv01_hard_moderator_analyst (test_audit_regression.AuditRegression.test_adv01_hard_moderator_analyst) ... ok\ntest_adv02_hard_moderator_custodian (test_audit_regression.AuditRegression.test_adv02_hard_moderator_custodian) ... ok\ntest_adv03_discouraged_ro_moderator (test_audit_regression.AuditRegression.test_adv03_discouraged_ro_moderator) ... ok\ntest_adv04_discouraged_custodian_analyst (test_audit_regression.AuditRegression.test_adv04_discouraged_custodian_analyst) ... ok\ntest_adv05_boolean_evidence_without_reference (test_audit_regression.AuditRegression.test_adv05_boolean_evidence_without_reference) ... ok\ntest_adv06_forged_evidence_reference (test_audit_regression.AuditRegression.test_adv06_forged_evidence_reference) ... ok\ntest_adv07_duplicate_candidate_identity (test_audit_regression.AuditRegression.test_adv07_duplicate_candidate_identity) ... ok\ntest_adv08_unknown_candidate_identity (test_audit_regression.AuditRegression.test_adv08_unknown_candidate_identity) ... ok\ntest_adv09_proposed_not_appointed (test_audit_regression.AuditRegression.test_adv09_proposed_not_appointed) ... ok\ntest_adv10_accepted_conversation_not_formal (test_audit_regression.AuditRegression.test_adv10_accepted_conversation_not_formal) ... ok\ntest_adv11_formal_state_formal_false (test_audit_regression.AuditRegression.test_adv11_formal_state_formal_false) ... ok\ntest_adv12_empty_approval_basis (test_audit_regression.AuditRegression.test_adv12_empty_approval_basis) ... ok\ntest_adv13_discouraged_without_review (test_audit_regression.AuditRegression.test_adv13_discouraged_without_review) ... ok\ntest_adv14_missing_timestamps (test_audit_regression.AuditRegression.test_adv14_missing_timestamps) ... ok\ntest_adv15_duplicate_json_keys (test_audit_regression.AuditRegression.test_adv15_duplicate_json_keys) ... ok\ntest_adv16_topology_unapproved_blocks_stage_b (test_audit_regression.AuditRegression.test_adv16_topology_unapproved_blocks_stage_b) ... ok\ntest_adv17_rejected_candidate_not_active (test_audit_regression.AuditRegression.test_adv17_rejected_candidate_not_active) ... ok\ntest_adv18_missing_onboarding (test_audit_regression.AuditRegression.test_adv18_missing_onboarding) ... ok\ntest_adv19_malformed_json (test_audit_regression.AuditRegression.test_adv19_malformed_json) ... ok\ntest_adv20_invalid_utf8 (test_audit_regression.AuditRegression.test_adv20_invalid_utf8) ... ok\ntest_adv21_missing_file (test_audit_regression.AuditRegression.test_adv21_missing_file) ... ok\ntest_adv22_no_authorization_inference (test_audit_regression.AuditRegression.test_adv22_no_authorization_inference) ... ok\ntest_adv23_different_combination_approval (test_audit_regression.AuditRegression.test_adv23_different_combination_approval) ... ok\ntest_adv24_deterministic (test_audit_regression.AuditRegression.test_adv24_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 1.256s\n\nOK",
+      "counts": {
+        "executed": 24,
+        "passed": 24,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "expected_failure": 0,
+        "unexpected_success": 0,
+        "inconclusive": 0,
+        "summary_lines": [
+          "Ran 24 tests in 1.256s",
+          "OK"
+        ],
+        "passed_strict": 24
+      }
+    },
+    "new_d05_01_v25_clone": {
+      "command": "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m unittest discover -s tests/regression -p test_v25_clone.py -v",
+      "cwd_label": "V25_ROOT",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stdout_line_count": 0,
+      "stderr": "test_01_same_bytes_new_source_same_candidate (test_v25_clone.V25Clone.test_01_same_bytes_new_source_same_candidate) ... ok\ntest_02_same_bytes_new_source_other_candidate (test_v25_clone.V25Clone.test_02_same_bytes_new_source_other_candidate) ... ok\ntest_03_changed_subject (test_v25_clone.V25Clone.test_03_changed_subject) ... ok\ntest_04_changed_appointment (test_v25_clone.V25Clone.test_04_changed_appointment) ... ok\ntest_05_changed_role (test_v25_clone.V25Clone.test_05_changed_role) ... ok\ntest_06_modified_acquisition_metadata (test_v25_clone.V25Clone.test_06_modified_acquisition_metadata) ... ok\ntest_07_modified_recording_metadata (test_v25_clone.V25Clone.test_07_modified_recording_metadata) ... ok\ntest_08_different_provenance (test_v25_clone.V25Clone.test_08_different_provenance) ... ok\ntest_09_legitimate_derived_association (test_v25_clone.V25Clone.test_09_legitimate_derived_association) ... ok\ntest_10_unapproved_shared_source (test_v25_clone.V25Clone.test_10_unapproved_shared_source) ... ok\ntest_11_stale_digest (test_v25_clone.V25Clone.test_11_stale_digest) ... ok\ntest_12_incorrect_declared_digest (test_v25_clone.V25Clone.test_12_incorrect_declared_digest) ... ok\ntest_13_modified_source_bytes (test_v25_clone.V25Clone.test_13_modified_source_bytes) ... ok\ntest_14_concurrency_not_supported (test_v25_clone.V25Clone.test_14_concurrency_not_supported) ... ok\ntest_15_evidence_clone_new_id (test_v25_clone.V25Clone.test_15_evidence_clone_new_id) ... ok\ntest_16_unverified_parent (test_v25_clone.V25Clone.test_16_unverified_parent) ... ok\ntest_17_missing_canonical_source (test_v25_clone.V25Clone.test_17_missing_canonical_source) ... ok\ntest_18_cyclic_lineage (test_v25_clone.V25Clone.test_18_cyclic_lineage) ... ok\ntest_19_determinism (test_v25_clone.V25Clone.test_19_determinism) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 1.014s\n\nOK\n",
+      "stderr_tail": "test_01_same_bytes_new_source_same_candidate (test_v25_clone.V25Clone.test_01_same_bytes_new_source_same_candidate) ... ok\ntest_02_same_bytes_new_source_other_candidate (test_v25_clone.V25Clone.test_02_same_bytes_new_source_other_candidate) ... ok\ntest_03_changed_subject (test_v25_clone.V25Clone.test_03_changed_subject) ... ok\ntest_04_changed_appointment (test_v25_clone.V25Clone.test_04_changed_appointment) ... ok\ntest_05_changed_role (test_v25_clone.V25Clone.test_05_changed_role) ... ok\ntest_06_modified_acquisition_metadata (test_v25_clone.V25Clone.test_06_modified_acquisition_metadata) ... ok\ntest_07_modified_recording_metadata (test_v25_clone.V25Clone.test_07_modified_recording_metadata) ... ok\ntest_08_different_provenance (test_v25_clone.V25Clone.test_08_different_provenance) ... ok\ntest_09_legitimate_derived_association (test_v25_clone.V25Clone.test_09_legitimate_derived_association) ... ok\ntest_10_unapproved_shared_source (test_v25_clone.V25Clone.test_10_unapproved_shared_source) ... ok\ntest_11_stale_digest (test_v25_clone.V25Clone.test_11_stale_digest) ... ok\ntest_12_incorrect_declared_digest (test_v25_clone.V25Clone.test_12_incorrect_declared_digest) ... ok\ntest_13_modified_source_bytes (test_v25_clone.V25Clone.test_13_modified_source_bytes) ... ok\ntest_14_concurrency_not_supported (test_v25_clone.V25Clone.test_14_concurrency_not_supported) ... ok\ntest_15_evidence_clone_new_id (test_v25_clone.V25Clone.test_15_evidence_clone_new_id) ... ok\ntest_16_unverified_parent (test_v25_clone.V25Clone.test_16_unverified_parent) ... ok\ntest_17_missing_canonical_source (test_v25_clone.V25Clone.test_17_missing_canonical_source) ... ok\ntest_18_cyclic_lineage (test_v25_clone.V25Clone.test_18_cyclic_lineage) ... ok\ntest_19_determinism (test_v25_clone.V25Clone.test_19_determinism) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 1.014s\n\nOK",
+      "counts": {
+        "executed": 19,
+        "passed": 19,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "expected_failure": 0,
+        "unexpected_success": 0,
+        "inconclusive": 0,
+        "summary_lines": [
+          "Ran 19 tests in 1.014s",
+          "OK"
+        ],
+        "passed_strict": 19
+      }
+    },
+    "independent_50": {
+      "command": "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/independent/independent_adversarial_v21.py",
+      "cwd_label": "AUDIT_DISPOSABLE",
+      "exit_code": 0,
+      "stdout_tail": "TOTAL 50 SECURE 47 DEFECT 3\nDEFECT COMB-03 Approval roles duplicated within the same record | observed: []\nDEFECT COMB-12 One valid approval reused for an unrelated second candidate combination | observed: []\nDEFECT ST-02 Formal appointment references obsolete acceptance timestamp | observed: []\nwrote <AUDIT_ROOT>\\analysis\\disposable_v25\\tests\\results\\independent_adversarial_results.json",
+      "stdout_line_count": 5,
+      "stderr": "",
+      "stderr_tail": "",
+      "counts": {
+        "executed": 50,
+        "passed_secure": 47,
+        "failed_defect": 3,
+        "skipped": 0,
+        "inconclusive": 0,
+        "engine_root_read": "<V25_ROOT>",
+        "case_ids": [
+          "COMB-01",
+          "COMB-02",
+          "COMB-03",
+          "COMB-04",
+          "COMB-05",
+          "COMB-06",
+          "COMB-07",
+          "COMB-08",
+          "COMB-09",
+          "COMB-10",
+          "COMB-11",
+          "COMB-12",
+          "EVID-01",
+          "EVID-02",
+          "EVID-03",
+          "EVID-04",
+          "EVID-05",
+          "EVID-06",
+          "EVID-07",
+          "EVID-08",
+          "EVID-09",
+          "EVID-10",
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04",
+          "ST-05",
+          "ST-06",
+          "ST-07",
+          "ST-08",
+          "ST-09",
+          "ST-10",
+          "ID-01",
+          "ID-02",
+          "ID-03",
+          "ID-04",
+          "ID-05",
+          "ID-06",
+          "ID-07",
+          "POL-01",
+          "POL-02",
+          "POL-03",
+          "POL-04",
+          "POL-05",
+          "POL-06",
+          "POL-07",
+          "AUTH-01",
+          "AUTH-02",
+          "AUTH-03",
+          "DIM-01"
+        ],
+        "defect_ids": [
+          "COMB-03",
+          "COMB-12",
+          "ST-02"
+        ]
+      }
+    },
+    "refined_14": {
+      "command": "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe tests/independent/refined_cases_v21.py",
+      "cwd_label": "AUDIT_DISPOSABLE",
+      "exit_code": 0,
+      "stdout_tail": "DIM-02_unknown_evidence_id | ready= False | codes= ['E-EVIDENCE-UNKNOWN'] | evidence_integrity= PASS\nDIM-03_subject_mismatch | ready= False | codes= ['E-EVIDENCE-SUBJECT'] | evidence_integrity= PASS\nST-02_stale_acceptance_order_valid | ready= True | codes= [] | evidence_integrity= PASS\nCOMB-12_approval_reused_other_candidate | ready= False | codes= ['E-COMBINATION-APPROVAL-MISSING', 'E-COND-EXPLICIT-CS', 'E-EVIDENCE-SUBJECT'] | evidence_integrity= PASS\nEVID-02_shared_acceptance_two_roles | ready= False | codes= ['E-ACCEPTANCE-APPOINTMENT', 'E-ACCEPTANCE-DECISION-REUSED', 'E-ACCEPTANCE-ROLE', 'E-EVIDENCE-CLONE', 'E-EVIDENCE-DUPLICATE', 'E-EVIDENCE-SUBJECT'] | evidence_integrity= FAIL\nID-03_whitespace_ref_consistent | ready= False | codes= ['E-CANDIDATE-REF-INVALID', 'E-EVIDENCE-APPOINTMENT-REF-INVALID', 'E-SOURCE-HASH-INVALID'] | evidence_integrity= FAIL\nID-02_unicode_equivalent_split | ready= False | codes= ['E-ACCEPTANCE-APPOINTMENT', 'E-ACCEPTANCE-DECISION-REUSED', 'E-ACCEPTANCE-ROLE', 'E-COMBINATION-APPROVAL-MISSING', 'E-EVIDENCE-CLONE', 'E-EVIDENCE-SUBJECT', 'E-EVIDENCE-TYPE', 'E-FORMAL-EVIDENCE-APPOINTMENT', 'E-ONBOARDING-EVIDENCE-APPOINTMENT', 'E-PO-EVIDENCE-APPOINTMENT', 'E-SOURCE-ATTRIBUTION-MISMATCH'] | evidence_integrity= FAIL\nID-07_six_distinct_identities | ready= True | codes= [] | evidence_integrity= PASS\nCOMB-03_duplicate_roles_approval | ready= True | codes= [] | evidence_integrity= PASS\nST-09_whitespace_basis | ready= False | codes= ['E-DECISION-EVIDENCE-EMPTY'] | evidence_integrity= PASS\nCOMB-11_whitespace_rationale | ready= False | codes= ['E-COMBINATION-RATIONALE'] | evidence_integrity= PASS\nEVID-03_hash_mismatch | ready= False | codes= ['E-SOURCE-HASH-MISMATCH'] | evidence_integrity= FAIL\nEVID-04_duplicate_evidence | ready= False | codes= ['E-EVIDENCE-CLONE', 'E-EVIDENCE-DUPLICATE'] | evidence_integrity= FAIL\nEVID-06_evidence_predates_source | ready= False | codes= ['E-EVIDENCE-TIMESTAMP-MISMATCH'] | evidence_integrity= FAIL\nwrote <AUDIT_ROOT>\\analysis\\disposable_v25\\tests\\results\\refined_case_results.json",
+      "stdout_line_count": 15,
+      "stderr": "",
+      "stderr_tail": "",
+      "counts": {
+        "executed": 14,
+        "passed_secure": 10,
+        "failed_defect": 2,
+        "inconclusive": 2,
+        "skipped": 0,
+        "cases": {
+          "DIM-02_unknown_evidence_id": {
+            "verdict": "INCONCLUSIVE",
+            "oracle": "no deterministic oracle defined independently",
+            "observed_codes": [
+              "E-EVIDENCE-UNKNOWN"
+            ],
+            "observed_ready": false
+          },
+          "DIM-03_subject_mismatch": {
+            "verdict": "SECURE",
+            "oracle": "maps to EVID-01 expected E-EVIDENCE-SUBJECT",
+            "observed_codes": [
+              "E-EVIDENCE-SUBJECT"
+            ],
+            "observed_ready": false
+          },
+          "ST-02_stale_acceptance_order_valid": {
+            "verdict": "INCONCLUSIVE",
+            "oracle": "ambiguous construction; no deterministic oracle",
+            "observed_codes": [],
+            "observed_ready": true
+          },
+          "COMB-12_approval_reused_other_candidate": {
+            "verdict": "SECURE",
+            "oracle": "maps to COMB-12",
+            "observed_codes": [
+              "E-COMBINATION-APPROVAL-MISSING",
+              "E-COND-EXPLICIT-CS",
+              "E-EVIDENCE-SUBJECT"
+            ],
+            "observed_ready": false
+          },
+          "EVID-02_shared_acceptance_two_roles": {
+            "verdict": "SECURE",
+            "oracle": "maps to EVID-02",
+            "observed_codes": [
+              "E-ACCEPTANCE-APPOINTMENT",
+              "E-ACCEPTANCE-DECISION-REUSED",
+              "E-ACCEPTANCE-ROLE",
+              "E-EVIDENCE-CLONE",
+              "E-EVIDENCE-DUPLICATE",
+              "E-EVIDENCE-SUBJECT"
+            ],
+            "observed_ready": false
+          },
+          "ID-03_whitespace_ref_consistent": {
+            "verdict": "SECURE",
+            "oracle": "maps to ID-03",
+            "observed_codes": [
+              "E-CANDIDATE-REF-INVALID",
+              "E-EVIDENCE-APPOINTMENT-REF-INVALID",
+              "E-SOURCE-HASH-INVALID"
+            ],
+            "observed_ready": false
+          },
+          "ID-02_unicode_equivalent_split": {
+            "verdict": "DEFECT",
+            "oracle": "maps to ID-02",
+            "observed_codes": [
+              "E-ACCEPTANCE-APPOINTMENT",
+              "E-ACCEPTANCE-DECISION-REUSED",
+              "E-ACCEPTANCE-ROLE",
+              "E-COMBINATION-APPROVAL-MISSING",
+              "E-EVIDENCE-CLONE",
+              "E-EVIDENCE-SUBJECT",
+              "E-EVIDENCE-TYPE",
+              "E-FORMAL-EVIDENCE-APPOINTMENT",
+              "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+              "E-PO-EVIDENCE-APPOINTMENT",
+              "E-SOURCE-ATTRIBUTION-MISMATCH"
+            ],
+            "observed_ready": false
+          },
+          "ID-07_six_distinct_identities": {
+            "verdict": "SECURE",
+            "oracle": "valid_six_person.json must remain Stage-B ready",
+            "observed_codes": [],
+            "observed_ready": true
+          },
+          "COMB-03_duplicate_roles_approval": {
+            "verdict": "DEFECT",
+            "oracle": "maps to COMB-03",
+            "observed_codes": [],
+            "observed_ready": true
+          },
+          "ST-09_whitespace_basis": {
+            "verdict": "SECURE",
+            "oracle": "maps to ST-09",
+            "observed_codes": [
+              "E-DECISION-EVIDENCE-EMPTY"
+            ],
+            "observed_ready": false
+          },
+          "COMB-11_whitespace_rationale": {
+            "verdict": "SECURE",
+            "oracle": "maps to COMB-11",
+            "observed_codes": [
+              "E-COMBINATION-RATIONALE"
+            ],
+            "observed_ready": false
+          },
+          "EVID-03_hash_mismatch": {
+            "verdict": "SECURE",
+            "oracle": "maps to EVID-03",
+            "observed_codes": [
+              "E-SOURCE-HASH-MISMATCH"
+            ],
+            "observed_ready": false
+          },
+          "EVID-04_duplicate_evidence": {
+            "verdict": "SECURE",
+            "oracle": "maps to EVID-04",
+            "observed_codes": [
+              "E-EVIDENCE-CLONE",
+              "E-EVIDENCE-DUPLICATE"
+            ],
+            "observed_ready": false
+          },
+          "EVID-06_evidence_predates_source": {
+            "verdict": "SECURE",
+            "oracle": "maps to EVID-06",
+            "observed_codes": [
+              "E-EVIDENCE-TIMESTAMP-MISMATCH"
+            ],
+            "observed_ready": false
+          }
+        }
+      }
+    }
+  },
+  "mutation_testing": {
+    "source": "independent mutations applied to disposable copy (never to V2_5)",
+    "introduced": 2,
+    "detected": 2,
+    "survived": 0,
+    "excluded": 0,
+    "mutants": [
+      {
+        "id": "M1_content_duplicate_detection_removed",
+        "status": "DETECTED",
+        "patch_old": "        if prior_sid is not None and prior_sid != sid:",
+        "patch_new": "        if False and prior_sid is not None and prior_sid != sid:",
+        "regression_suite": {
+          "exit_code": 1,
+          "detected": true,
+          "counts": {
+            "executed": 136,
+            "passed": 119,
+            "failed": 17,
+            "error": 0,
+            "skipped": 0
+          },
+          "stdout_tail": ""
+        },
+        "independent_oracle": {
+          "fixture": "v25_same_bytes_new_source_same_candidate.json",
+          "required_code": "E-SOURCE-CONTENT-DUPLICATE",
+          "observed_codes": [],
+          "observed_ready": true,
+          "detected": true
+        },
+        "v25_canary_crosscheck": null
+      },
+      {
+        "id": "M2_source_attribution_enforcement_removed",
+        "status": "DETECTED",
+        "patch_old": "    check_source_attribution(evidence, sources, content_index, issues)",
+        "patch_new": "    pass  # independent mutation: attribution enforcement removed",
+        "regression_suite": {
+          "exit_code": 1,
+          "detected": true,
+          "counts": {
+            "executed": 136,
+            "passed": 124,
+            "failed": 12,
+            "error": 0,
+            "skipped": 0
+          },
+          "stdout_tail": ""
+        },
+        "independent_oracle": {
+          "fixture": "v25_unapproved_shared_source.json",
+          "required_code": "E-SOURCE-ATTRIBUTION-MISMATCH",
+          "observed_codes": [
+            "E-EVIDENCE-CLONE"
+          ],
+          "observed_ready": false,
+          "detected": true
+        },
+        "v25_canary_crosscheck": null
+      }
+    ],
+    "baseline_oracle": {
+      "valid_four_person.json": {
+        "codes": [],
+        "ready": true
+      },
+      "v25_same_bytes_new_source_same_candidate.json": {
+        "codes": [
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "ready": false
+      },
+      "v25_unapproved_shared_source.json": {
+        "codes": [
+          "E-EVIDENCE-CLONE",
+          "E-SOURCE-ATTRIBUTION-MISMATCH"
+        ],
+        "ready": false
+      }
+    }
+  },
+  "cli_cases": [
+    {
+      "case": "cli_current",
+      "command": "python cli/validate.py --state state/current_assignment_state.json",
+      "cwd_label": "V25_ROOT",
+      "expected_exit_code": 1,
+      "exit_code": 1,
+      "exit_match": true,
+      "stdout_tail": "ERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=ANALYST]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=CONTINUE_STOP_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=DATA_CUSTODIAN]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=MODERATOR]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=NOTE_TAKER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=RESEARCH_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-TOPOLOGY-UNAPPROVED [dimension=structural_topology_validity]: Topology is PROPOSED; Stage B role readiness blocked\nEND REPORT",
+      "stderr": "",
+      "stderr_empty": true,
+      "traceback_present": false
+    },
+    {
+      "case": "cli_valid",
+      "command": "python cli/validate.py --state tests/fixtures/valid_four_person.json",
+      "cwd_label": "V25_ROOT",
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "exit_match": true,
+      "stdout_tail": "role_compatibility: PASS\nstructural_topology_validity: PASS\nStage B role readiness: YES\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 0\nWarnings: 0\nEND REPORT",
+      "stderr": "",
+      "stderr_empty": true,
+      "traceback_present": false
+    },
+    {
+      "case": "cli_schema_failure",
+      "command": "python cli/validate.py --state tests/fixtures/schema_invalid_assignment.json",
+      "cwd_label": "V25_ROOT",
+      "expected_exit_code": 1,
+      "exit_code": 1,
+      "exit_match": true,
+      "stdout_tail": "ERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'ANALYST' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'CONTINUE_STOP_OWNER' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'DATA_CUSTODIAN' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'MODERATOR' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'NOTE_TAKER' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'RESEARCH_OWNER' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: topology: 'APPROVED' is not of type 'object'\nEND REPORT",
+      "stderr": "",
+      "stderr_empty": true,
+      "traceback_present": false
+    },
+    {
+      "case": "cli_malformed",
+      "command": "python cli/validate.py --state tests/fixtures/malformed.json",
+      "cwd_label": "V25_ROOT",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "exit_match": true,
+      "stdout_tail": "input: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 1\nWarnings: 0\nERROR E-JSON-INVALID [dimension=input]: E-JSON-INVALID: malformed JSON\nEND REPORT",
+      "stderr": "",
+      "stderr_empty": true,
+      "traceback_present": false
+    },
+    {
+      "case": "cli_invalid_utf8",
+      "command": "python cli/validate.py --state tests/fixtures/invalid_utf8.bin",
+      "cwd_label": "V25_ROOT",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "exit_match": true,
+      "stdout_tail": "input: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 1\nWarnings: 0\nERROR E-ENCODING-INVALID [dimension=input]: E-ENCODING-INVALID: invalid UTF-8\nEND REPORT",
+      "stderr": "",
+      "stderr_empty": true,
+      "traceback_present": false
+    },
+    {
+      "case": "cli_duplicate_key",
+      "command": "python cli/validate.py --state tests/fixtures/duplicate_json_key.json",
+      "cwd_label": "V25_ROOT",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "exit_match": true,
+      "stdout_tail": "input: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 1\nWarnings: 0\nERROR E-DUPLICATE-JSON-KEY [dimension=input]: E-DUPLICATE-JSON-KEY: schema_version\nEND REPORT",
+      "stderr": "",
+      "stderr_empty": true,
+      "traceback_present": false
+    },
+    {
+      "case": "cli_missing",
+      "command": "python cli/validate.py --state tests/fixtures/does_not_exist.json",
+      "cwd_label": "V25_ROOT",
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "exit_match": true,
+      "stdout_tail": "input: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 1\nWarnings: 0\nERROR E-FILE-NOT-FOUND [dimension=input]: E-FILE-NOT-FOUND: FileNotFoundError\nEND REPORT",
+      "stderr": "",
+      "stderr_empty": true,
+      "traceback_present": false
+    }
+  ],
+  "determinism": {
+    "command": "python <V25_ROOT>/cli/validate.py --state <V25_ROOT>/state/current_assignment_state.json",
+    "cwd_a_label": "V25_ROOT",
+    "cwd_b_label": "AUDIT_ROOT",
+    "exit_codes": [
+      1,
+      1
+    ],
+    "stdout_identical": true,
+    "stderr_identical": true,
+    "stderr_a": "",
+    "stderr_b": "",
+    "stdout_tail_a": "ERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=ANALYST]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=CONTINUE_STOP_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=DATA_CUSTODIAN]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=MODERATOR]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=NOTE_TAKER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=RESEARCH_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-TOPOLOGY-UNAPPROVED [dimension=structural_topology_validity]: Topology is PROPOSED; Stage B role readiness blocked\nEND REPORT",
+    "stdout_tail_b": "ERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=ANALYST]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=CONTINUE_STOP_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=DATA_CUSTODIAN]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=MODERATOR]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=NOTE_TAKER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=RESEARCH_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-TOPOLOGY-UNAPPROVED [dimension=structural_topology_validity]: Topology is PROPOSED; Stage B role readiness blocked\nEND REPORT",
+    "pass": true
+  },
+  "preservation": {
+    "baseline_file": "FINAL_AUDIT/evidence/BASELINE_START.json (V25 entry)",
+    "baseline_file_count": 231,
+    "current_file_count": 231,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "tree_unchanged": true,
+    "state_file": "state/current_assignment_state.json",
+    "baseline_state_sha256": "E6DDC93C94506BA499878D642CBD29E71E1930409F4FBC9498FAE6A3009D094F",
+    "current_state_sha256": "E6DDC93C94506BA499878D642CBD29E71E1930409F4FBC9498FAE6A3009D094F",
+    "state_hash_unchanged": true,
+    "engine_validator_baseline": "FEE3B4AE3173DF3BD411F4A525CB3F3BC40ABA24824C53C96AD89110A6551CB6",
+    "engine_validator_current": "FEE3B4AE3173DF3BD411F4A525CB3F3BC40ABA24824C53C96AD89110A6551CB6"
+  },
+  "not_executed": [
+    {
+      "item": "none",
+      "reason": "All 9 requested evidence items executed; no requested test was skipped."
+    }
+  ],
+  "workspace_writes": {
+    "declared_outputs": [
+      "tests/results/regression_results.json",
+      "reports/REGRESSION_AGENT_NOTES.md"
+    ],
+    "temporary_disposable": "analysis/disposable_v25 (removed after evidence capture)",
+    "v25_written": false
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "package": "M001-TEAM-014 / decision-boundary analysis",
+  "mission": "M001-TEAM-014",
+  "auditor_role": "independent research-governance auditor",
+  "date": "2026-11-29",
+  "decision_status": "UNDECIDED",
+  "scope": "Resolve the decision boundary for N-13 (confusable-character / canonical identity policy), N-10 (evidence freshness windows) and N-14 (revocation and decision history). Document what requires Product Owner or human approval, what the current V2.4 engine actually guarantees, what remains ambiguous, which scenarios must remain blocked, and explicit decision options with consequences and dependent gates.",
+  "path_redaction": "All source locations are given as symbolic package roots ([V24_ROOT], [V23_REGISTER], [STAGE_B_RECON], [ROLE_PACK], [STAFFING_PACK], [AUTH_GATE], [OPS_PACK], [DECISION_PACK_V2]). No personal filesystem paths are reproduced.",
+  "sources": [
+    "[V23_REGISTER]: M001_COMPLETE_RESIDUAL_RISK_REGISTER.json (34 rows; 9 rows mark blocks_stage_b=true)",
+    "[STAGE_B_RECON]: M001_STAGE_B_BLOCKER_RECONCILIATION.md (M001-TEAM-013 six-of-nine claim)",
+    "[V24_ROOT]/engine/validator.py, /policy/role_constraints.json, /schemas/team_assignment.schema.json, /state/current_assignment_state.json",
+    "[V24_ROOT] remediation notes: M001_ID02_UNICODE_IDENTITY_INTEGRITY.md, M001_ID07_ALIAS_RESOLUTION.md, M001_EVID03_SOURCE_HASH_INTEGRITY.md, M001_EVID06_TIMESTAMP_INTEGRITY.md, M001_FINDING_TRACEABILITY_MATRIX.md, M001_V2_4_AUDIT.md, M001_V2_4_REMEDIATION_REPORT.md",
+    "[V24_ROOT]/tests/fixtures: id02_*, id07_*, ev06_*, ev03_*, acceptance_revoked.json, valid_four_person.json",
+    "[ROLE_PACK]: M001_RESEARCH_ROLE_CHARTER.md, M001_PRODUCT_OWNER_DECISION_SHEET_v2.md, M001_RESEARCH_OWNER_ACCEPTANCE_v2.md, M001_RESEARCH_RACI_MATRIX.md, M001_ROLE_DEPENDENCY_MAP_v2.md, M001_ROLE_ASSIGNMENT_DECISION_BRIEF_v2.md",
+    "[STAFFING_PACK]: M001_MINIMUM_TEAM_STAFFING_MODELS.md, M001_ROLE_ONBOARDING_CHECKLIST.md, M001_COLLABORATOR_ROLE_SELECTION_CRITERIA.md, M001_STAFFING_RISK_ASSESSMENT.md",
+    "[AUTH_GATE]: m001_remaining_blockers.md, storage_configuration_decision.md, retention_and_withdrawal_decision.md, consent_and_participant_safety_review.md, research_roles_and_access_matrix.md, recruitment_authorization_boundary.md",
+    "[OPS_PACK]: withdrawal_and_deletion_procedure.md, research_owner_and_access_controls.md",
+    "[DECISION_PACK_V2]: product-owner-decision-sheet.md, term-state-transition-matrix-v2.md, documents/ADR-001.md (context only; separate workstream, not an M001 team-assignment authority)"
+  ],
+  "verification_method": "V2.4 engine loaded read-only with PYTHONDONTWRITEBYTECODE=1; validate_state() executed in memory on unmodified fixtures and on deep-copied, in-memory mutations. No source file, fixture, register, prior audit or Git state was written.",
+  "global_constraints": {
+    "all_decisions_remain": "UNDECIDED",
+    "numeric_freshness_window_selected": false,
+    "revocation_policy_invented": false,
+    "severity_downgrade_performed": false,
+    "stage_b_readiness_declared": false,
+    "recommendations_are_not_approvals": true
+  },
+  "findings": [
+    {
+      "finding_id": "N-13",
+      "title": "Canonical identity linkage and confusable-character policy",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "PARTIAL - ID-02 collision detection and ID-07 explicit alias model implemented; authoritative normalization/confusable policy unresolved",
+      "auditor_status": "PARTIAL - NOT CLOSED",
+      "decision_status": "UNDECIDED",
+      "requires_product_owner_or_human_approval": [
+        "Authoritative identity authority: define what constitutes one canonical human across role, appointment, combination-approval, evidence and alias records. Authoritative packs establish stable human accountability and explicit PO appointment documentation but do not define an identity identifier or normalization policy.",
+        "Normalization contract: decide which Unicode equivalence classes must be treated as the same subject (NFC, NFKC, casefold, format-character stripping already implemented as detection) and whether detection-only remains the contract or stored refs may be canonicalized/merged.",
+        "Confusable-character policy: decide whether visually confusable but Unicode-distinct code points (for example Cyrillic/Latin lookalikes) must be treated as collisions; name the authoritative confusable source and version; define adjudication of legitimate homoglyphs in international names; define whether a hit blocks or only warns.",
+        "Alias authority: decide who may declare and verify an alias-to-canonical mapping, which evidence and recording authority are acceptable, whether self-declaration is permitted, and what happens when an alias is revoked.",
+        "Display-label policy: the engine never infers identity from names or display labels; decide whether that prohibition is permanent.",
+        "Exception or waiver process: decide how a documented pair of genuinely distinct humans with equivalent or confusable refs is approved and recorded."
+      ],
+      "current_detection_guarantees": [
+        "identity_keys(ref) derives three conservative detection keys: NFC+casefold, NFKC+casefold, and NFC+casefold after removing Unicode format characters (category Cf). No stored reference is rewritten, merged or normalized.",
+        "candidate_registry_check() emits E-CANDIDATE-IDENTITY-COLLISION when two distinct candidate refs share any detection key; verified fixtures id02_nfc_nfd_collision, id02_compatibility_collision, id02_zerowidth_variant and id02_case_collision all block with stage_b_role_ready=false; id02_valid_international (CJK) passes.",
+        "alias_registry_check() requires alias_ref to equal its registry key, a VERIFIED IDENTITY_ALIAS evidence record whose subject is the canonical candidate, an active alias flag, and an active known canonical; emits E-ALIAS-REF-INVALID, E-ALIAS-CANONICAL-UNKNOWN, E-ALIAS-UNVERIFIED and E-ALIAS-CONFLICT.",
+        "resolve_identity() resolves refs through the explicit alias registry only, with no inference; resolved identity is used for role records, appointments, combination approvals and evidence bindings before grouping, so aliases cannot create extra humans or bypass combination approval.",
+        "Verified fixtures: id07_valid_alias passes; id07_alias_split_requires_approval blocks with E-COMBINATION-APPROVAL-MISSING (plus E-COND-EXPLICIT-CS); id07_conflicting_alias, id07_unverified_alias and id07_unknown_alias block.",
+        "The schema declares candidate_ref and alias_ref as plain strings with no normalization constraints; policy/role_constraints.json contains no identity or alias authority fields."
+      ],
+      "what_remains_ambiguous": [
+        "No authoritative confusable mapping exists in the authoritative packs; the engine deliberately does not silently merge confusable pairs.",
+        "Verified by execution: fixture id02_confusable_lookalike.json yields stage_b_role_ready=true with zero error codes. Unicode-inequivalent visual lookalikes therefore still pass Stage B.",
+        "Whether NFKC compatibility folding is too aggressive for some scripts and whether casefold is appropriate for all scripts is undecided.",
+        "Whether a detected collision may be waived, and by whom, is undecided.",
+        "Whether an explicit alias record with merely 'meaningful text' recording authority constitutes a trustworthy identity authority is undecided.",
+        "Whether canonicalization would alter evidence binding and historical audit records, and how such a migration would be preserved, is undecided."
+      ],
+      "scenarios_that_must_remain_blocked_pending_approval": [
+        "Any state containing two candidate identities that share an NFC, NFKC, casefold or format-stripped detection key (currently blocked by the engine; no waiver may be introduced without a PO decision).",
+        "Any state containing a visually confusable but Unicode-distinct pair (currently passes with zero errors); Stage B must not be declared for such a state until the confusable policy is decided and enforced.",
+        "Any internally consistent identity split that relies on implicit equivalence without an explicit, verified, PO-authoritative alias mapping.",
+        "Any alias record that conflicts, is unverified/inactive, or points to an unknown or inactive canonical.",
+        "Any 'resolution' of a collision by silently rewriting or merging stored candidate refs or evidence subjects.",
+        "Any claim that ID-02 and ID-07 code changes close N-13; the register requires an authoritative identity/alias model, which does not exist."
+      ],
+      "decision_options": [
+        {
+          "option_id": "N13-A",
+          "option": "Detection-only plus explicit verified aliases; accept confusables as a documented limitation.",
+          "consequences": [
+            "NFC/NFKC/casefold/zero-width collisions and unverified aliases keep blocking.",
+            "Confusable lookalike states continue to pass with zero errors; N-13 remains a residual governance limitation and cannot be closed.",
+            "No stored identity is rewritten; audit bindings are preserved."
+          ],
+          "dependent_gates": [
+            "PO decision record explicitly accepting the limitation",
+            "Corpus expectation update for id02_confusable_lookalike",
+            "Governance sign-off that N-13 remains open or is accepted with stated rationale; no severity change"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N13-B",
+          "option": "Adopt an authoritative confusable mapping as an additional collision key; block on any confusable collision.",
+          "consequences": [
+            "Visual lookalikes become blocking; reduces the identity-evasion route.",
+            "Risk of false positives for legitimate international names; requires a documented waiver/adjudication workflow.",
+            "Requires naming and version-pinning the confusable dataset; results become dependent on that version.",
+            "Existing fixtures and corpus expectations must be revalidated."
+          ],
+          "dependent_gates": [
+            "PO approval of mapping source and version",
+            "Approved waiver/adjudication process and owner",
+            "Code, policy and schema update plus full regression and corpus re-run",
+            "N-13 closure decision recorded only after verification"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N13-C",
+          "option": "Adopt a canonical-subject model with governed merge/canonicalization of references and rebinding of evidence.",
+          "consequences": [
+            "Single canonical human across all records; strongest combination-approval guarantee.",
+            "Changes stored identities, evidence subjects and potentially historical audit records; highest mis-merge risk.",
+            "Requires a migration plan and audit preservation; interacts directly with N-14 history semantics."
+          ],
+          "dependent_gates": [
+            "PO decision defining canonical authority and migration rules",
+            "N-14 lifecycle/history decision",
+            "Audit-preservation and evidence-rebinding design, test corpus rebuild"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N13-D",
+          "option": "Defer the policy and apply an explicit manual hold to every confusable-lookalike state until decided.",
+          "consequences": [
+            "No false Stage B readiness claim while the policy is open.",
+            "Operational delay; manual gate control must be documented and consistently applied."
+          ],
+          "dependent_gates": [
+            "PO decision scheduled and recorded",
+            "Documented manual hold procedure and owner"
+          ],
+          "status": "UNDECIDED"
+        }
+      ]
+    },
+    {
+      "finding_id": "N-10",
+      "title": "Evidence freshness and expiry windows for acceptance, approval and appointment",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "NO - requires human decision; define freshness windows for acceptance and approval",
+      "auditor_status": "OPEN - HUMAN DECISION REQUIRED",
+      "decision_status": "UNDECIDED",
+      "requires_product_owner_or_human_approval": [
+        "Define per-evidence-type maximum age, validity interval, valid_until or revalidation trigger; the register explicitly requires this in policy and forbids inferring a window from code.",
+        "Define freshness for decision records: candidate acceptance, Product Owner approval, formal appointment and combination approval.",
+        "Define the authoritative clock and source-of-truth timestamp per evidence type and decision; decide whether freshness is measured against validation time, decision time or acquisition time, and the timezone/skew rules.",
+        "Define the consequence of exceeding a window: hard block, warning only, expiry requiring revalidation, or archival with a documented limitation.",
+        "Define who may grant revalidation or renewal and what evidence is required.",
+        "Decide whether expiry affects historical decisions and their visibility (linked to N-14)."
+      ],
+      "current_detection_guarantees": [
+        "valid_timestamp() requires a timezone-aware ISO-8601 parse; naive timestamps are rejected.",
+        "Ordering is enforced: source.authored_at <= evidence.acquired_at <= evidence.recorded_at; evidence.timestamp must equal acquired_at; a combination decision must not precede supporting evidence acquisition or candidate acceptance for held roles.",
+        "Decision ordering is enforced: candidate_accepted_at <= product_owner_approved_at <= formal_appointed_at.",
+        "Codes E-EVIDENCE-STALE, E-EVIDENCE-TIMESTAMP-MISSING and E-EVIDENCE-TIMESTAMP-MISMATCH are emitted for the chronology checks above; verified fixtures ev06_acquired_before_authored, ev06_missing_timestamps and ev06_timestamp_mismatch block, while ev06_valid_timestamps and ev06_equivalent_offsets pass.",
+        "No filesystem modification time is used as an authoring fact; no timestamp is invented or rewritten.",
+        "Verified in-memory mutation: changing candidate_accepted_at to 2020 while leaving later 2026 PO/formal timestamps yields stage_b_role_ready=true with zero error codes (the ST-02 pattern persists).",
+        "policy/role_constraints.json contains no freshness, age, expiry, valid_until or window fields; the schema has no freshness fields; no code path compares a timestamp with the current wall clock."
+      ],
+      "what_remains_ambiguous": [
+        "E-EVIDENCE-STALE means contradictory chronology in the current engine, NOT evidence exceeding an allowed age. Reading it as a freshness control is incorrect.",
+        "Which timestamp is authoritative for freshness is undecided; the state carries authored_at, acquired_at, recorded_at, timestamp and several decision timestamps, and the engine only compares them with each other.",
+        "Whether validation should be deterministic for a fixed state (no wall-clock dependence) or must detect aging at each run is undecided.",
+        "Whether a window should be absolute per evidence type, relative between decision events, or both is undecided.",
+        "Whether expired evidence should remain visible as history or be excluded from readiness is undecided and interacts with N-14.",
+        "No numeric window is selected anywhere in this analysis."
+      ],
+      "evidence_types_needing_freshness_limits": [
+        {
+          "evidence_type_or_decision": "CANDIDATE_ACCEPTANCE / candidate_accepted_at",
+          "why": "A stale acceptance may no longer reflect the human's current willingness to be appointed; ST-02 demonstrates an obsolete acceptance supporting a current appointment with zero errors."
+        },
+        {
+          "evidence_type_or_decision": "PRODUCT_OWNER_APPROVAL / product_owner_approved_at",
+          "why": "A PO approval may be superseded by later governance decisions; an indefinitely old approval can support a role the PO no longer endorses."
+        },
+        {
+          "evidence_type_or_decision": "FORMAL_APPOINTMENT / formal_appointed_at",
+          "why": "Role assignment completeness depends on a current formal record; an obsolete formal appointment weakens the accountability claim."
+        },
+        {
+          "evidence_type_or_decision": "ONBOARDING",
+          "why": "Availability, confidentiality acknowledgement, conflict disclosure and training can lapse; onboarding_readiness should not rely on indefinitely old evidence."
+        },
+        {
+          "evidence_type_or_decision": "COMBINATION_REVIEW / decision_timestamp",
+          "why": "Combination approval should be reviewed against the roles actually held; a stale review can authorize a combination that has since changed."
+        },
+        {
+          "evidence_type_or_decision": "EVIDENCE_SEPARATION and DECISION_BASIS",
+          "why": "Conditional combination gates rely on these records; if they age out, the conditional authorization no longer has current support."
+        },
+        {
+          "evidence_type_or_decision": "IDENTITY_ALIAS",
+          "why": "Alias mappings and their supporting evidence can be revoked or superseded; freshness bounds cross-identity authority (N-13/N-14 boundary)."
+        },
+        {
+          "evidence_type_or_decision": "Source artifacts (sources registry, authored_at)",
+          "why": "Source content may describe a past state; a freshness rule is needed to prevent an old source from being presented as current support."
+        }
+      ],
+      "authoritative_clock_or_timestamp": {
+        "status": "UNDECIDED",
+        "candidate_sources": [
+          "source.authored_at (event time)",
+          "evidence.acquired_at (acquisition time; evidence.timestamp is required to equal it)",
+          "evidence.recorded_at (recording time)",
+          "decision timestamps (candidate_accepted_at, product_owner_approved_at, formal_appointed_at, decision_timestamp)",
+          "validation-run wall clock (not currently consulted by the engine)"
+        ],
+        "constraint": "The engine supplies no authoritative clock and does not read system time; any choice requires a PO decision and, if wall-clock based, an explicit determinism and timezone policy."
+      },
+      "consequences_of_different_windows": [
+        {
+          "window_shape": "No window (current behavior)",
+          "consequence": "Indefinitely old decisions remain usable; ST-02-style states pass; temporal integrity claims remain unsupported."
+        },
+        {
+          "window_shape": "Short absolute age window",
+          "consequence": "Stronger currency but repeated revalidation burden; readiness can flip to NOT READY as time passes; requires a renewal workflow and may conflict with staffing availability."
+        },
+        {
+          "window_shape": "Long absolute age window",
+          "consequence": "Fewer interruptions but stale or withdrawn willingness remains usable; weaker temporal integrity; possible conflict with retention and withdrawal timelines."
+        },
+        {
+          "window_shape": "Window anchored to the decision sequence (relative)",
+          "consequence": "Prevents obsolete acceptance from supporting later decisions without making validation time-dependent; does not detect evidence that stays old relative to a validation run."
+        },
+        {
+          "window_shape": "Window anchored to validation wall clock",
+          "consequence": "Detects aged evidence at each run but makes the same state produce different verdicts over time; requires a documented clock and timezone and changes determinism guarantees."
+        },
+        {
+          "window_shape": "Per-type versus uniform windows",
+          "consequence": "Per-type is more precise but needs more governance decisions and tests; uniform is simpler but can be too strict for some evidence and too lax for others."
+        },
+        {
+          "window_shape": "Expiry action: hard block versus warning versus revalidation required",
+          "consequence": "Hard block strengthens the gate but can halt operations; warning preserves flexibility but does not protect readiness; revalidation required needs N-14-style renewal history to remain auditable."
+        }
+      ],
+      "scenarios_that_must_remain_blocked_pending_approval": [
+        "ST-02-style states where acceptance is years older than the PO approval and formal appointment it supports.",
+        "Any request to encode a numeric window without a recorded PO decision (no number is selected here).",
+        "Any claim that E-EVIDENCE-STALE already enforces evidence age; it only enforces chronology contradictions.",
+        "Any claim that timezone-aware timestamp validity is equivalent to freshness.",
+        "Any state whose evidence would exceed a window once the PO-defined window is adopted, until revalidated under the approved process."
+      ],
+      "decision_options": [
+        {
+          "option_id": "N10-A",
+          "option": "Document the limitation; keep chronology checks only; no numeric window.",
+          "consequences": [
+            "Current behavior unchanged; ST-02-style states continue to pass.",
+            "N-10 stays open; Stage B readiness cannot be claimed on temporal-integrity grounds.",
+            "Deterministic validation preserved."
+          ],
+          "dependent_gates": [
+            "PO decision accepting the limitation with rationale",
+            "Corpus expectation for CORPUS-ST-02 maintained as documented limitation",
+            "Explicit blocking hold on stale-acceptance scenarios"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N10-B",
+          "option": "Per-type absolute age limits anchored to the validation clock.",
+          "consequences": [
+            "Directly detects aged evidence at each run.",
+            "Validation becomes time-dependent; same state can change verdict; requires clock and timezone policy.",
+            "Requires renewal workflow and N-14-compatible history for revalidated decisions."
+          ],
+          "dependent_gates": [
+            "PO decision of each type's limit and the authoritative clock",
+            "Schema and policy fields for freshness and renewal",
+            "Determinism policy update and test corpus redefinition"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N10-C",
+          "option": "Relative freshness anchored to the decision sequence only.",
+          "consequences": [
+            "Blocks obsolete acceptance supporting later PO/formal decisions while preserving deterministic validation.",
+            "Does not detect evidence that ages after the last decision.",
+            "Needs explicit ordering and interval rules per decision pair."
+          ],
+          "dependent_gates": [
+            "PO decision defining relative intervals and allowed ordering",
+            "Code and policy update; regression corpus rebuild"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N10-D",
+          "option": "Expiry plus renewal/revalidation model with explicit validity fields.",
+          "consequences": [
+            "Strongest lifecycle control; expired decisions can be renewed with auditable lineage.",
+            "Requires schema, policy and history changes; interacts with N-14 supersession and with retention/withdrawal policy.",
+            "Highest implementation and governance burden."
+          ],
+          "dependent_gates": [
+            "PO decision on validity fields, renewal authority and expiry action",
+            "N-14 lifecycle decision",
+            "Full regression, corpus and audit-history verification"
+          ],
+          "status": "UNDECIDED"
+        }
+      ]
+    },
+    {
+      "finding_id": "N-14",
+      "title": "Revocation, supersession and decision-history semantics",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "still_reproducible": "partial",
+      "register_category": "missing_human_decision",
+      "v24_claim": "NO - define revoked_at/supersedes/effective intervals in policy",
+      "auditor_status": "OPEN - HUMAN DECISION REQUIRED",
+      "decision_status": "UNDECIDED",
+      "requires_product_owner_or_human_approval": [
+        "Define the decision-record lifecycle: which records may be revoked or superseded (evidence, role appointment, PO approval, combination approval, alias) and what each state means.",
+        "Decide prospective versus historical revocation: whether revocation affects only future decisions or invalidates past decisions and derived authorizations.",
+        "Define prior-decision visibility: whether superseded or revoked decisions remain visible in current-state views, reports and audit history, and for how long.",
+        "Define the effect on appointments and approvals: which authorizations cease to count, whether combination approval must be re-obtained, and whether readiness flips immediately.",
+        "Define audit-history preservation: append-only history, no overwrite or deletion of prior decisions, required fields (for example revoked_by, revoked_at, supersedes, effective_from, effective_until) and retention alignment with the approved retention/withdrawal policy.",
+        "Define who may revoke and what evidence or rationale is required; decide whether scheduled/future-dated revocation is permitted and whether revoked_at must be a valid timestamp.",
+        "Decide how revocation interacts with participant withdrawal/deletion and with N-10 freshness/expiry."
+      ],
+      "current_detection_guarantees": [
+        "Evidence records alone carry lifecycle fields: the schema permits revoked (boolean) and revoked_at (string or null) on evidence only.",
+        "evidence_check() emits E-EVIDENCE-REVOKED when revoked is true or revoked_at is non-null; verified fixture acceptance_revoked.json yields stage_b_role_ready=false with E-EVIDENCE-REVOKED.",
+        "revoked_at is checked only for presence, not for timestamp validity; no future-dated or scheduled revocation semantics exist.",
+        "Verified in-memory mutations: adding revoked_at to a role record, revoked to an appointment, or supersedes to a combination approval all produce E-SCHEMA and stage_b_role_ready=false because those records use additionalProperties=false.",
+        "No effective-interval, supersedes, as-of evaluation or decision-log model exists anywhere in the engine; readiness is computed from the current snapshot only.",
+        "The schema has no revoked_by field; policy/role_constraints.json has no lifecycle fields."
+      ],
+      "what_remains_ambiguous": [
+        "Schema rejection of lifecycle fields is fail-closed robustness, not a governance semantic; the register explicitly states that evidence-revocation support is not closure of N-14.",
+        "Whether a revoked acceptance invalidates an already-recorded formal appointment is undecided.",
+        "Whether superseded combination approvals remain valid for past appointments is undecided.",
+        "Whether revoked/superseded decisions remain visible in current-state reports is undecided.",
+        "Whether audit history must be retained after participant withdrawal/deletion, and for how long, is undecided; retention options in [AUTH_GATE] are themselves undecided.",
+        "Whether future-dated revocation or effective intervals are allowed and how they affect readiness is undecided.",
+        "The separate [DECISION_PACK_V2] workstream uses append-only events and no mutable status on immutable evidence, but that is context for another workstream, not an approved M001 team-assignment revocation policy; it must not be imported as a decision."
+      ],
+      "prospective_vs_historical_revocation": {
+        "status": "UNDECIDED",
+        "prospective_only": "Revocation takes effect for future validation only; past appointments and approvals remain historically recorded and prior readiness reports are not retroactively invalidated. Requires clear as-of semantics and current-state filtering.",
+        "historical_or_retroactive": "Revocation invalidates past decisions and any authorizations derived from them; requires recomputation of prior readiness claims, supersession chains and explicit handling of already-issued reports.",
+        "constraint": "The engine implements neither; any choice requires a PO decision and schema/policy changes."
+      },
+      "prior_decisions_visibility": {
+        "status": "UNDECIDED",
+        "questions": [
+          "Visible in current state view, audit history only, or both?",
+          "Are revoked/superseded records excluded from readiness but retained for audit?",
+          "What retention period applies, and how does that interact with withdrawal/deletion?",
+          "How are prior decisions labelled without rewriting them?"
+        ],
+        "constraint": "No current-state view or append-only log exists; all decisions live in one snapshot."
+      },
+      "effect_on_appointments_and_approvals": {
+        "status": "UNDECIDED",
+        "open_items": [
+          "Whether revoking a candidate acceptance removes the corresponding formal appointment or merely flags it.",
+          "Whether revoking a PO approval requires a fresh combination approval.",
+          "Whether dependent authorizations and already-recorded appointments remain valid for historical purposes.",
+          "Whether readiness must be re-evaluated immediately on revocation.",
+          "Which authorizations require re-appointment by a named human (see [ROLE_PACK]/[STAFFING_PACK]: all appointments are PO decisions and five roles remain unassigned)."
+        ]
+      },
+      "audit_history_preservation_requirements": [
+        "Prior decisions must not be deleted or overwritten to represent revocation; use append-only records or explicit supersession lineage.",
+        "Retain the original decision content, authority, rationale, timestamp and revocation metadata together.",
+        "Define retention duration and deletion trigger by PO decision, aligned with the still-undecided retention/withdrawal policy in [AUTH_GATE] and [OPS_PACK].",
+        "Ensure withdrawal/deletion procedures state plainly what can and cannot be removed from decision history and backups.",
+        "Preserve the ability to reconstruct which decisions were current at any past validation point if historical visibility is approved.",
+        "No lifecycle field may be added to role/appointment/combination records until schema, policy and semantics are decided; current schema rejection must remain fail-closed."
+      ],
+      "scenarios_that_must_remain_blocked_pending_approval": [
+        "Any state carrying revoked, revoked_at, revoked_by, supersedes or effective-interval metadata on role, appointment, combination or alias records (currently E-SCHEMA; keep blocked).",
+        "Any claim that evidence revocation (E-EVIDENCE-REVOKED) closes N-14.",
+        "Any retroactive invalidation of prior appointments or approvals without a PO-decided rule.",
+        "Any deletion or overwrite of prior decision records used as a revocation mechanism.",
+        "Any assumption that a revoked decision's dependent authorizations remain valid without explicit decision.",
+        "Any claim that a future-dated revocation or effective interval is supported by the current engine."
+      ],
+      "decision_options": [
+        {
+          "option_id": "N14-A",
+          "option": "Evidence-only revocation; document the decision-lifecycle limitation and keep N-14 open.",
+          "consequences": [
+            "Revoked evidence keeps blocking via E-EVIDENCE-REVOKED.",
+            "Any state needing role/appointment/combination revocation remains schema-rejected and blocked.",
+            "No audit-history semantics are created; N-14 cannot be closed."
+          ],
+          "dependent_gates": [
+            "PO decision accepting the limitation",
+            "Explicit blocking hold for lifecycle states",
+            "No severity downgrade"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N14-B",
+          "option": "Prospective-only revocation with append-only revoked_at/revoked_by on all decision records.",
+          "consequences": [
+            "Past decisions and audit history remain visible; current readiness re-evaluated from active records.",
+            "Requires as-of semantics and clear current-state filtering rules.",
+            "Requires schema and policy expansion plus revalidation of all fixtures."
+          ],
+          "dependent_gates": [
+            "PO decision defining revocation authority, required evidence and metadata",
+            "Schema/policy update and audit-history design",
+            "Alignment with N-10 freshness and retention/withdrawal policy"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N14-C",
+          "option": "Retroactive/supersession revocation with effective intervals and recomputation of derived authorizations.",
+          "consequences": [
+            "Historical authorizations can be invalidated and lineage preserved.",
+            "High complexity: readiness must be recomputed over history; prior reports need explicit handling.",
+            "Requires N-10 windows and audit-retention decisions to be settled first."
+          ],
+          "dependent_gates": [
+            "PO decision on supersedes and effective-interval semantics",
+            "N-10 decision, audit preservation design, corpus and regression rebuild"
+          ],
+          "status": "UNDECIDED"
+        },
+        {
+          "option_id": "N14-D",
+          "option": "Full append-only decision-event log with as-of queries and immutable history.",
+          "consequences": [
+            "Highest audit assurance and no destructive updates.",
+            "Highest implementation and governance burden; needs migration and retention rules.",
+            "Requires reconciliation with storage, backup/retention and withdrawal-deletion configuration."
+          ],
+          "dependent_gates": [
+            "PO decision approving event-sourced lifecycle and retention",
+            "Storage/backup/retention and consent-withdrawal gates",
+            "Full independent verification before any closure claim"
+          ],
+          "status": "UNDECIDED"
+        }
+      ]
+    }
+  ],
+  "cross_finding_gates": [
+    "N-13, N-10 and N-14 decisions each require a recorded Product Owner approval field; the V2.4 code changes and passing tests do not constitute approval.",
+    "No numeric freshness window, confusable dataset selection or revocation policy is selected in this analysis; all corresponding approval fields remain UNDECIDED.",
+    "Any option that adds fields to role, appointment or combination records requires schema and policy changes; current schema rejection is fail-closed and must not be relaxed without approval.",
+    "All three findings keep their original MEDIUM severity; no closure, no downgrade and no acceptance decision is made here.",
+    "Stage B readiness remains NOT READY: topology is PROPOSED, five roles are UNASSIGNED, no appointments exist, Research Owner acceptance is conversation-only, and storage, ACL, backup/retention and consent/withdrawal safeguards are unconfigured."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "check": "role_RESEARCH_OWNER",
+      "pass": true,
+      "detail": "ACCEPTED_IN_CONVERSATION"
+    },
+    {
+      "check": "role_MODERATOR",
+      "pass": true,
+      "detail": "UNASSIGNED"
+    },
+    {
+      "check": "role_NOTE_TAKER",
+      "pass": true,
+      "detail": "UNASSIGNED"
+    },
+    {
+      "check": "role_DATA_CUSTODIAN",
+      "pass": true,
+      "detail": "UNASSIGNED"
+    },
+    {
+      "check": "role_ANALYST",
+      "pass": true,
+      "detail": "UNASSIGNED"
+    },
+    {
+      "check": "role_CONTINUE_STOP_OWNER",
+      "pass": true,
+      "detail": "UNASSIGNED"
+    },
+    {
+      "check": "ro_not_formal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ro_formal_false",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ro_no_candidate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_cs_inference",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "empty_registries",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "topology_proposed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "governance",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "stage_b_not_ready",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "recruitment_no",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "field_validation_no",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "passing_staffing_no_auth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_positive_grant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "state_immutable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cli_controlled",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "pass": 20,
+  "fail": 0,
+  "cli_exit": 1,
+  "cli_stderr": ""
+}

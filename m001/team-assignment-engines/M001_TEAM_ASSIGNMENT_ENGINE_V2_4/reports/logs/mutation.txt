@@ -1,0 +1,14 @@
+COMMAND: C:\Users\pc\AppData\Local\Programs\Python\Python313\python.exe tests/mutation/mutation_harness_v24.py
+EXIT: 0
+--- STDOUT ---
+BASELINE_EXIT 0
+DETECTED 6/6
+DETECTED M1_EVID03_hash_check_removed exit=1
+DETECTED M2_EVID06_stale_check_removed exit=1
+DETECTED M3_ID02_collision_check_removed exit=1
+DETECTED M4_ID07_alias_check_removed exit=1
+DETECTED M5_D04_glyphless_check_removed exit=1
+DETECTED M6_D05_clone_check_removed exit=1
+
+--- STDERR ---
+

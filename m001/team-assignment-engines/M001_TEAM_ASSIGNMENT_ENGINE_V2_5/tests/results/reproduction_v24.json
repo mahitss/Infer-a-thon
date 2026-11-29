@@ -1,0 +1,11 @@
+{
+  "source_id_original": "src-e-po-C-P1-RESEARCH_OWNER",
+  "source_id_second": "src-new-alias",
+  "bytes_identical": true,
+  "digest_matches": true,
+  "stage_b_role_ready": true,
+  "codes": [],
+  "blocking_errors": 0,
+  "vulnerable_function": "source_registry_check / evidence clone guard (source_key = (source_id, content_hash))",
+  "root_cause": "clone detection keyed on mutable source_id, so a new id with identical bytes creates a new source identity"
+}

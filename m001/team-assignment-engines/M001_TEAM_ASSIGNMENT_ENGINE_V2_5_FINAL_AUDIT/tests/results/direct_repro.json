@@ -1,0 +1,15 @@
+{
+  "V24": {
+    "stage_b_role_ready": true,
+    "codes": [],
+    "blocking_errors": 0
+  },
+  "V25": {
+    "stage_b_role_ready": false,
+    "codes": [
+      "E-SOURCE-ATTRIBUTION-MISMATCH",
+      "E-SOURCE-CONTENT-DUPLICATE"
+    ],
+    "blocking_errors": 2
+  }
+}

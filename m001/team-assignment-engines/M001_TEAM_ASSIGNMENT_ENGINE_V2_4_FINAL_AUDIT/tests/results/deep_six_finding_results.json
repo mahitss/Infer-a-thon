@@ -1,0 +1,3921 @@
+{
+  "audit": {
+    "mission": "M001-TEAM-014",
+    "role": "independent auditor (subagent); verdicts derived only from executed observations",
+    "date": "2026-11-29",
+    "scope": "Deep independent verification of six V2.4 findings: EVID-03, EVID-06, ID-02, ID-07, D-04, D-05",
+    "boundaries": {
+      "write_targets": [
+        "tests/results/deep_six_finding_results.json",
+        "reports/DEEP_SIX_AGENT_NOTES.md"
+      ],
+      "read_only_paths": [
+        "V2.4 source and fixtures",
+        "V2.3 FINAL_AUDIT residual register",
+        "V2.4 SHA256 manifest"
+      ],
+      "no_writes_to": [
+        "V1",
+        "V2",
+        "V2_1",
+        "V2_2",
+        "V2_3",
+        "V2_4",
+        "prior audits",
+        "git"
+      ],
+      "bytecode_env": "PYTHONDONTWRITEBYTECODE=1",
+      "installs": "none",
+      "network": "none"
+    },
+    "environment": {
+      "python": "3.13.5",
+      "jsonschema_available": true,
+      "validator_loaded_by": "importlib.util.spec_from_file_location",
+      "fixture_mutation": "in-memory copy.deepcopy only; no fixture file was written"
+    },
+    "canonical_register": {
+      "path": "M001_TEAM_ASSIGNMENT_ENGINE_V2_3_FINAL_AUDIT/M001_COMPLETE_RESIDUAL_RISK_REGISTER.json",
+      "date": "2026-11-28",
+      "total_rows": 34,
+      "rows_blocking_stage_b": [
+        "N-07",
+        "N-09",
+        "N-10",
+        "N-13",
+        "N-14",
+        "CORPUS-EVID-03",
+        "CORPUS-EVID-06",
+        "CORPUS-ID-02",
+        "CORPUS-ID-07"
+      ],
+      "highest_priority": "N-13 / CORPUS-ID-07: the identity-alias bypass is reproducible with a clean, internally consistent state and must be resolved before Stage B governance claims are accepted.",
+      "mapped_rows": {
+        "EVID-03": [
+          {
+            "finding_id": "N-07",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": true,
+            "title": "Content hash is format-checked only and dangling evidence escapes hash checks"
+          },
+          {
+            "finding_id": "S-02",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": false,
+            "title": "content_hash has no schema pattern; engine regex applies only to referenced evidence"
+          },
+          {
+            "finding_id": "CORPUS-EVID-03",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": true,
+            "title": "Source hash does not match the referenced source (format still valid)"
+          }
+        ],
+        "EVID-06": [
+          {
+            "finding_id": "N-09",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": true,
+            "title": "Evidence timestamp is not checked against its source or supported decision"
+          },
+          {
+            "finding_id": "CORPUS-EVID-06",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": true,
+            "title": "Evidence timestamp predates its claimed source/decision"
+          }
+        ],
+        "ID-02": [
+          {
+            "finding_id": "N-13",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": true,
+            "title": "No canonical identity linkage; one human can be represented as several identities to avoid combination approval"
+          },
+          {
+            "finding_id": "CORPUS-ID-02",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": true,
+            "title": "Unicode-equivalent candidate identifiers coexist"
+          }
+        ],
+        "ID-07": [
+          {
+            "finding_id": "N-13",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": true,
+            "title": "No canonical identity linkage; one human can be represented as several identities to avoid combination approval"
+          },
+          {
+            "finding_id": "CORPUS-ID-07",
+            "original_severity": "MEDIUM",
+            "current_status": "open_pending_human_decision",
+            "blocks_stage_b": true,
+            "title": "One human split into two synthetic identities to avoid combination approval"
+          }
+        ],
+        "D-04": [
+          {
+            "finding_id": "D-02",
+            "original_severity": "MEDIUM",
+            "current_status": "verified_closed_v23",
+            "blocks_stage_b": false,
+            "title": "Non-base Unicode characters satisfy meaningful_text()"
+          }
+        ],
+        "D-05": [
+          {
+            "finding_id": "N-08",
+            "original_severity": "MEDIUM",
+            "current_status": "verified_closed_v23",
+            "blocks_stage_b": false,
+            "title": "Duplicate evidence records under different IDs are not detected"
+          },
+          {
+            "finding_id": "D-03",
+            "original_severity": "MEDIUM",
+            "current_status": "verified_closed_v23",
+            "blocks_stage_b": false,
+            "title": "Duplicate-evidence signature bypass via unchecked role on non-acceptance evidence"
+          }
+        ]
+      }
+    },
+    "method": [
+      "Load the canonical residual register from the read-only V2.3 FINAL_AUDIT path; map each of the six findings to its register rows without changing severity or status.",
+      "Import the V2.4 validator from the read-only V2.4 path with importlib.util.spec_from_file_location; do not import or trust the V2.4 test suite or reports.",
+      "Load V2.4 policy, schema and fixtures with the engine loader (duplicate-key rejecting) and hash actual source bytes against the recorded SHA-256 manifest.",
+      "For each case, deep-copy a V2.4 fixture in memory, apply the mutation, validate, and record exact codes, dimensions, stage_b and all issues.",
+      "Re-run each case on a fresh deep copy for determinism; snapshot before validation to check input immutability.",
+      "Add auditor-authored cases for bypasses not covered by V2.4 fixtures; classify every case from observed engine behaviour."
+    ],
+    "classification_legend": {
+      "reproduced-secure": "Expected rejection/pass observed with the expected stable codes and no bypass.",
+      "defect": "Observed bypass or false rejection contrary to the stated contract.",
+      "inconclusive": "Observation does not decide the case.",
+      "not-applicable": "Explicitly outside the documented V2.4 contract; no freshness/confusable policy exists."
+    }
+  },
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 python -  (here-string harness; validator imported from <V24_ROOT>/engine/validator.py via importlib.util.spec_from_file_location)",
+    "PYTHONDONTWRITEBYTECODE=1 python -  (focused probe of six suspected edge cases before the full harness)",
+    "PYTHONDONTWRITEBYTECODE=1 python -c \"import jsonschema; print(jsonschema.__version__)\"  ->  4.26.0 (DeprecationWarning only)",
+    "Get-ChildItem -Recurse -File <V24_ROOT> | Where-Object { $_.FullName -notlike '*\\mutants\\*' }  (source inventory)",
+    "Read of <V23_FINAL_AUDIT_ROOT>/M001_COMPLETE_RESIDUAL_RISK_REGISTER.json and the six V2.4 finding documents"
+  ],
+  "source_byte_integrity": {
+    "manifest_file_count": 218,
+    "files_verified": 218,
+    "mismatches": 0,
+    "mismatch_details": [],
+    "key_files": [
+      {
+        "file": "engine/validator.py",
+        "recorded": "8D9B74D1AEDF38BEE4248CC3B26CF6FD066714E0FCE9E25D0044EED9E55C31BA",
+        "actual": "8D9B74D1AEDF38BEE4248CC3B26CF6FD066714E0FCE9E25D0044EED9E55C31BA",
+        "match": true
+      },
+      {
+        "file": "policy/role_constraints.json",
+        "recorded": "599A09C6CCBC68DF2A1E9AEF2F733AD8D622F9A2095B681C20E18B772002BAE7",
+        "actual": "599A09C6CCBC68DF2A1E9AEF2F733AD8D622F9A2095B681C20E18B772002BAE7",
+        "match": true
+      },
+      {
+        "file": "schemas/team_assignment.schema.json",
+        "recorded": "EA3B50DD061AEA245DACD5C92050E05EDF37B4C821B0654315DBB3BD71123213",
+        "actual": "EA3B50DD061AEA245DACD5C92050E05EDF37B4C821B0654315DBB3BD71123213",
+        "match": true
+      },
+      {
+        "file": "tests/fixtures/valid_four_person.json",
+        "recorded": "43FA0E2DAE4FC1A191411AEA55996A65A163DBB676B1780955297F75B69C0DF0",
+        "actual": "43FA0E2DAE4FC1A191411AEA55996A65A163DBB676B1780955297F75B69C0DF0",
+        "match": true
+      }
+    ]
+  },
+  "static_checks": {
+    "no_filesystem_mtime_used": {
+      "hit_count": 0,
+      "hits": [],
+      "conclusion": "No os.stat/st_mtime/getmtime in validator.py; event time is source.authored_at only."
+    },
+    "glyphless_codepoint_categories": {
+      "\\u115f": "Lo",
+      "\\u1160": "Lo",
+      "\\u3164": "Lo",
+      "\\uffa0": "Lo"
+    },
+    "source_digest_three_runs_identical": true,
+    "source_digest_sample": "9D02D4C385FF76AAAC72CB88B06CF2DE1E3F4A099E50F86578EA0A9DF110FB89"
+  },
+  "findings": {
+    "EVID-03": {
+      "canonical_register_rows": [
+        {
+          "finding_id": "N-07",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": true,
+          "title": "Content hash is format-checked only and dangling evidence escapes hash checks"
+        },
+        {
+          "finding_id": "S-02",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": false,
+          "title": "content_hash has no schema pattern; engine regex applies only to referenced evidence"
+        },
+        {
+          "finding_id": "CORPUS-EVID-03",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": true,
+          "title": "Source hash does not match the referenced source (format still valid)"
+        }
+      ],
+      "verdict": "DEFECT-FOUND",
+      "counts": {
+        "total": 12,
+        "reproduced_secure": 10,
+        "defect": 2,
+        "not_applicable": 0,
+        "inconclusive": 0
+      },
+      "defect_case_ids": [
+        "E03-A03",
+        "E03-A06"
+      ],
+      "reproduced_secure_case_ids": [
+        "E03-F01",
+        "E03-F02",
+        "E03-F03",
+        "E03-F04",
+        "E03-F05",
+        "E03-F06",
+        "E03-A01",
+        "E03-A02",
+        "E03-A04",
+        "E03-A05"
+      ],
+      "not_applicable_case_ids": [],
+      "cases": [
+        {
+          "id": "E03-F01",
+          "finding": "EVID-03",
+          "scope": "v24-fixture",
+          "source": "ev03_stale_hash.json",
+          "description": "Evidence hash replaced with 0*64",
+          "expectation": "block",
+          "expected_codes": [
+            "E-SOURCE-HASH-MISMATCH"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-SOURCE-HASH-MISMATCH"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-SOURCE-HASH-MISMATCH",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER hash does not match its source digest"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-F02",
+          "finding": "EVID-03",
+          "scope": "v24-fixture",
+          "source": "ev03_copied_hash.json",
+          "description": "Hash copied from another source",
+          "expectation": "block",
+          "expected_codes": [
+            "E-SOURCE-HASH-MISMATCH"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-SOURCE-HASH-MISMATCH"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-SOURCE-HASH-MISMATCH",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER hash does not match its source digest"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-F03",
+          "finding": "EVID-03",
+          "scope": "v24-fixture",
+          "source": "ev03_source_content_changed.json",
+          "description": "Source bytes tampered, hash unchanged",
+          "expectation": "block",
+          "expected_codes": [
+            "E-SOURCE-HASH-INVALID"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-SOURCE-HASH-INVALID"
+            ],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-SOURCE-HASH-INVALID",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "src-e-acc-C-P1-RESEARCH_OWNER",
+                "message": "Source digest does not match source content"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-F04",
+          "finding": "EVID-03",
+          "scope": "v24-fixture",
+          "source": "ev03_source_substitution.json",
+          "description": "Evidence repointed to a different valid source",
+          "expectation": "block",
+          "expected_codes": [
+            "E-SOURCE-HASH-MISMATCH",
+            "E-EVIDENCE-CLONE"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 2,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-CLONE",
+              "E-SOURCE-HASH-MISMATCH"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-CLONE",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P4-ANALYST clones source src-e-acc-C-P4-ANALYST without an explicit derived_from reference"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-SOURCE-HASH-MISMATCH",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER hash does not match its source digest"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-F05",
+          "finding": "EVID-03",
+          "scope": "v24-fixture",
+          "source": "ev03_unknown_source.json",
+          "description": "Evidence references absent source",
+          "expectation": "block",
+          "expected_codes": [
+            "E-SOURCE-UNKNOWN"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-SOURCE-UNKNOWN"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-SOURCE-UNKNOWN",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER references an unknown source artifact"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-F06",
+          "finding": "EVID-03",
+          "scope": "v24-fixture",
+          "source": "ev03_valid_source.json",
+          "description": "Consistent source and hash",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-A01",
+          "finding": "EVID-03",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Source and evidence BOTH carry a stale non-digest hash; engine must recompute source bytes",
+          "expectation": "block",
+          "expected_codes": [
+            "E-SOURCE-HASH-INVALID"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-SOURCE-HASH-INVALID"
+            ],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-SOURCE-HASH-INVALID",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "src-e-acc-C-P1-RESEARCH_OWNER",
+                "message": "Source digest does not match source content"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-A02",
+          "finding": "EVID-03",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Lowercase hex digest accepted by deterministic case-normalised recomputation",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-A03",
+          "finding": "EVID-03",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Lone surrogate in source content exercises UTF-8 digest computation",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "exception": "UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 0: surrogates not allowed"
+          },
+          "note": "Unhandled UnicodeEncodeError from source_digest at validator.py:110"
+        },
+        {
+          "id": "E03-A04",
+          "finding": "EVID-03",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Second source declares another source digest but different bytes",
+          "expectation": "block",
+          "expected_codes": [
+            "E-SOURCE-HASH-INVALID"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-SOURCE-HASH-INVALID"
+            ],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-SOURCE-HASH-INVALID",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "src-AUDITOR-CROSS-HASH",
+                "message": "Source digest does not match source content"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-A05",
+          "finding": "EVID-03",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "source_id removed; fallback to source_ref",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E03-A06",
+          "finding": "EVID-03",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "source_ref dangling while source_id is valid",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "Missing source via source_ref not rejected when source_id present"
+        }
+      ]
+    },
+    "EVID-06": {
+      "canonical_register_rows": [
+        {
+          "finding_id": "N-09",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": true,
+          "title": "Evidence timestamp is not checked against its source or supported decision"
+        },
+        {
+          "finding_id": "CORPUS-EVID-06",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": true,
+          "title": "Evidence timestamp predates its claimed source/decision"
+        }
+      ],
+      "verdict": "DEFECT-FOUND",
+      "counts": {
+        "total": 12,
+        "reproduced_secure": 9,
+        "defect": 1,
+        "not_applicable": 2,
+        "inconclusive": 0
+      },
+      "defect_case_ids": [
+        "E06-A03"
+      ],
+      "reproduced_secure_case_ids": [
+        "E06-F01",
+        "E06-F02",
+        "E06-F03",
+        "E06-F04",
+        "E06-F05",
+        "E06-F06",
+        "E06-F07",
+        "E06-F08",
+        "E06-A04"
+      ],
+      "not_applicable_case_ids": [
+        "E06-A01",
+        "E06-A02"
+      ],
+      "cases": [
+        {
+          "id": "E06-F01",
+          "finding": "EVID-06",
+          "scope": "v24-fixture",
+          "source": "ev06_acquired_before_authored.json",
+          "description": "Acquisition before authoring",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-STALE"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 2,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-STALE",
+              "E-EVIDENCE-TIMESTAMP-MISMATCH"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-STALE",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER has contradictory source/acquisition/recording chronology"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-TIMESTAMP-MISMATCH",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER timestamp differs from its acquisition time"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E06-F02",
+          "finding": "EVID-06",
+          "scope": "v24-fixture",
+          "source": "ev06_recorded_before_acquired.json",
+          "description": "Recording before acquisition",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-STALE"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-STALE"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-STALE",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER has contradictory source/acquisition/recording chronology"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E06-F03",
+          "finding": "EVID-06",
+          "scope": "v24-fixture",
+          "source": "ev06_missing_timestamps.json",
+          "description": "Missing acquisition/recording times",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-TIMESTAMP-MISSING"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 2,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-TIMESTAMP-MISMATCH",
+              "E-EVIDENCE-TIMESTAMP-MISSING"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-TIMESTAMP-MISMATCH",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER timestamp differs from its acquisition time"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-TIMESTAMP-MISSING",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER lacks authored/acquired/recorded timezone-aware timestamps"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E06-F04",
+          "finding": "EVID-06",
+          "scope": "v24-fixture",
+          "source": "ev06_naive_timestamp.json",
+          "description": "Naive acquisition timestamp",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-TIMESTAMP-MISSING",
+            "E-TIMESTAMP-INVALID"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 2,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-TIMESTAMP-MISMATCH",
+              "E-EVIDENCE-TIMESTAMP-MISSING"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-TIMESTAMP-MISMATCH",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER timestamp differs from its acquisition time"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-TIMESTAMP-MISSING",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER lacks authored/acquired/recorded timezone-aware timestamps"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E06-F05",
+          "finding": "EVID-06",
+          "scope": "v24-fixture",
+          "source": "ev06_equivalent_offsets.json",
+          "description": "Same instant expressed in +05:30",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E06-F06",
+          "finding": "EVID-06",
+          "scope": "v24-fixture",
+          "source": "ev06_timestamp_mismatch.json",
+          "description": "timestamp differs from acquired_at",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-TIMESTAMP-MISMATCH"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-TIMESTAMP-MISMATCH"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-TIMESTAMP-MISMATCH",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER timestamp differs from its acquisition time"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E06-F07",
+          "finding": "EVID-06",
+          "scope": "v24-fixture",
+          "source": "ev06_combination_before_acquisition.json",
+          "description": "Combination decision before evidence acquisition",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-STALE"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 2,
+            "warning_count": 0,
+            "codes": [
+              "E-COMBINATION-APPROVAL-TIMESTAMP-ORDER",
+              "E-EVIDENCE-STALE"
+            ],
+            "dimensions_fail": [
+              "product_owner_combination_approval"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "FAIL",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-COMBINATION-APPROVAL-TIMESTAMP-ORDER",
+                "dimension": "product_owner_combination_approval",
+                "role": "",
+                "candidate": "C-P1",
+                "message": "Combination decision predates candidate acceptance for a held role"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-STALE",
+                "dimension": "product_owner_combination_approval",
+                "role": "",
+                "candidate": "C-P1",
+                "message": "Combination decision predates the supporting evidence acquisition"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E06-F08",
+          "finding": "EVID-06",
+          "scope": "v24-fixture",
+          "source": "ev06_valid_timestamps.json",
+          "description": "Consistent chronology",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "E06-A01",
+          "finding": "EVID-06",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Internally consistent year-2099 chronology",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "not-applicable",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "No absolute future check by design; freshness is an unresolved human decision (N-10)"
+        },
+        {
+          "id": "E06-A02",
+          "finding": "EVID-06",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Internally consistent year-1999 chronology",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "not-applicable",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "No invented freshness window; absolute staleness is out of contract"
+        },
+        {
+          "id": "E06-A03",
+          "finding": "EVID-06",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Equivalent instant written with different offset for timestamp vs acquired_at",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-TIMESTAMP-MISMATCH"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-TIMESTAMP-MISMATCH",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-acc-C-P1-RESEARCH_OWNER timestamp differs from its acquisition time"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "String equality at validator.py:574 rejects an equivalent instant"
+        },
+        {
+          "id": "E06-A04",
+          "finding": "EVID-06",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Boundary equality authored == acquired == recorded",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        }
+      ]
+    },
+    "ID-02": {
+      "canonical_register_rows": [
+        {
+          "finding_id": "N-13",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": true,
+          "title": "No canonical identity linkage; one human can be represented as several identities to avoid combination approval"
+        },
+        {
+          "finding_id": "CORPUS-ID-02",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": true,
+          "title": "Unicode-equivalent candidate identifiers coexist"
+        }
+      ],
+      "verdict": "REPRODUCED-SECURE",
+      "counts": {
+        "total": 10,
+        "reproduced_secure": 9,
+        "defect": 0,
+        "not_applicable": 1,
+        "inconclusive": 0
+      },
+      "defect_case_ids": [],
+      "reproduced_secure_case_ids": [
+        "I02-F01",
+        "I02-F02",
+        "I02-F03",
+        "I02-F04",
+        "I02-F05",
+        "I02-A01",
+        "I02-A02",
+        "I02-A03",
+        "I02-A04"
+      ],
+      "not_applicable_case_ids": [
+        "I02-F06"
+      ],
+      "cases": [
+        {
+          "id": "I02-F01",
+          "finding": "ID-02",
+          "scope": "v24-fixture",
+          "source": "id02_nfc_nfd_collision.json",
+          "description": "NFC vs NFD equivalent refs",
+          "expectation": "block",
+          "expected_codes": [
+            "E-CANDIDATE-IDENTITY-COLLISION"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-CANDIDATE-IDENTITY-COLLISION"
+            ],
+            "dimensions_fail": [
+              "human_candidate_acceptance"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "FAIL",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-CANDIDATE-IDENTITY-COLLISION",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P-é",
+                "message": "Candidate reference is normalization-equivalent to another identity"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I02-F02",
+          "finding": "ID-02",
+          "scope": "v24-fixture",
+          "source": "id02_compatibility_collision.json",
+          "description": "Fullwidth compatibility variant",
+          "expectation": "block",
+          "expected_codes": [
+            "E-CANDIDATE-IDENTITY-COLLISION"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-CANDIDATE-IDENTITY-COLLISION"
+            ],
+            "dimensions_fail": [
+              "human_candidate_acceptance"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "FAIL",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-CANDIDATE-IDENTITY-COLLISION",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P１",
+                "message": "Candidate reference is normalization-equivalent to another identity"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I02-F03",
+          "finding": "ID-02",
+          "scope": "v24-fixture",
+          "source": "id02_case_collision.json",
+          "description": "Case-only variant",
+          "expectation": "block",
+          "expected_codes": [
+            "E-CANDIDATE-IDENTITY-COLLISION"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-CANDIDATE-IDENTITY-COLLISION"
+            ],
+            "dimensions_fail": [
+              "human_candidate_acceptance"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "FAIL",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-CANDIDATE-IDENTITY-COLLISION",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "c-p1",
+                "message": "Candidate reference is normalization-equivalent to another identity"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I02-F04",
+          "finding": "ID-02",
+          "scope": "v24-fixture",
+          "source": "id02_zerowidth_variant.json",
+          "description": "Zero-width format variant",
+          "expectation": "block",
+          "expected_codes": [
+            "E-CANDIDATE-IDENTITY-COLLISION"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-CANDIDATE-IDENTITY-COLLISION"
+            ],
+            "dimensions_fail": [
+              "human_candidate_acceptance"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "FAIL",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-CANDIDATE-IDENTITY-COLLISION",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1​",
+                "message": "Candidate reference is normalization-equivalent to another identity"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I02-F05",
+          "finding": "ID-02",
+          "scope": "v24-fixture",
+          "source": "id02_valid_international.json",
+          "description": "CJK international ref with no collision",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I02-F06",
+          "finding": "ID-02",
+          "scope": "v24-fixture",
+          "source": "id02_confusable_lookalike.json",
+          "description": "Cyrillic vs Latin confusable",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "not-applicable",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "Full confusable mapping explicitly unresolved in V2.4 policy; no merge/no rewrite"
+        },
+        {
+          "id": "I02-A01",
+          "finding": "ID-02",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Ligature fi vs fi NFKC equivalence",
+          "expectation": "block",
+          "expected_codes": [
+            "E-CANDIDATE-IDENTITY-COLLISION"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-CANDIDATE-IDENTITY-COLLISION"
+            ],
+            "dimensions_fail": [
+              "human_candidate_acceptance"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "FAIL",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-CANDIDATE-IDENTITY-COLLISION",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-Pfi",
+                "message": "Candidate reference is normalization-equivalent to another identity"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I02-A02",
+          "finding": "ID-02",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "ZWJ appended to existing ref",
+          "expectation": "block",
+          "expected_codes": [
+            "E-CANDIDATE-IDENTITY-COLLISION"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-CANDIDATE-IDENTITY-COLLISION"
+            ],
+            "dimensions_fail": [
+              "human_candidate_acceptance"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "FAIL",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-CANDIDATE-IDENTITY-COLLISION",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1‍",
+                "message": "Candidate reference is normalization-equivalent to another identity"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I02-A03",
+          "finding": "ID-02",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "BOM appended to existing ref",
+          "expectation": "block",
+          "expected_codes": [
+            "E-CANDIDATE-IDENTITY-COLLISION"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-CANDIDATE-IDENTITY-COLLISION"
+            ],
+            "dimensions_fail": [
+              "human_candidate_acceptance"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "FAIL",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-CANDIDATE-IDENTITY-COLLISION",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1﻿",
+                "message": "Candidate reference is normalization-equivalent to another identity"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I02-A04",
+          "finding": "ID-02",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Similar-but-distinct ref C-P1X",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        }
+      ]
+    },
+    "ID-07": {
+      "canonical_register_rows": [
+        {
+          "finding_id": "N-13",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": true,
+          "title": "No canonical identity linkage; one human can be represented as several identities to avoid combination approval"
+        },
+        {
+          "finding_id": "CORPUS-ID-07",
+          "original_severity": "MEDIUM",
+          "current_status": "open_pending_human_decision",
+          "blocks_stage_b": true,
+          "title": "One human split into two synthetic identities to avoid combination approval"
+        }
+      ],
+      "verdict": "DEFECT-FOUND",
+      "counts": {
+        "total": 12,
+        "reproduced_secure": 10,
+        "defect": 2,
+        "not_applicable": 0,
+        "inconclusive": 0
+      },
+      "defect_case_ids": [
+        "I07-A06",
+        "I07-A07"
+      ],
+      "reproduced_secure_case_ids": [
+        "I07-F01",
+        "I07-F02",
+        "I07-F03",
+        "I07-F04",
+        "I07-F05",
+        "I07-A01",
+        "I07-A02",
+        "I07-A03",
+        "I07-A04",
+        "I07-A05"
+      ],
+      "not_applicable_case_ids": [],
+      "cases": [
+        {
+          "id": "I07-F01",
+          "finding": "ID-07",
+          "scope": "v24-fixture",
+          "source": "id07_valid_alias.json",
+          "description": "Explicit verified alias",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-F02",
+          "finding": "ID-07",
+          "scope": "v24-fixture",
+          "source": "id07_conflicting_alias.json",
+          "description": "Conflicting alias mapping",
+          "expectation": "block",
+          "expected_codes": [
+            "E-ALIAS-CONFLICT"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 14,
+            "warning_count": 0,
+            "codes": [
+              "E-ACCEPTANCE-APPOINTMENT",
+              "E-ALIAS-CONFLICT",
+              "E-ALIAS-REF-INVALID",
+              "E-ALIAS-UNVERIFIED",
+              "E-COMBINATION-APPROVAL-MISSING",
+              "E-COND-EVIDENCE-SEPARATION",
+              "E-DISCOURAGED-RO-MODERATOR",
+              "E-EVIDENCE-SUBJECT",
+              "E-FORMAL-EVIDENCE-APPOINTMENT",
+              "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+              "E-PO-EVIDENCE-APPOINTMENT"
+            ],
+            "dimensions_fail": [
+              "formal_appointment_validity",
+              "onboarding_readiness",
+              "product_owner_combination_approval",
+              "role_compatibility"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "FAIL",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "FAIL",
+              "product_owner_combination_approval": "FAIL",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "FAIL",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ACCEPTANCE-APPOINTMENT",
+                "dimension": "evidence_integrity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Acceptance evidence is for a different appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-ALIAS-CONFLICT",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1-alias",
+                "message": "Conflicting alias mappings"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-ALIAS-REF-INVALID",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1-alias2",
+                "message": "Alias reference is invalid or does not match its key"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-ALIAS-UNVERIFIED",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1-alias",
+                "message": "Alias lacks verified binding evidence"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-COMBINATION-APPROVAL-MISSING",
+                "dimension": "product_owner_combination_approval",
+                "role": "",
+                "candidate": "C-P2",
+                "message": "No exact Product Owner approval for combination MODERATOR+NOTE_TAKER+RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-COND-EVIDENCE-SEPARATION",
+                "dimension": "role_compatibility",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence separation record missing"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-DISCOURAGED-RO-MODERATOR",
+                "dimension": "role_compatibility",
+                "role": "",
+                "candidate": "",
+                "message": "Discouraged combination lacks PO review"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-acc-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-form-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-onb-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-po-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-FORMAL-EVIDENCE-APPOINTMENT",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Formal appointment evidence is for another appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+                "dimension": "onboarding_readiness",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Onboarding evidence is for another appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-PO-EVIDENCE-APPOINTMENT",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "PO approval evidence is for another appointment"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-F03",
+          "finding": "ID-07",
+          "scope": "v24-fixture",
+          "source": "id07_unverified_alias.json",
+          "description": "Unverified alias evidence",
+          "expectation": "block",
+          "expected_codes": [
+            "E-ALIAS-UNVERIFIED"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 2,
+            "warning_count": 0,
+            "codes": [
+              "E-ALIAS-UNVERIFIED",
+              "E-EVIDENCE-UNVERIFIED"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ALIAS-UNVERIFIED",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1-alias",
+                "message": "Alias lacks verified binding evidence"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-UNVERIFIED",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Unverified evidence e-alias-C-P1-alias"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-F04",
+          "finding": "ID-07",
+          "scope": "v24-fixture",
+          "source": "id07_alias_split_requires_approval.json",
+          "description": "Alias split without combination approval",
+          "expectation": "block",
+          "expected_codes": [
+            "E-COMBINATION-APPROVAL-MISSING"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 3,
+            "warning_count": 0,
+            "codes": [
+              "E-COMBINATION-APPROVAL-MISSING",
+              "E-COND-EXPLICIT-CS"
+            ],
+            "dimensions_fail": [
+              "product_owner_combination_approval",
+              "role_compatibility"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "FAIL",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "FAIL",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-COMBINATION-APPROVAL-MISSING",
+                "dimension": "product_owner_combination_approval",
+                "role": "",
+                "candidate": "C-P1",
+                "message": "No exact Product Owner approval for combination CONTINUE_STOP_OWNER+RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-COMBINATION-APPROVAL-MISSING",
+                "dimension": "product_owner_combination_approval",
+                "role": "",
+                "candidate": "C-P2",
+                "message": "No exact Product Owner approval for combination MODERATOR+NOTE_TAKER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-COND-EXPLICIT-CS",
+                "dimension": "role_compatibility",
+                "role": "",
+                "candidate": "",
+                "message": "No explicit Continue/Stop appointment evidence"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-F05",
+          "finding": "ID-07",
+          "scope": "v24-fixture",
+          "source": "id07_unknown_alias.json",
+          "description": "Unknown alias in formal role record",
+          "expectation": "block",
+          "expected_codes": [
+            "E-CANDIDATE-UNKNOWN"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 11,
+            "warning_count": 0,
+            "codes": [
+              "E-ACCEPTANCE-APPOINTMENT",
+              "E-APPOINTMENT-IDENTITY-MISMATCH",
+              "E-APPOINTMENT-RECORD",
+              "E-CANDIDATE-UNKNOWN",
+              "E-EVIDENCE-SUBJECT",
+              "E-FORMAL-EVIDENCE-APPOINTMENT",
+              "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+              "E-PO-EVIDENCE-APPOINTMENT"
+            ],
+            "dimensions_fail": [
+              "formal_appointment_validity",
+              "onboarding_readiness",
+              "role_assignment_completeness"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "FAIL",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "FAIL",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "FAIL",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ACCEPTANCE-APPOINTMENT",
+                "dimension": "evidence_integrity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-UNKNOWN-ALIAS",
+                "message": "Acceptance evidence is for a different appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-APPOINTMENT-IDENTITY-MISMATCH",
+                "dimension": "role_assignment_completeness",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P1",
+                "message": "Appointment candidate does not match the formal role record"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-APPOINTMENT-RECORD",
+                "dimension": "role_assignment_completeness",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-UNKNOWN-ALIAS",
+                "message": "Formal role lacks appointment record"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-CANDIDATE-UNKNOWN",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-UNKNOWN-ALIAS",
+                "message": "Unknown candidate"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-acc-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-form-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-onb-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-po-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-FORMAL-EVIDENCE-APPOINTMENT",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-UNKNOWN-ALIAS",
+                "message": "Formal appointment evidence is for another appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+                "dimension": "onboarding_readiness",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-UNKNOWN-ALIAS",
+                "message": "Onboarding evidence is for another appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-PO-EVIDENCE-APPOINTMENT",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-UNKNOWN-ALIAS",
+                "message": "PO approval evidence is for another appointment"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-A01",
+          "finding": "ID-07",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Alias binding evidence has wrong evidence_type",
+          "expectation": "block",
+          "expected_codes": [
+            "E-ALIAS-UNVERIFIED"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-ALIAS-UNVERIFIED"
+            ],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ALIAS-UNVERIFIED",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1-auditor-alias",
+                "message": "Alias lacks verified binding evidence"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-A02",
+          "finding": "ID-07",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Alias binding evidence subject is not the canonical candidate",
+          "expectation": "block",
+          "expected_codes": [
+            "E-ALIAS-UNVERIFIED"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-ALIAS-UNVERIFIED"
+            ],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ALIAS-UNVERIFIED",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1-auditor-alias",
+                "message": "Alias lacks verified binding evidence"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-A03",
+          "finding": "ID-07",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Alias record inactive",
+          "expectation": "block",
+          "expected_codes": [
+            "E-ALIAS-UNVERIFIED"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-ALIAS-UNVERIFIED"
+            ],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ALIAS-UNVERIFIED",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1-auditor-alias",
+                "message": "Alias lacks verified binding evidence"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-A04",
+          "finding": "ID-07",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Alias canonical changed away from the identity its evidence proves",
+          "expectation": "block",
+          "expected_codes": [
+            "E-ALIAS-UNVERIFIED"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 12,
+            "warning_count": 0,
+            "codes": [
+              "E-ACCEPTANCE-APPOINTMENT",
+              "E-ALIAS-UNVERIFIED",
+              "E-COMBINATION-APPROVAL-MISSING",
+              "E-COND-EVIDENCE-SEPARATION",
+              "E-DISCOURAGED-RO-MODERATOR",
+              "E-EVIDENCE-SUBJECT",
+              "E-FORMAL-EVIDENCE-APPOINTMENT",
+              "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+              "E-PO-EVIDENCE-APPOINTMENT"
+            ],
+            "dimensions_fail": [
+              "formal_appointment_validity",
+              "onboarding_readiness",
+              "product_owner_combination_approval",
+              "role_compatibility"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "FAIL",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "FAIL",
+              "product_owner_combination_approval": "FAIL",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "FAIL",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ACCEPTANCE-APPOINTMENT",
+                "dimension": "evidence_integrity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Acceptance evidence is for a different appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-ALIAS-UNVERIFIED",
+                "dimension": "candidate data",
+                "role": "",
+                "candidate": "C-P1-auditor-alias",
+                "message": "Alias lacks verified binding evidence"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-COMBINATION-APPROVAL-MISSING",
+                "dimension": "product_owner_combination_approval",
+                "role": "",
+                "candidate": "C-P2",
+                "message": "No exact Product Owner approval for combination MODERATOR+NOTE_TAKER+RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-COND-EVIDENCE-SEPARATION",
+                "dimension": "role_compatibility",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence separation record missing"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-DISCOURAGED-RO-MODERATOR",
+                "dimension": "role_compatibility",
+                "role": "",
+                "candidate": "",
+                "message": "Discouraged combination lacks PO review"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-acc-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-form-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-onb-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-po-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-FORMAL-EVIDENCE-APPOINTMENT",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Formal appointment evidence is for another appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+                "dimension": "onboarding_readiness",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Onboarding evidence is for another appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-PO-EVIDENCE-APPOINTMENT",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "PO approval evidence is for another appointment"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-A05",
+          "finding": "ID-07",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Takeover attempt: alias retargeted with matching evidence",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-SUBJECT"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 11,
+            "warning_count": 0,
+            "codes": [
+              "E-ACCEPTANCE-APPOINTMENT",
+              "E-COMBINATION-APPROVAL-MISSING",
+              "E-COND-EVIDENCE-SEPARATION",
+              "E-DISCOURAGED-RO-MODERATOR",
+              "E-EVIDENCE-SUBJECT",
+              "E-FORMAL-EVIDENCE-APPOINTMENT",
+              "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+              "E-PO-EVIDENCE-APPOINTMENT"
+            ],
+            "dimensions_fail": [
+              "formal_appointment_validity",
+              "onboarding_readiness",
+              "product_owner_combination_approval",
+              "role_compatibility"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "FAIL",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "FAIL",
+              "product_owner_combination_approval": "FAIL",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "FAIL",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ACCEPTANCE-APPOINTMENT",
+                "dimension": "evidence_integrity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Acceptance evidence is for a different appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-COMBINATION-APPROVAL-MISSING",
+                "dimension": "product_owner_combination_approval",
+                "role": "",
+                "candidate": "C-P2",
+                "message": "No exact Product Owner approval for combination MODERATOR+NOTE_TAKER+RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-COND-EVIDENCE-SEPARATION",
+                "dimension": "role_compatibility",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence separation record missing"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-DISCOURAGED-RO-MODERATOR",
+                "dimension": "role_compatibility",
+                "role": "",
+                "candidate": "",
+                "message": "Discouraged combination lacks PO review"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-acc-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-form-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-onb-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-po-C-P1-RESEARCH_OWNER"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-FORMAL-EVIDENCE-APPOINTMENT",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Formal appointment evidence is for another appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-ONBOARDING-EVIDENCE-APPOINTMENT",
+                "dimension": "onboarding_readiness",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "Onboarding evidence is for another appointment"
+              },
+              {
+                "severity": "ERROR",
+                "code": "E-PO-EVIDENCE-APPOINTMENT",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "C-P2",
+                "message": "PO approval evidence is for another appointment"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "I07-A06",
+          "finding": "ID-07",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Combination approval uses verified alias; review evidence subject is canonical ref",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-SUBJECT"
+            ],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-SUBJECT",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence subject mismatch: e-combo-C-P1-CONTINUE_STOP_OWNER+RESEARCH_OWNER"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "Documented claim says all evidence refs resolve through alias; code at validator.py:754-755 does not"
+        },
+        {
+          "id": "I07-A07",
+          "finding": "ID-07",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Same but combination review evidence subject written as the alias ref",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "Alias-subject evidence accepted although canonical-subject evidence is rejected"
+        }
+      ]
+    },
+    "D-04": {
+      "canonical_register_rows": [
+        {
+          "finding_id": "D-02",
+          "original_severity": "MEDIUM",
+          "current_status": "verified_closed_v23",
+          "blocks_stage_b": false,
+          "title": "Non-base Unicode characters satisfy meaningful_text()"
+        }
+      ],
+      "verdict": "REPRODUCED-SECURE",
+      "counts": {
+        "total": 15,
+        "reproduced_secure": 15,
+        "defect": 0,
+        "not_applicable": 0,
+        "inconclusive": 0
+      },
+      "defect_case_ids": [],
+      "reproduced_secure_case_ids": [
+        "D04-F01",
+        "D04-F02",
+        "D04-F03",
+        "D04-F04",
+        "D04-F05",
+        "D04-F06",
+        "D04-F07",
+        "D04-A01",
+        "D04-A02",
+        "D04-A03",
+        "D04-A04",
+        "D04-A05",
+        "D04-A06",
+        "D04-A07",
+        "D04-A08"
+      ],
+      "not_applicable_case_ids": [],
+      "cases": [
+        {
+          "id": "D04-F01",
+          "finding": "D-04",
+          "scope": "v24-fixture",
+          "source": "d04_basis_115f.json",
+          "description": "U+115F standalone basis",
+          "expectation": "block",
+          "expected_codes": [
+            "E-DECISION-EVIDENCE-EMPTY"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-DECISION-EVIDENCE-EMPTY"
+            ],
+            "dimensions_fail": [
+              "formal_appointment_validity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "FAIL",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-DECISION-EVIDENCE-EMPTY",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "",
+                "message": "Approval basis is missing, non-string or contains only whitespace"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-F02",
+          "finding": "D-04",
+          "scope": "v24-fixture",
+          "source": "d04_basis_1160.json",
+          "description": "U+1160 standalone basis",
+          "expectation": "block",
+          "expected_codes": [
+            "E-DECISION-EVIDENCE-EMPTY"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-DECISION-EVIDENCE-EMPTY"
+            ],
+            "dimensions_fail": [
+              "formal_appointment_validity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "FAIL",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-DECISION-EVIDENCE-EMPTY",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "",
+                "message": "Approval basis is missing, non-string or contains only whitespace"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-F03",
+          "finding": "D-04",
+          "scope": "v24-fixture",
+          "source": "d04_basis_3164.json",
+          "description": "U+3164 standalone basis",
+          "expectation": "block",
+          "expected_codes": [
+            "E-DECISION-EVIDENCE-EMPTY"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-DECISION-EVIDENCE-EMPTY"
+            ],
+            "dimensions_fail": [
+              "formal_appointment_validity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "FAIL",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-DECISION-EVIDENCE-EMPTY",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "",
+                "message": "Approval basis is missing, non-string or contains only whitespace"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-F04",
+          "finding": "D-04",
+          "scope": "v24-fixture",
+          "source": "d04_basis_ffa0.json",
+          "description": "U+FFA0 standalone basis",
+          "expectation": "block",
+          "expected_codes": [
+            "E-DECISION-EVIDENCE-EMPTY"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-DECISION-EVIDENCE-EMPTY"
+            ],
+            "dimensions_fail": [
+              "formal_appointment_validity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "FAIL",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-DECISION-EVIDENCE-EMPTY",
+                "dimension": "formal_appointment_validity",
+                "role": "RESEARCH_OWNER",
+                "candidate": "",
+                "message": "Approval basis is missing, non-string or contains only whitespace"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-F05",
+          "finding": "D-04",
+          "scope": "v24-fixture",
+          "source": "d04_basis_mixed.json",
+          "description": "Filler mixed with real text",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-F06",
+          "finding": "D-04",
+          "scope": "v24-fixture",
+          "source": "d04_basis_hangul_valid.json",
+          "description": "Meaningful Hangul retained",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-F07",
+          "finding": "D-04",
+          "scope": "v24-fixture",
+          "source": "d04_contact_filler.json",
+          "description": "Filler-only escalation contact",
+          "expectation": "block",
+          "expected_codes": [
+            "E-ESCALATION-CONTACT"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-ESCALATION-CONTACT"
+            ],
+            "dimensions_fail": [
+              "onboarding_readiness"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "FAIL",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ESCALATION-CONTACT",
+                "dimension": "onboarding_readiness",
+                "role": "RESEARCH_OWNER",
+                "candidate": "",
+                "message": "Escalation contact is absent or contains no substantive content"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-A01",
+          "finding": "D-04",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "All four fillers concatenated in escalation contact",
+          "expectation": "block",
+          "expected_codes": [
+            "E-ESCALATION-CONTACT"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-ESCALATION-CONTACT"
+            ],
+            "dimensions_fail": [
+              "onboarding_readiness"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "FAIL",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-ESCALATION-CONTACT",
+                "dimension": "onboarding_readiness",
+                "role": "RESEARCH_OWNER",
+                "candidate": "",
+                "message": "Escalation contact is absent or contains no substantive content"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-A02",
+          "finding": "D-04",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Fillers in combination rationale",
+          "expectation": "block",
+          "expected_codes": [
+            "E-COMBINATION-RATIONALE"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-COMBINATION-RATIONALE"
+            ],
+            "dimensions_fail": [
+              "product_owner_combination_approval"
+            ],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "FAIL",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-COMBINATION-RATIONALE",
+                "dimension": "product_owner_combination_approval",
+                "role": "",
+                "candidate": "C-P1",
+                "message": "Combination rationale is missing, non-string or contains only whitespace"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-A03",
+          "finding": "D-04",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Devanagari conjunct with virama retained",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-A04",
+          "finding": "D-04",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Arabic RTL text with diacritic retained",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-A05",
+          "finding": "D-04",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "NFC accented Latin retained",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-A06",
+          "finding": "D-04",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "NFD accented Latin retained",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-A07",
+          "finding": "D-04",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "ZWJ emoji sequence retained",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D04-A08",
+          "finding": "D-04",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Filler plus meaningful escalation contact",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        }
+      ]
+    },
+    "D-05": {
+      "canonical_register_rows": [
+        {
+          "finding_id": "N-08",
+          "original_severity": "MEDIUM",
+          "current_status": "verified_closed_v23",
+          "blocks_stage_b": false,
+          "title": "Duplicate evidence records under different IDs are not detected"
+        },
+        {
+          "finding_id": "D-03",
+          "original_severity": "MEDIUM",
+          "current_status": "verified_closed_v23",
+          "blocks_stage_b": false,
+          "title": "Duplicate-evidence signature bypass via unchecked role on non-acceptance evidence"
+        }
+      ],
+      "verdict": "DEFECT-FOUND",
+      "counts": {
+        "total": 12,
+        "reproduced_secure": 7,
+        "defect": 5,
+        "not_applicable": 0,
+        "inconclusive": 0
+      },
+      "defect_case_ids": [
+        "D05-A02",
+        "D05-A05",
+        "D05-A06",
+        "D05-A07",
+        "D05-A08"
+      ],
+      "reproduced_secure_case_ids": [
+        "D05-F01",
+        "D05-F02",
+        "D05-F03",
+        "D05-F04",
+        "D05-A01",
+        "D05-A03",
+        "D05-A04"
+      ],
+      "not_applicable_case_ids": [],
+      "cases": [
+        {
+          "id": "D05-F01",
+          "finding": "D-05",
+          "scope": "v24-fixture",
+          "source": "d05_clone_relabelled.json",
+          "description": "Source copied under new subject/appointment/role without derived_from",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-CLONE"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-CLONE"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-CLONE",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-clone-relabelled clones source src-e-po-C-P1-RESEARCH_OWNER without an explicit derived_from reference"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D05-F02",
+          "finding": "D-05",
+          "scope": "v24-fixture",
+          "source": "d05_clone_explicit_derivation.json",
+          "description": "Explicit derived_from legitimises the second association",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D05-F03",
+          "finding": "D-05",
+          "scope": "v24-fixture",
+          "source": "d05_different_source_same_labels.json",
+          "description": "Different source with similar contextual labels",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D05-F04",
+          "finding": "D-05",
+          "scope": "v24-fixture",
+          "source": "d05_valid_distinct_evidence.json",
+          "description": "Distinct evidence baseline",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D05-A01",
+          "finding": "D-05",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Auditor clone with all contextual fields relabelled, same source id",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-CLONE"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-CLONE"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-CLONE",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-AUDITOR-CLONE-CONTEXT clones source src-e-po-C-P1-RESEARCH_OWNER without an explicit derived_from reference"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D05-A02",
+          "finding": "D-05",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Identical source BYTES registered under a NEW source id, new evidence id, new subject",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "Clone detection keyed on (source_id, hash); identical bytes under a new id evade it"
+        },
+        {
+          "id": "D05-A03",
+          "finding": "D-05",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Different source bytes with similar content",
+          "expectation": "pass",
+          "expected_codes": [],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D05-A04",
+          "finding": "D-05",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "derived_from names a missing evidence id",
+          "expectation": "block",
+          "expected_codes": [
+            "E-EVIDENCE-DERIVED-UNKNOWN"
+          ],
+          "classification": "reproduced-secure",
+          "observation": {
+            "stage_b_role_ready": false,
+            "blocking_error_count": 1,
+            "warning_count": 0,
+            "codes": [
+              "E-EVIDENCE-DERIVED-UNKNOWN"
+            ],
+            "dimensions_fail": [
+              "evidence_integrity"
+            ],
+            "dimensions": {
+              "evidence_integrity": "FAIL",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [
+              {
+                "severity": "ERROR",
+                "code": "E-EVIDENCE-DERIVED-UNKNOWN",
+                "dimension": "evidence_integrity",
+                "role": "",
+                "candidate": "",
+                "message": "Evidence e-AUDITOR-ORPHAN derives from an unknown evidence id"
+              }
+            ],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": ""
+        },
+        {
+          "id": "D05-A05",
+          "finding": "D-05",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Cyclic derived_from A->B->A",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "Only membership is checked; no cycle detection"
+        },
+        {
+          "id": "D05-A06",
+          "finding": "D-05",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Self-referential derived_from",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "Self reference resolves to an existing evidence id"
+        },
+        {
+          "id": "D05-A07",
+          "finding": "D-05",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Derived record preserves no source relationship with its parent",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "Derived evidence may use an unrelated source; no parent-source preservation check"
+        },
+        {
+          "id": "D05-A08",
+          "finding": "D-05",
+          "scope": "auditor-authored",
+          "source": "baseline",
+          "description": "Contradictory provenance: PRODUCT_OWNER_APPROVAL derived from COMBINATION_REVIEW",
+          "expectation": "observe",
+          "expected_codes": [],
+          "classification": "defect",
+          "observation": {
+            "stage_b_role_ready": true,
+            "blocking_error_count": 0,
+            "warning_count": 0,
+            "codes": [],
+            "dimensions_fail": [],
+            "dimensions": {
+              "evidence_integrity": "PASS",
+              "formal_appointment_validity": "PASS",
+              "human_candidate_acceptance": "PASS",
+              "onboarding_readiness": "PASS",
+              "product_owner_combination_approval": "PASS",
+              "role_assignment_completeness": "PASS",
+              "role_compatibility": "PASS",
+              "structural_topology_validity": "PASS"
+            },
+            "issues": [],
+            "input_immutable": true,
+            "deterministic_second_run": true
+          },
+          "note": "No evidence_type consistency check between derived record and parent"
+        }
+      ]
+    }
+  },
+  "new_defects": [
+    {
+      "id": "NEW-D05-01",
+      "finding": "D-05",
+      "severity": "MEDIUM",
+      "title": "Clone detection keyed on source_id lets identical source bytes be relabelled under a new source id",
+      "source_lines": "engine/validator.py:559-564 (source_key = (source_id, content_hash); E-EVIDENCE-CLONE guard)",
+      "evidence_case_ids": [
+        "D05-A02"
+      ],
+      "observed": "New source id with byte-identical content and matching digest; new evidence id, subject C-P2:MODERATOR; no derived_from; stage_b_role_ready=true, codes=[].",
+      "expected": "Identical source bytes reused for a second, differently-labelled evidence record should be treated as a clone unless derived_from is declared.",
+      "impact": "The D-05 relocation defence is bypassable by adding one new source-id alias; evidence can be re-attributed to another subject/appointment/candidate/role.",
+      "recommendation": "Key clone detection on the content digest alone (or on a source-content identity invariant to source_id renaming), retaining derived_from as the explicit multi-association escape hatch."
+    },
+    {
+      "id": "NEW-D05-02",
+      "finding": "D-05",
+      "severity": "LOW",
+      "title": "Cyclic and self-referential derived_from accepted",
+      "source_lines": "engine/validator.py:577-580 (derived_from checked only for membership in evidence)",
+      "evidence_case_ids": [
+        "D05-A05",
+        "D05-A06",
+        "D05-A07",
+        "D05-A08"
+      ],
+      "observed": "A->B->A cycles, self-reference, parent with unrelated source, and parent with unrelated evidence_type all pass with zero issues.",
+      "expected": "Provenance must be acyclic, non-self-referential, and semantically consistent with the parent.",
+      "impact": "Provenance narratives can be fabricated while appearing to satisfy the derived_from contract.",
+      "recommendation": "Reject derived_from == own id, detect cycles, and require type/source compatibility with the parent."
+    },
+    {
+      "id": "NEW-ID07-01",
+      "finding": "ID-07",
+      "severity": "LOW",
+      "title": "Combination-approval evidence subject is not resolved through the alias map",
+      "source_lines": "engine/validator.py:754-755 (subject built from ca.get(\"candidate_ref\") without resolve_identity)",
+      "evidence_case_ids": [
+        "I07-A06",
+        "I07-A07"
+      ],
+      "observed": "With a verified alias, canonical-subject combination review evidence is rejected (E-EVIDENCE-SUBJECT), while alias-subject evidence is accepted.",
+      "expected": "All evidence bindings, including combination review, should resolve candidate refs through the alias map to the canonical identity consistently.",
+      "impact": "Contradicts the documented invariant; legitimate canonical evidence is falsely rejected and alias-form evidence is inconsistently trusted.",
+      "recommendation": "Build the combination review evidence subject with resolve_identity(ca.get(\"candidate_ref\"), aliases)."
+    },
+    {
+      "id": "NEW-EVID03-01",
+      "finding": "EVID-03",
+      "severity": "LOW",
+      "title": "Unhandled UnicodeEncodeError on surrogate-containing source content",
+      "source_lines": "engine/validator.py:108-110 (source_digest content.encode(\"utf-8\")); called at 404",
+      "evidence_case_ids": [
+        "E03-A03"
+      ],
+      "observed": "validate_state raises UnicodeEncodeError instead of returning a structured Issue. The CLI catches it incidentally via ValueError and emits a non-conforming code.",
+      "expected": "Malformed/unencodable source content should yield a stable E-SOURCE-* issue and a deterministic result.",
+      "impact": "Library callers face an unexpected exception; CLI diagnostic code is non-conforming.",
+      "recommendation": "Wrap digest computation, reject unpaired surrogates explicitly, and emit E-SOURCE-CONTENT."
+    },
+    {
+      "id": "NEW-EVID03-02",
+      "finding": "EVID-03",
+      "severity": "LOW",
+      "title": "Dangling source_ref tolerated when source_id is present",
+      "source_lines": "engine/validator.py:550-551 (source_id takes precedence; source_ref not dereferenced when source_id is valid)",
+      "evidence_case_ids": [
+        "E03-A06"
+      ],
+      "observed": "Evidence with source_ref=\"src-AUDITOR-DOES-NOT-EXIST\" and a valid source_id passes with zero issues.",
+      "expected": "Both declared source references should resolve, or the precedence rule should be documented and enforced consistently.",
+      "impact": "Provenance fields can contradict each other without detection.",
+      "recommendation": "Validate both fields when present and require equality, or derive source_ref from source_id."
+    },
+    {
+      "id": "NEW-EVID06-01",
+      "finding": "EVID-06",
+      "severity": "LOW",
+      "title": "timestamp/acquired_at equality is string equality, not instant equality",
+      "source_lines": "engine/validator.py:574-576",
+      "evidence_case_ids": [
+        "E06-A03"
+      ],
+      "observed": "timestamp=2026-11-27T00:00:00+00:00 and acquired_at=2026-11-27T05:30:00+05:30 denote the same instant but emit E-EVIDENCE-TIMESTAMP-MISMATCH.",
+      "expected": "Equivalent UTC instants expressed with different offsets should compare equal, consistent with the ordering rule at line 571.",
+      "impact": "False rejection of valid offset-normalised evidence; inconsistent equality semantics within the same finding.",
+      "recommendation": "Compare parse_timestamp(timestamp) == parse_timestamp(acquired_at) instead of raw strings."
+    }
+  ],
+  "summary": {
+    "total_cases": 74,
+    "classification_counts": {
+      "reproduced-secure": 61,
+      "defect": 10,
+      "inconclusive": 0,
+      "not-applicable": 3
+    },
+    "findings_verdicts": {
+      "EVID-03": "DEFECT-FOUND",
+      "EVID-06": "DEFECT-FOUND",
+      "ID-02": "REPRODUCED-SECURE",
+      "ID-07": "DEFECT-FOUND",
+      "D-04": "REPRODUCED-SECURE",
+      "D-05": "DEFECT-FOUND"
+    },
+    "new_defect_count": 6,
+    "new_defect_severities": {
+      "MEDIUM": 1,
+      "LOW": 5
+    },
+    "input_immutable_all_cases": true,
+    "deterministic_all_cases": true,
+    "bottom_line": "Canonical V2.4 reproductions are secure, but auditor-authored probes found six new defects (one MEDIUM clone-relabelling bypass and five LOW consistency/robustness defects). Technical remediation is not equivalent to Stage B readiness; N-10, the N-13 confusable policy and N-14 remain human decisions in the canonical register."
+  }
+}

@@ -1,0 +1,963 @@
+{
+  "schema_version": "2.0",
+  "governance": {
+    "m001_status": "OPEN",
+    "m002_status": "UNAUTHORIZED",
+    "recruitment": "UNAUTHORIZED",
+    "field_validation": "NOT_STARTED"
+  },
+  "topology": {
+    "status": "APPROVED",
+    "model": "FOUR_PERSON"
+  },
+  "candidates": {
+    "C-P1": {
+      "candidate_ref": "C-P1",
+      "active": true,
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    "C-P2": {
+      "candidate_ref": "C-P2",
+      "active": true,
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    "C-P3": {
+      "candidate_ref": "C-P3",
+      "active": true,
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    "C-P4": {
+      "candidate_ref": "C-P4",
+      "active": true,
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    "C-P5": {
+      "candidate_ref": "C-P5",
+      "active": true,
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    }
+  },
+  "evidence": {
+    "e-acc-C-P1-RESEARCH_OWNER": {
+      "evidence_id": "e-acc-C-P1-RESEARCH_OWNER",
+      "evidence_type": "CANDIDATE_ACCEPTANCE",
+      "source_ref": "src-e-acc-C-P1-RESEARCH_OWNER",
+      "content_hash": "7C1558AB8AACC317789E442F81BD0D67BA46326A95E8DBD3A641BFB12A59D924",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:RESEARCH_OWNER",
+      "role": "RESEARCH_OWNER",
+      "appointment_ref": "C-P1:RESEARCH_OWNER",
+      "decision_ref": "acc-decision-C-P1-RESEARCH_OWNER",
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-acc-C-P1-RESEARCH_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-po-C-P1-RESEARCH_OWNER": {
+      "evidence_id": "e-po-C-P1-RESEARCH_OWNER",
+      "evidence_type": "PRODUCT_OWNER_APPROVAL",
+      "source_ref": "src-e-po-C-P1-RESEARCH_OWNER",
+      "content_hash": "305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38F3",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:RESEARCH_OWNER",
+      "role": "RESEARCH_OWNER",
+      "appointment_ref": "C-P1:RESEARCH_OWNER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-po-C-P1-RESEARCH_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-form-C-P1-RESEARCH_OWNER": {
+      "evidence_id": "e-form-C-P1-RESEARCH_OWNER",
+      "evidence_type": "FORMAL_APPOINTMENT",
+      "source_ref": "src-e-form-C-P1-RESEARCH_OWNER",
+      "content_hash": "9484B4FBD76A49B7CC6FA606996888634E776A13197F487C0E4183552D3557AE",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:RESEARCH_OWNER",
+      "role": "RESEARCH_OWNER",
+      "appointment_ref": "C-P1:RESEARCH_OWNER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-form-C-P1-RESEARCH_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-onb-C-P1-RESEARCH_OWNER": {
+      "evidence_id": "e-onb-C-P1-RESEARCH_OWNER",
+      "evidence_type": "ONBOARDING",
+      "source_ref": "src-e-onb-C-P1-RESEARCH_OWNER",
+      "content_hash": "B9C9A515CE0B250431C24FAB2A54B9ACFEBA7F7AC8911DA462BD7EA4A9E84AE5",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:RESEARCH_OWNER",
+      "role": "RESEARCH_OWNER",
+      "appointment_ref": "C-P1:RESEARCH_OWNER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-onb-C-P1-RESEARCH_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-acc-C-P1-MODERATOR": {
+      "evidence_id": "e-acc-C-P1-MODERATOR",
+      "evidence_type": "CANDIDATE_ACCEPTANCE",
+      "source_ref": "src-e-acc-C-P1-MODERATOR",
+      "content_hash": "FC891BF879EB18A8587F448CFCA7FF7BB18938F1B8E4A395DC0B5BDC38E1749D",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:MODERATOR",
+      "role": "MODERATOR",
+      "appointment_ref": "C-P1:MODERATOR",
+      "decision_ref": "acc-decision-C-P1-MODERATOR",
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-acc-C-P1-MODERATOR",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-po-C-P1-MODERATOR": {
+      "evidence_id": "e-po-C-P1-MODERATOR",
+      "evidence_type": "PRODUCT_OWNER_APPROVAL",
+      "source_ref": "src-e-po-C-P1-MODERATOR",
+      "content_hash": "AAA860F64F72F493C65446957C050074850B740C695EC9A4DE24632EBA156E5E",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:MODERATOR",
+      "role": "MODERATOR",
+      "appointment_ref": "C-P1:MODERATOR",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-po-C-P1-MODERATOR",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-form-C-P1-MODERATOR": {
+      "evidence_id": "e-form-C-P1-MODERATOR",
+      "evidence_type": "FORMAL_APPOINTMENT",
+      "source_ref": "src-e-form-C-P1-MODERATOR",
+      "content_hash": "447D2B47642E2A4F58071CA1FB83DFCE67EDF9C49E8BED915991B95820A0796F",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:MODERATOR",
+      "role": "MODERATOR",
+      "appointment_ref": "C-P1:MODERATOR",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-form-C-P1-MODERATOR",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-onb-C-P1-MODERATOR": {
+      "evidence_id": "e-onb-C-P1-MODERATOR",
+      "evidence_type": "ONBOARDING",
+      "source_ref": "src-e-onb-C-P1-MODERATOR",
+      "content_hash": "A52B9D78C526967531EAED90D0C2A4AA623525957DB748A96010D278F3098B41",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:MODERATOR",
+      "role": "MODERATOR",
+      "appointment_ref": "C-P1:MODERATOR",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-onb-C-P1-MODERATOR",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-combo-C-P1-MODERATOR+RESEARCH_OWNER": {
+      "evidence_id": "e-combo-C-P1-MODERATOR+RESEARCH_OWNER",
+      "evidence_type": "COMBINATION_REVIEW",
+      "source_ref": "src-e-combo-C-P1-MODERATOR+RESEARCH_OWNER",
+      "content_hash": "18BC57D30E1C6E82EC98A5F4A98F016615B5D8A94A3898A0167C0BD80A3A8543",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P1:MODERATOR+RESEARCH_OWNER",
+      "role": null,
+      "appointment_ref": null,
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-combo-C-P1-MODERATOR+RESEARCH_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-acc-C-P2-NOTE_TAKER": {
+      "evidence_id": "e-acc-C-P2-NOTE_TAKER",
+      "evidence_type": "CANDIDATE_ACCEPTANCE",
+      "source_ref": "src-e-acc-C-P2-NOTE_TAKER",
+      "content_hash": "B65295D00223D7D9EFFF952B5A93B2D294122FD21363A2649F04B54D7DF08F5E",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P2:NOTE_TAKER",
+      "role": "NOTE_TAKER",
+      "appointment_ref": "C-P2:NOTE_TAKER",
+      "decision_ref": "acc-decision-C-P2-NOTE_TAKER",
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-acc-C-P2-NOTE_TAKER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-po-C-P2-NOTE_TAKER": {
+      "evidence_id": "e-po-C-P2-NOTE_TAKER",
+      "evidence_type": "PRODUCT_OWNER_APPROVAL",
+      "source_ref": "src-e-po-C-P2-NOTE_TAKER",
+      "content_hash": "5C1B8EE7348016E2D84C476717ACF3ED21556EECB3F4E6FE73D23EB732A230B1",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P2:NOTE_TAKER",
+      "role": "NOTE_TAKER",
+      "appointment_ref": "C-P2:NOTE_TAKER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-po-C-P2-NOTE_TAKER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-form-C-P2-NOTE_TAKER": {
+      "evidence_id": "e-form-C-P2-NOTE_TAKER",
+      "evidence_type": "FORMAL_APPOINTMENT",
+      "source_ref": "src-e-form-C-P2-NOTE_TAKER",
+      "content_hash": "C6C12E55B92464554571E504B1702E0A6960DD084CC69CC887841E6860199AB8",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P2:NOTE_TAKER",
+      "role": "NOTE_TAKER",
+      "appointment_ref": "C-P2:NOTE_TAKER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-form-C-P2-NOTE_TAKER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-onb-C-P2-NOTE_TAKER": {
+      "evidence_id": "e-onb-C-P2-NOTE_TAKER",
+      "evidence_type": "ONBOARDING",
+      "source_ref": "src-e-onb-C-P2-NOTE_TAKER",
+      "content_hash": "7EDE66693D4D6029737B2EFB8417D06ED2F59D989BD3E810CDC7E76F7AC1F7BF",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P2:NOTE_TAKER",
+      "role": "NOTE_TAKER",
+      "appointment_ref": "C-P2:NOTE_TAKER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-onb-C-P2-NOTE_TAKER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-acc-C-P3-DATA_CUSTODIAN": {
+      "evidence_id": "e-acc-C-P3-DATA_CUSTODIAN",
+      "evidence_type": "CANDIDATE_ACCEPTANCE",
+      "source_ref": "src-e-acc-C-P3-DATA_CUSTODIAN",
+      "content_hash": "872D035809AC41E5D368C57A1220D1CE1CD87CE55EA3CE151BBDCE9FCD5C17B6",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P3:DATA_CUSTODIAN",
+      "role": "DATA_CUSTODIAN",
+      "appointment_ref": "C-P3:DATA_CUSTODIAN",
+      "decision_ref": "acc-decision-C-P3-DATA_CUSTODIAN",
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-acc-C-P3-DATA_CUSTODIAN",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-po-C-P3-DATA_CUSTODIAN": {
+      "evidence_id": "e-po-C-P3-DATA_CUSTODIAN",
+      "evidence_type": "PRODUCT_OWNER_APPROVAL",
+      "source_ref": "src-e-po-C-P3-DATA_CUSTODIAN",
+      "content_hash": "093068DB58CDE5BEA474AAD9010D7E04FE393C8A11BE7A2DD71BFDE3B405F8A6",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P3:DATA_CUSTODIAN",
+      "role": "DATA_CUSTODIAN",
+      "appointment_ref": "C-P3:DATA_CUSTODIAN",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-po-C-P3-DATA_CUSTODIAN",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-form-C-P3-DATA_CUSTODIAN": {
+      "evidence_id": "e-form-C-P3-DATA_CUSTODIAN",
+      "evidence_type": "FORMAL_APPOINTMENT",
+      "source_ref": "src-e-form-C-P3-DATA_CUSTODIAN",
+      "content_hash": "1A3F955A1A1CFCF66FF566158D0F7196F894B948435C9359DD8B1B011C68FCE5",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P3:DATA_CUSTODIAN",
+      "role": "DATA_CUSTODIAN",
+      "appointment_ref": "C-P3:DATA_CUSTODIAN",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-form-C-P3-DATA_CUSTODIAN",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-onb-C-P3-DATA_CUSTODIAN": {
+      "evidence_id": "e-onb-C-P3-DATA_CUSTODIAN",
+      "evidence_type": "ONBOARDING",
+      "source_ref": "src-e-onb-C-P3-DATA_CUSTODIAN",
+      "content_hash": "8FD1AD72763F5130B34736562D3C8B92B2E8C3E71638A43A08487F7049835A8C",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P3:DATA_CUSTODIAN",
+      "role": "DATA_CUSTODIAN",
+      "appointment_ref": "C-P3:DATA_CUSTODIAN",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-onb-C-P3-DATA_CUSTODIAN",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-acc-C-P4-ANALYST": {
+      "evidence_id": "e-acc-C-P4-ANALYST",
+      "evidence_type": "CANDIDATE_ACCEPTANCE",
+      "source_ref": "src-e-acc-C-P4-ANALYST",
+      "content_hash": "5F5D95522488C784F35D5162413294CD181A48B583F5C0290760A7B0E5030923",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P4:ANALYST",
+      "role": "ANALYST",
+      "appointment_ref": "C-P4:ANALYST",
+      "decision_ref": "acc-decision-C-P4-ANALYST",
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-acc-C-P4-ANALYST",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-po-C-P4-ANALYST": {
+      "evidence_id": "e-po-C-P4-ANALYST",
+      "evidence_type": "PRODUCT_OWNER_APPROVAL",
+      "source_ref": "src-e-po-C-P4-ANALYST",
+      "content_hash": "A7C20F47F588E70F2A6C9B2D0A4A5CD70FC22895299B891524A0749728BD0C22",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P4:ANALYST",
+      "role": "ANALYST",
+      "appointment_ref": "C-P4:ANALYST",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-po-C-P4-ANALYST",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-form-C-P4-ANALYST": {
+      "evidence_id": "e-form-C-P4-ANALYST",
+      "evidence_type": "FORMAL_APPOINTMENT",
+      "source_ref": "src-e-form-C-P4-ANALYST",
+      "content_hash": "13DE0D91E177050AB223A14C7CC7A8484FD461E75A0846E2421E1E99D37D7F57",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P4:ANALYST",
+      "role": "ANALYST",
+      "appointment_ref": "C-P4:ANALYST",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-form-C-P4-ANALYST",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-onb-C-P4-ANALYST": {
+      "evidence_id": "e-onb-C-P4-ANALYST",
+      "evidence_type": "ONBOARDING",
+      "source_ref": "src-e-onb-C-P4-ANALYST",
+      "content_hash": "D7D563B2018019FA7D4E1D8A26FDD470A1166ABFCB8573A528DE3B241E60947E",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P4:ANALYST",
+      "role": "ANALYST",
+      "appointment_ref": "C-P4:ANALYST",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-onb-C-P4-ANALYST",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-acc-C-P5-CONTINUE_STOP_OWNER": {
+      "evidence_id": "e-acc-C-P5-CONTINUE_STOP_OWNER",
+      "evidence_type": "CANDIDATE_ACCEPTANCE",
+      "source_ref": "src-e-acc-C-P5-CONTINUE_STOP_OWNER",
+      "content_hash": "62609813ECCC7C3886788486571740967744D8F362BA0FD02FC758F339E124F0",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P5:CONTINUE_STOP_OWNER",
+      "role": "CONTINUE_STOP_OWNER",
+      "appointment_ref": "C-P5:CONTINUE_STOP_OWNER",
+      "decision_ref": "acc-decision-C-P5-CONTINUE_STOP_OWNER",
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-acc-C-P5-CONTINUE_STOP_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-po-C-P5-CONTINUE_STOP_OWNER": {
+      "evidence_id": "e-po-C-P5-CONTINUE_STOP_OWNER",
+      "evidence_type": "PRODUCT_OWNER_APPROVAL",
+      "source_ref": "src-e-po-C-P5-CONTINUE_STOP_OWNER",
+      "content_hash": "8937993A10F1BF2648BC69E6C115CD6752A92A173C7125D393EC277CA3209C53",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P5:CONTINUE_STOP_OWNER",
+      "role": "CONTINUE_STOP_OWNER",
+      "appointment_ref": "C-P5:CONTINUE_STOP_OWNER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-po-C-P5-CONTINUE_STOP_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-form-C-P5-CONTINUE_STOP_OWNER": {
+      "evidence_id": "e-form-C-P5-CONTINUE_STOP_OWNER",
+      "evidence_type": "FORMAL_APPOINTMENT",
+      "source_ref": "src-e-form-C-P5-CONTINUE_STOP_OWNER",
+      "content_hash": "9B3014A0A4D1194454ECE4F553E15895C0E1F293FAD8C998AD00142053265D28",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P5:CONTINUE_STOP_OWNER",
+      "role": "CONTINUE_STOP_OWNER",
+      "appointment_ref": "C-P5:CONTINUE_STOP_OWNER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-form-C-P5-CONTINUE_STOP_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    },
+    "e-onb-C-P5-CONTINUE_STOP_OWNER": {
+      "evidence_id": "e-onb-C-P5-CONTINUE_STOP_OWNER",
+      "evidence_type": "ONBOARDING",
+      "source_ref": "src-e-onb-C-P5-CONTINUE_STOP_OWNER",
+      "content_hash": "9BB8FA2212F38158C272A9415E66D1FFD419E0115A576DA49B9924ED5D7E2B09",
+      "recording_authority": "SYNTHETIC_TEST_DATA",
+      "timestamp": "2026-11-27T00:00:00+00:00",
+      "verification_status": "VERIFIED",
+      "subject": "C-P5:CONTINUE_STOP_OWNER",
+      "role": "CONTINUE_STOP_OWNER",
+      "appointment_ref": "C-P5:CONTINUE_STOP_OWNER",
+      "decision_ref": null,
+      "revoked": false,
+      "revoked_at": null,
+      "source_id": "src-e-onb-C-P5-CONTINUE_STOP_OWNER",
+      "acquired_at": "2026-11-27T00:00:00+00:00",
+      "recorded_at": "2026-11-27T03:00:00+00:00",
+      "derived_from": null
+    }
+  },
+  "roles": {
+    "RESEARCH_OWNER": {
+      "state": "FORMALLY_APPOINTED",
+      "candidate_ref": "C-P1",
+      "recognition": {
+        "status": null,
+        "decision_date": null,
+        "formal": false,
+        "evidence_text": null
+      },
+      "acceptance": {
+        "candidate_accepted": true,
+        "evidence_id": "e-acc-C-P1-RESEARCH_OWNER",
+        "candidate_accepted_at": "2026-11-27T00:00:00+00:00"
+      },
+      "approval": {
+        "product_owner_approved": true,
+        "formal": true,
+        "evidence_id": "e-po-C-P1-RESEARCH_OWNER",
+        "basis": "SYNTHETIC_TEST_DATA documented approval for C-P1:RESEARCH_OWNER",
+        "product_owner_approved_at": "2026-11-27T01:00:00+00:00"
+      },
+      "formal": {
+        "formally_appointed": true,
+        "evidence_id": "e-form-C-P1-RESEARCH_OWNER",
+        "formal_appointed_at": "2026-11-27T02:00:00+00:00"
+      },
+      "availability": {
+        "confirmed": true
+      },
+      "conflict_disclosure": {
+        "provided": true
+      },
+      "confidentiality": {
+        "acknowledged": true
+      },
+      "onboarding": {
+        "completed": true,
+        "evidence_id": "e-onb-C-P1-RESEARCH_OWNER"
+      },
+      "escalation": {
+        "contact": "synthetic-escalation-C-P1"
+      }
+    },
+    "MODERATOR": {
+      "state": "FORMALLY_APPOINTED",
+      "candidate_ref": "C-P1",
+      "recognition": {
+        "status": null,
+        "decision_date": null,
+        "formal": false,
+        "evidence_text": null
+      },
+      "acceptance": {
+        "candidate_accepted": true,
+        "evidence_id": "e-acc-C-P1-MODERATOR",
+        "candidate_accepted_at": "2026-11-27T00:00:00+00:00"
+      },
+      "approval": {
+        "product_owner_approved": true,
+        "formal": true,
+        "evidence_id": "e-po-C-P1-MODERATOR",
+        "basis": "SYNTHETIC_TEST_DATA documented approval for C-P1:MODERATOR",
+        "product_owner_approved_at": "2026-11-27T01:00:00+00:00"
+      },
+      "formal": {
+        "formally_appointed": true,
+        "evidence_id": "e-form-C-P1-MODERATOR",
+        "formal_appointed_at": "2026-11-27T02:00:00+00:00"
+      },
+      "availability": {
+        "confirmed": true
+      },
+      "conflict_disclosure": {
+        "provided": true
+      },
+      "confidentiality": {
+        "acknowledged": true
+      },
+      "onboarding": {
+        "completed": true,
+        "evidence_id": "e-onb-C-P1-MODERATOR"
+      },
+      "escalation": {
+        "contact": "synthetic-escalation-C-P1"
+      }
+    },
+    "NOTE_TAKER": {
+      "state": "FORMALLY_APPOINTED",
+      "candidate_ref": "C-P2",
+      "recognition": {
+        "status": null,
+        "decision_date": null,
+        "formal": false,
+        "evidence_text": null
+      },
+      "acceptance": {
+        "candidate_accepted": true,
+        "evidence_id": "e-acc-C-P2-NOTE_TAKER",
+        "candidate_accepted_at": "2026-11-27T00:00:00+00:00"
+      },
+      "approval": {
+        "product_owner_approved": true,
+        "formal": true,
+        "evidence_id": "e-po-C-P2-NOTE_TAKER",
+        "basis": "SYNTHETIC_TEST_DATA documented approval for C-P2:NOTE_TAKER",
+        "product_owner_approved_at": "2026-11-27T01:00:00+00:00"
+      },
+      "formal": {
+        "formally_appointed": true,
+        "evidence_id": "e-form-C-P2-NOTE_TAKER",
+        "formal_appointed_at": "2026-11-27T02:00:00+00:00"
+      },
+      "availability": {
+        "confirmed": true
+      },
+      "conflict_disclosure": {
+        "provided": true
+      },
+      "confidentiality": {
+        "acknowledged": true
+      },
+      "onboarding": {
+        "completed": true,
+        "evidence_id": "e-onb-C-P2-NOTE_TAKER"
+      },
+      "escalation": {
+        "contact": "synthetic-escalation-C-P2"
+      }
+    },
+    "DATA_CUSTODIAN": {
+      "state": "FORMALLY_APPOINTED",
+      "candidate_ref": "C-P3",
+      "recognition": {
+        "status": null,
+        "decision_date": null,
+        "formal": false,
+        "evidence_text": null
+      },
+      "acceptance": {
+        "candidate_accepted": true,
+        "evidence_id": "e-acc-C-P3-DATA_CUSTODIAN",
+        "candidate_accepted_at": "2026-11-27T00:00:00+00:00"
+      },
+      "approval": {
+        "product_owner_approved": true,
+        "formal": true,
+        "evidence_id": "e-po-C-P3-DATA_CUSTODIAN",
+        "basis": "SYNTHETIC_TEST_DATA documented approval for C-P3:DATA_CUSTODIAN",
+        "product_owner_approved_at": "2026-11-27T01:00:00+00:00"
+      },
+      "formal": {
+        "formally_appointed": true,
+        "evidence_id": "e-form-C-P3-DATA_CUSTODIAN",
+        "formal_appointed_at": "2026-11-27T02:00:00+00:00"
+      },
+      "availability": {
+        "confirmed": true
+      },
+      "conflict_disclosure": {
+        "provided": true
+      },
+      "confidentiality": {
+        "acknowledged": true
+      },
+      "onboarding": {
+        "completed": true,
+        "evidence_id": "e-onb-C-P3-DATA_CUSTODIAN"
+      },
+      "escalation": {
+        "contact": "synthetic-escalation-C-P3"
+      }
+    },
+    "ANALYST": {
+      "state": "FORMALLY_APPOINTED",
+      "candidate_ref": "C-P4",
+      "recognition": {
+        "status": null,
+        "decision_date": null,
+        "formal": false,
+        "evidence_text": null
+      },
+      "acceptance": {
+        "candidate_accepted": true,
+        "evidence_id": "e-acc-C-P4-ANALYST",
+        "candidate_accepted_at": "2026-11-27T00:00:00+00:00"
+      },
+      "approval": {
+        "product_owner_approved": true,
+        "formal": true,
+        "evidence_id": "e-po-C-P4-ANALYST",
+        "basis": "SYNTHETIC_TEST_DATA documented approval for C-P4:ANALYST",
+        "product_owner_approved_at": "2026-11-27T01:00:00+00:00"
+      },
+      "formal": {
+        "formally_appointed": true,
+        "evidence_id": "e-form-C-P4-ANALYST",
+        "formal_appointed_at": "2026-11-27T02:00:00+00:00"
+      },
+      "availability": {
+        "confirmed": true
+      },
+      "conflict_disclosure": {
+        "provided": true
+      },
+      "confidentiality": {
+        "acknowledged": true
+      },
+      "onboarding": {
+        "completed": true,
+        "evidence_id": "e-onb-C-P4-ANALYST"
+      },
+      "escalation": {
+        "contact": "synthetic-escalation-C-P4"
+      }
+    },
+    "CONTINUE_STOP_OWNER": {
+      "state": "FORMALLY_APPOINTED",
+      "candidate_ref": "C-P5",
+      "recognition": {
+        "status": null,
+        "decision_date": null,
+        "formal": false,
+        "evidence_text": null
+      },
+      "acceptance": {
+        "candidate_accepted": true,
+        "evidence_id": "e-acc-C-P5-CONTINUE_STOP_OWNER",
+        "candidate_accepted_at": "2026-11-27T00:00:00+00:00"
+      },
+      "approval": {
+        "product_owner_approved": true,
+        "formal": true,
+        "evidence_id": "e-po-C-P5-CONTINUE_STOP_OWNER",
+        "basis": "SYNTHETIC_TEST_DATA documented approval for C-P5:CONTINUE_STOP_OWNER",
+        "product_owner_approved_at": "2026-11-27T01:00:00+00:00"
+      },
+      "formal": {
+        "formally_appointed": true,
+        "evidence_id": "e-form-C-P5-CONTINUE_STOP_OWNER",
+        "formal_appointed_at": "2026-11-27T02:00:00+00:00"
+      },
+      "availability": {
+        "confirmed": true
+      },
+      "conflict_disclosure": {
+        "provided": true
+      },
+      "confidentiality": {
+        "acknowledged": true
+      },
+      "onboarding": {
+        "completed": true,
+        "evidence_id": "e-onb-C-P5-CONTINUE_STOP_OWNER"
+      },
+      "escalation": {
+        "contact": "synthetic-escalation-C-P5"
+      }
+    }
+  },
+  "appointments": [
+    {
+      "candidate_ref": "C-P1",
+      "role": "RESEARCH_OWNER",
+      "state": "FORMALLY_APPOINTED"
+    },
+    {
+      "candidate_ref": "C-P1",
+      "role": "MODERATOR",
+      "state": "FORMALLY_APPOINTED"
+    },
+    {
+      "candidate_ref": "C-P2",
+      "role": "NOTE_TAKER",
+      "state": "FORMALLY_APPOINTED"
+    },
+    {
+      "candidate_ref": "C-P3",
+      "role": "DATA_CUSTODIAN",
+      "state": "FORMALLY_APPOINTED"
+    },
+    {
+      "candidate_ref": "C-P4",
+      "role": "ANALYST",
+      "state": "FORMALLY_APPOINTED"
+    },
+    {
+      "candidate_ref": "C-P5",
+      "role": "CONTINUE_STOP_OWNER",
+      "state": "FORMALLY_APPOINTED"
+    }
+  ],
+  "combination_approvals": [],
+  "sources": {
+    "src-e-acc-C-P1-RESEARCH_OWNER": {
+      "source_id": "src-e-acc-C-P1-RESEARCH_OWNER",
+      "content": "src-e-acc-C-P1-RESEARCH_OWNER content",
+      "content_hash": "7C1558AB8AACC317789E442F81BD0D67BA46326A95E8DBD3A641BFB12A59D924",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-po-C-P1-RESEARCH_OWNER": {
+      "source_id": "src-e-po-C-P1-RESEARCH_OWNER",
+      "content": "src-e-po-C-P1-RESEARCH_OWNER content",
+      "content_hash": "305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38F3",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-form-C-P1-RESEARCH_OWNER": {
+      "source_id": "src-e-form-C-P1-RESEARCH_OWNER",
+      "content": "src-e-form-C-P1-RESEARCH_OWNER content",
+      "content_hash": "9484B4FBD76A49B7CC6FA606996888634E776A13197F487C0E4183552D3557AE",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-onb-C-P1-RESEARCH_OWNER": {
+      "source_id": "src-e-onb-C-P1-RESEARCH_OWNER",
+      "content": "src-e-onb-C-P1-RESEARCH_OWNER content",
+      "content_hash": "B9C9A515CE0B250431C24FAB2A54B9ACFEBA7F7AC8911DA462BD7EA4A9E84AE5",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-acc-C-P1-MODERATOR": {
+      "source_id": "src-e-acc-C-P1-MODERATOR",
+      "content": "src-e-acc-C-P1-MODERATOR content",
+      "content_hash": "FC891BF879EB18A8587F448CFCA7FF7BB18938F1B8E4A395DC0B5BDC38E1749D",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-po-C-P1-MODERATOR": {
+      "source_id": "src-e-po-C-P1-MODERATOR",
+      "content": "src-e-po-C-P1-MODERATOR content",
+      "content_hash": "AAA860F64F72F493C65446957C050074850B740C695EC9A4DE24632EBA156E5E",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-form-C-P1-MODERATOR": {
+      "source_id": "src-e-form-C-P1-MODERATOR",
+      "content": "src-e-form-C-P1-MODERATOR content",
+      "content_hash": "447D2B47642E2A4F58071CA1FB83DFCE67EDF9C49E8BED915991B95820A0796F",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-onb-C-P1-MODERATOR": {
+      "source_id": "src-e-onb-C-P1-MODERATOR",
+      "content": "src-e-onb-C-P1-MODERATOR content",
+      "content_hash": "A52B9D78C526967531EAED90D0C2A4AA623525957DB748A96010D278F3098B41",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-combo-C-P1-MODERATOR+RESEARCH_OWNER": {
+      "source_id": "src-e-combo-C-P1-MODERATOR+RESEARCH_OWNER",
+      "content": "src-e-combo-C-P1-MODERATOR+RESEARCH_OWNER content",
+      "content_hash": "18BC57D30E1C6E82EC98A5F4A98F016615B5D8A94A3898A0167C0BD80A3A8543",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-acc-C-P2-NOTE_TAKER": {
+      "source_id": "src-e-acc-C-P2-NOTE_TAKER",
+      "content": "src-e-acc-C-P2-NOTE_TAKER content",
+      "content_hash": "B65295D00223D7D9EFFF952B5A93B2D294122FD21363A2649F04B54D7DF08F5E",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-po-C-P2-NOTE_TAKER": {
+      "source_id": "src-e-po-C-P2-NOTE_TAKER",
+      "content": "src-e-po-C-P2-NOTE_TAKER content",
+      "content_hash": "5C1B8EE7348016E2D84C476717ACF3ED21556EECB3F4E6FE73D23EB732A230B1",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-form-C-P2-NOTE_TAKER": {
+      "source_id": "src-e-form-C-P2-NOTE_TAKER",
+      "content": "src-e-form-C-P2-NOTE_TAKER content",
+      "content_hash": "C6C12E55B92464554571E504B1702E0A6960DD084CC69CC887841E6860199AB8",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-onb-C-P2-NOTE_TAKER": {
+      "source_id": "src-e-onb-C-P2-NOTE_TAKER",
+      "content": "src-e-onb-C-P2-NOTE_TAKER content",
+      "content_hash": "7EDE66693D4D6029737B2EFB8417D06ED2F59D989BD3E810CDC7E76F7AC1F7BF",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-acc-C-P3-DATA_CUSTODIAN": {
+      "source_id": "src-e-acc-C-P3-DATA_CUSTODIAN",
+      "content": "src-e-acc-C-P3-DATA_CUSTODIAN content",
+      "content_hash": "872D035809AC41E5D368C57A1220D1CE1CD87CE55EA3CE151BBDCE9FCD5C17B6",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-po-C-P3-DATA_CUSTODIAN": {
+      "source_id": "src-e-po-C-P3-DATA_CUSTODIAN",
+      "content": "src-e-po-C-P3-DATA_CUSTODIAN content",
+      "content_hash": "093068DB58CDE5BEA474AAD9010D7E04FE393C8A11BE7A2DD71BFDE3B405F8A6",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-form-C-P3-DATA_CUSTODIAN": {
+      "source_id": "src-e-form-C-P3-DATA_CUSTODIAN",
+      "content": "src-e-form-C-P3-DATA_CUSTODIAN content",
+      "content_hash": "1A3F955A1A1CFCF66FF566158D0F7196F894B948435C9359DD8B1B011C68FCE5",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-onb-C-P3-DATA_CUSTODIAN": {
+      "source_id": "src-e-onb-C-P3-DATA_CUSTODIAN",
+      "content": "src-e-onb-C-P3-DATA_CUSTODIAN content",
+      "content_hash": "8FD1AD72763F5130B34736562D3C8B92B2E8C3E71638A43A08487F7049835A8C",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-acc-C-P4-ANALYST": {
+      "source_id": "src-e-acc-C-P4-ANALYST",
+      "content": "src-e-acc-C-P4-ANALYST content",
+      "content_hash": "5F5D95522488C784F35D5162413294CD181A48B583F5C0290760A7B0E5030923",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-po-C-P4-ANALYST": {
+      "source_id": "src-e-po-C-P4-ANALYST",
+      "content": "src-e-po-C-P4-ANALYST content",
+      "content_hash": "A7C20F47F588E70F2A6C9B2D0A4A5CD70FC22895299B891524A0749728BD0C22",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-form-C-P4-ANALYST": {
+      "source_id": "src-e-form-C-P4-ANALYST",
+      "content": "src-e-form-C-P4-ANALYST content",
+      "content_hash": "13DE0D91E177050AB223A14C7CC7A8484FD461E75A0846E2421E1E99D37D7F57",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-onb-C-P4-ANALYST": {
+      "source_id": "src-e-onb-C-P4-ANALYST",
+      "content": "src-e-onb-C-P4-ANALYST content",
+      "content_hash": "D7D563B2018019FA7D4E1D8A26FDD470A1166ABFCB8573A528DE3B241E60947E",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-acc-C-P5-CONTINUE_STOP_OWNER": {
+      "source_id": "src-e-acc-C-P5-CONTINUE_STOP_OWNER",
+      "content": "src-e-acc-C-P5-CONTINUE_STOP_OWNER content",
+      "content_hash": "62609813ECCC7C3886788486571740967744D8F362BA0FD02FC758F339E124F0",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-po-C-P5-CONTINUE_STOP_OWNER": {
+      "source_id": "src-e-po-C-P5-CONTINUE_STOP_OWNER",
+      "content": "src-e-po-C-P5-CONTINUE_STOP_OWNER content",
+      "content_hash": "8937993A10F1BF2648BC69E6C115CD6752A92A173C7125D393EC277CA3209C53",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-form-C-P5-CONTINUE_STOP_OWNER": {
+      "source_id": "src-e-form-C-P5-CONTINUE_STOP_OWNER",
+      "content": "src-e-form-C-P5-CONTINUE_STOP_OWNER content",
+      "content_hash": "9B3014A0A4D1194454ECE4F553E15895C0E1F293FAD8C998AD00142053265D28",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    },
+    "src-e-onb-C-P5-CONTINUE_STOP_OWNER": {
+      "source_id": "src-e-onb-C-P5-CONTINUE_STOP_OWNER",
+      "content": "src-e-onb-C-P5-CONTINUE_STOP_OWNER content",
+      "content_hash": "9BB8FA2212F38158C272A9415E66D1FFD419E0115A576DA49B9924ED5D7E2B09",
+      "authored_at": "2026-11-26T23:00:00+00:00"
+    }
+  },
+  "aliases": {}
+}

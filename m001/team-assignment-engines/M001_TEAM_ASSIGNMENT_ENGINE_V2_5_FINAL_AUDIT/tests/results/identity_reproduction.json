@@ -1,0 +1,1371 @@
+{
+  "mission": "M001-TEAM-016",
+  "focus": "NEW-D05-01 independent verification (source content identity / clone integrity)",
+  "date": "2026-11-29",
+  "auditor": "independent subagent",
+  "environment": {
+    "python_version": "3.13.5",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "workspace": "[REDACTED]\\M001_TEAM_ASSIGNMENT_ENGINE_V2_5_FINAL_AUDIT",
+    "v24_source_read_only": "[REDACTED]\\M001_TEAM_ASSIGNMENT_ENGINE_V2_4",
+    "v25_source_read_only": "[REDACTED]\\M001_TEAM_ASSIGNMENT_ENGINE_V2_5",
+    "disposable_copies": [
+      "tests/disposable_v24",
+      "tests/disposable_v25"
+    ],
+    "sha256_read_only_sources": {
+      "v24_engine_validator.py": "8d9b74d1aedf38bee4248cc3b26cf6fd066714e0fce9e25d0044eed9e55c31ba",
+      "v25_engine_validator.py": "fee3b4ae3173df3bd411f4a525cb3f3bc40aba24824c53c96ad89110a6551cb6"
+    }
+  },
+  "source_inspection": {
+    "validator_lines": {
+      "source_digest": "engine/validator.py:108-110",
+      "source_registry_check": "engine/validator.py:390-434",
+      "check_source_attribution": "engine/validator.py:437-460",
+      "check_derived_lineage": "engine/validator.py:463-489",
+      "clone_guard_in_validate_state": "engine/validator.py:627-641",
+      "stage_b_computation": "engine/validator.py:892-895"
+    },
+    "notes": [
+      "Clone guard still keys seen_sources on (source_id, content_hash) at line 636; NEW-D05-01 resistance now relies on source_registry_check duplicate-content detection (line 422-430) plus check_source_attribution (line 437-460).",
+      "check_source_attribution reads rec.get(\"source_id\") only; evidence using source_ref alone is not attribution-bound (see case P01).",
+      "check_derived_lineage verifies parent verification_status and cycles; it does not verify parent candidate/role/evidence-type compatibility (cases P03/P04).",
+      "stage_b_role_ready requires not issues, so directly appended source issues still block Stage B."
+    ]
+  },
+  "commands": [
+    "py -3 -c \"$env:PYTHONDONTWRITEBYTECODE='1'\" ; Copy-Item -Recurse engine/policy/schemas/tests from M001_TEAM_ASSIGNMENT_ENGINE_V2_4 -> tests/disposable_v24 (ignore __pycache__, mutants)",
+    "Copy-Item -Recurse engine/policy/schemas/tests from M001_TEAM_ASSIGNMENT_ENGINE_V2_5 -> tests/disposable_v25 (ignore __pycache__, mutants)",
+    "PYTHONDONTWRITEBYTECODE=1 python tests/identity_audit_harness.py"
+  ],
+  "test_execution": {
+    "pytest_regression_adversarial": {
+      "command": "[REDACTED] -m pytest -q tests/regression tests/adversarial",
+      "cwd": "[REDACTED]/tests/disposable_v25",
+      "returncode": 0,
+      "stdout_tail": "........................................................................ [ 47%]\n........................................................................ [ 94%]\n.........                                                                [100%]\n============================== warnings summary ===============================\nengine\\validator.py:39\n  [REDACTED] DeprecationWarning: jsonschema.exceptions.RefResolutionError is deprecated as of version 4.18.0. If you wish to catch potential reference resolution errors, directly catch referencing.exceptions.Unresolvable.\n    _t = getattr(jsonschema.exceptions, _name, None)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n153 passed, 1 warning in 42.72s\n",
+      "stderr_tail": "[REDACTED] PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the \"fixture\" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\"\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+    },
+    "mutation_harness_v25": {
+      "command": "[REDACTED] tests/mutation/mutation_harness_v25.py",
+      "cwd": "[REDACTED]/tests/disposable_v25",
+      "returncode": 0,
+      "stdout_tail": "BASELINE_EXIT 0\nDETECTED 2/2\nDETECTED M1_duplicate_content_detection_removed exit=1\nDETECTED M2_source_attribution_removed exit=1\n",
+      "stderr_tail": ""
+    },
+    "note": "First pytest attempt had 1 failure only because disposable copy initially omitted state/; after copying state/current_assignment_state.json the suite is 153 passed. Mutation harness baseline exit 0, 2/2 mutants detected."
+  },
+  "defense_in_depth": {
+    "mutation": "duplicate-content detection disabled in-memory (source_registry_check line 423 condition forced False)",
+    "observations": {
+      "v25_same_bytes_new_source_same_candidate.json": {
+        "stage_b_role_ready": true,
+        "codes": []
+      },
+      "v25_same_bytes_new_source_other_candidate.json": {
+        "stage_b_role_ready": false,
+        "codes": [
+          "E-SOURCE-ATTRIBUTION-MISMATCH"
+        ]
+      }
+    },
+    "interpretation": "Cross-candidate NEW-D05-01 remains blocked by E-SOURCE-ATTRIBUTION-MISMATCH with duplicate detection removed; same-candidate duplicate content relies on E-SOURCE-CONTENT-DUPLICATE as its single control. Both controls together give defence in depth for the cross-candidate attack."
+  },
+  "cases": [
+    {
+      "case_id": "C00",
+      "title": "V2.4 baseline control",
+      "validator_version": "V2.4",
+      "scope": "V2.5_verification",
+      "description": "Unmodified valid_four_person.json through V2.4 validator.",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": true,
+      "classification": "reproduced-secure",
+      "classification_reason": "Legitimate case accepted with no blocking errors; no false positive.",
+      "fixture_diff": null,
+      "notes": ""
+    },
+    {
+      "case_id": "C01",
+      "title": "V2.5 baseline control",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Unmodified valid_four_person.json through V2.5 validator.",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": true,
+      "classification": "reproduced-secure",
+      "classification_reason": "Legitimate case accepted with no blocking errors; no false positive.",
+      "fixture_diff": null,
+      "notes": ""
+    },
+    {
+      "case_id": "C02",
+      "title": "source_digest computed from actual bytes / determinism",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Direct unit probe of engine.validator.source_digest.",
+      "observed": {
+        "source_digest_matches_sha256": true,
+        "deterministic_repeated_call": true,
+        "modified_content_changes_digest": true,
+        "caller_lowercase_accepted_by_upper_normalisation": true
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": null,
+      "classification": "reproduced-secure",
+      "classification_reason": "SHA-256 of source bytes is internal, stable and changes with content.",
+      "notes": "Source lines: engine/validator.py:108-110."
+    },
+    {
+      "case_id": "A00",
+      "title": "Original NEW-D05-01 exploit on V2.4",
+      "validator_version": "V2.4",
+      "scope": "V2.4_historical_expected_defect",
+      "description": "Register second source id with byte-identical content + matching digest; clone evidence with new evidence id and re-attribute subject/role/appointment to C-P2:MODERATOR; run normal validate_state.",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [
+        "<exploit success>"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "defect",
+      "classification_reason": "Historical NEW-D05-01 defect reproduced on disposable V2.4: stage_b_role_ready=True, zero issues, zero blocking errors. This is the expected pre-patch behaviour, NOT a V2.5 finding.",
+      "fixture_diff": null,
+      "notes": "Original source=src-e-po-C-P1-RESEARCH_OWNER; second id=src-new-alias; bytes_identical=True; digest_matches=True; clone id=e-clone-repro. EXPECTED historical V2.4 defect reproduction: success means stage_b_role_ready=True and zero issues.",
+      "finding_status": "EXPECTED_PRE_PATCH_DEFECT_REPRODUCED_ON_V24"
+    },
+    {
+      "case_id": "A01",
+      "title": "Equivalent NEW-D05-01 attack on V2.5",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Identical attack construction against disposable V2.5 engine/policy/schema.",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-SOURCE-ATTRIBUTION-MISMATCH",
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Source content is attributed to a different candidate or role in evidence e-clone-repro"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-clone-repro",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-clone-repro', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-new-alias', 'content_hash': '305F3788235FA1D5FC6B11936E12292C5..."
+        },
+        {
+          "path": "/sources/src-new-alias",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-new-alias', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1..."
+        }
+      ],
+      "notes": "Expected stable rejection code E-SOURCE-CONTENT-DUPLICATE; attribution mismatch may also fire."
+    },
+    {
+      "case_id": "F01",
+      "title": "Stale caller digest",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_stale_digest.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-SOURCE-HASH-INVALID",
+          "E-SOURCE-HASH-MISMATCH"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Source digest does not match source content",
+          "Evidence e-po-C-P1-RESEARCH_OWNER hash does not match its source digest"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-HASH-INVALID"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-HASH-INVALID']",
+      "fixture_diff": [
+        {
+          "path": "/sources/src-e-po-C-P1-RESEARCH_OWNER/content_hash",
+          "kind": "CHANGED",
+          "old": "305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38F3",
+          "new": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F02",
+      "title": "Evidence hash disagrees with source digest",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_incorrect_evidence_digest.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-SOURCE-HASH-MISMATCH"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence e-po-C-P1-RESEARCH_OWNER hash does not match its source digest"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-HASH-MISMATCH"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-HASH-MISMATCH']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-po-C-P1-RESEARCH_OWNER/content_hash",
+          "kind": "CHANGED",
+          "old": "305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38F3",
+          "new": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F03",
+      "title": "Source bytes modified after digest recorded",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_modified_source_bytes.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-SOURCE-HASH-INVALID"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source digest does not match source content"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-HASH-INVALID"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-HASH-INVALID']",
+      "fixture_diff": [
+        {
+          "path": "/sources/src-e-po-C-P1-RESEARCH_OWNER/content",
+          "kind": "CHANGED",
+          "old": "src-e-po-C-P1-RESEARCH_OWNER content",
+          "new": "src-e-po-C-P1-RESEARCH_OWNER MODIFIED content"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F04",
+      "title": "Identical bytes registered under second id, same candidate",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_same_bytes_new_source_same_candidate.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-src-v25-1",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-src-v25-1', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-v25-1', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B..."
+        },
+        {
+          "path": "/sources/src-v25-1",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-v25-1', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F05",
+      "title": "Identical bytes, new id, different candidate",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_same_bytes_new_source_other_candidate.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-SOURCE-ATTRIBUTION-MISMATCH",
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Source content is attributed to a different candidate or role in evidence e-src-v25-2"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE",
+        "E-SOURCE-ATTRIBUTION-MISMATCH"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE', 'E-SOURCE-ATTRIBUTION-MISMATCH']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-src-v25-2",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-src-v25-2', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-v25-2', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B..."
+        },
+        {
+          "path": "/sources/src-v25-2",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-v25-2', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F06",
+      "title": "Identical bytes, new id, changed subject",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_same_bytes_changed_subject.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-src-v25-3",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-src-v25-3', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-v25-3', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B..."
+        },
+        {
+          "path": "/sources/src-v25-3",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-v25-3', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F07",
+      "title": "Identical bytes, new id, changed appointment",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_same_bytes_changed_appointment.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-EVIDENCE-APPOINTMENT-REF-INVALID",
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Evidence e-src-v25-4 has malformed or contradictory appointment reference"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE",
+        "E-EVIDENCE-APPOINTMENT-REF-INVALID"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE', 'E-EVIDENCE-APPOINTMENT-REF-INVALID']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-src-v25-4",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-src-v25-4', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-v25-4', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B..."
+        },
+        {
+          "path": "/sources/src-v25-4",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-v25-4', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F08",
+      "title": "Identical bytes, new id, changed role",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_same_bytes_changed_role.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 3,
+        "warnings": 0,
+        "issue_count": 3,
+        "codes": [
+          "E-EVIDENCE-APPOINTMENT-REF-INVALID",
+          "E-SOURCE-ATTRIBUTION-MISMATCH",
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Evidence e-src-v25-5 has malformed or contradictory appointment reference",
+          "Source content is attributed to a different candidate or role in evidence e-src-v25-5"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-src-v25-5",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-src-v25-5', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-v25-5', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B..."
+        },
+        {
+          "path": "/sources/src-v25-5",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-v25-5', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F09",
+      "title": "Identical bytes, modified acquisition metadata",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_same_bytes_modified_acquisition.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-SOURCE-CONTENT-DUPLICATE",
+          "E-SOURCE-REUSE-REQUIRES-REVIEW"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Duplicate content has different provenance; reuse requires recorded approval"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-src-v25-6",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-src-v25-6', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-v25-6', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B..."
+        },
+        {
+          "path": "/sources/src-v25-6",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-v25-6', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F10",
+      "title": "Identical bytes, modified recording metadata",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_same_bytes_modified_recording.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-EVIDENCE-STALE",
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Evidence e-src-v25-7 has contradictory source/acquisition/recording chronology"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-src-v25-7",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-src-v25-7', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-v25-7', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B..."
+        },
+        {
+          "path": "/sources/src-v25-7",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-v25-7', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F11",
+      "title": "Identical bytes with different provenance (unreviewed reuse)",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_same_bytes_different_provenance.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-SOURCE-CONTENT-DUPLICATE",
+          "E-SOURCE-REUSE-REQUIRES-REVIEW"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Duplicate content has different provenance; reuse requires recorded approval"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE",
+        "E-SOURCE-REUSE-REQUIRES-REVIEW"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE', 'E-SOURCE-REUSE-REQUIRES-REVIEW']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-src-v25-8",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-src-v25-8', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-v25-8', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B..."
+        },
+        {
+          "path": "/sources/src-v25-8",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-v25-8', 'content': 'src-e-po-C-P1-RESEARCH_OWNER content', 'content_hash': '305F3788235FA1D5FC6B11936E12292C51A4D6B9550A71B8858CBA16C1BD38..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F12",
+      "title": "Evidence clone with new evidence id, same source",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_evidence_clone_new_id.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-EVIDENCE-CLONE",
+          "E-SOURCE-ATTRIBUTION-MISMATCH"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence e-v25-unapproved clones source src-e-po-C-P1-RESEARCH_OWNER without an explicit derived_from reference",
+          "Source content is attributed to a different candidate or role in evidence e-v25-unapproved"
+        ]
+      },
+      "expected_codes": [
+        "E-EVIDENCE-CLONE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-EVIDENCE-CLONE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-v25-unapproved",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-v25-unapproved', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-e-po-C-P1-RESEARCH_OWNER', 'content_hash': '305F3788235FA1D..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F13",
+      "title": "Unapproved shared source with relabelled evidence",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_unapproved_shared_source.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-EVIDENCE-CLONE",
+          "E-SOURCE-ATTRIBUTION-MISMATCH"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence e-v25-unapproved clones source src-e-po-C-P1-RESEARCH_OWNER without an explicit derived_from reference",
+          "Source content is attributed to a different candidate or role in evidence e-v25-unapproved"
+        ]
+      },
+      "expected_codes": [
+        "E-EVIDENCE-CLONE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-EVIDENCE-CLONE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-v25-unapproved",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-v25-unapproved', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-e-po-C-P1-RESEARCH_OWNER', 'content_hash': '305F3788235FA1D..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F14",
+      "title": "Evidence references missing source id",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_missing_canonical_source.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-SOURCE-UNKNOWN"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence e-po-C-P1-RESEARCH_OWNER references an unknown source artifact"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-UNKNOWN"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-UNKNOWN']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-po-C-P1-RESEARCH_OWNER/source_id",
+          "kind": "CHANGED",
+          "old": "src-e-po-C-P1-RESEARCH_OWNER",
+          "new": "src-MISSING"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F15",
+      "title": "derived_from parent is not VERIFIED",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_derived_unverified_parent.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 3,
+        "warnings": 0,
+        "issue_count": 3,
+        "codes": [
+          "E-EVIDENCE-DERIVED-UNVERIFIED",
+          "E-EVIDENCE-UNVERIFIED"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Unverified evidence e-po-C-P1-RESEARCH_OWNER",
+          "Evidence e-v25-derived derives from an unverified parent",
+          "Evidence not verified: e-po-C-P1-RESEARCH_OWNER"
+        ]
+      },
+      "expected_codes": [
+        "E-EVIDENCE-DERIVED-UNVERIFIED"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-EVIDENCE-DERIVED-UNVERIFIED']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-po-C-P1-RESEARCH_OWNER/verification_status",
+          "kind": "CHANGED",
+          "old": "VERIFIED",
+          "new": "PENDING"
+        },
+        {
+          "path": "/evidence/e-v25-derived",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-v25-derived', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-e-po-C-P1-RESEARCH_OWNER', 'content_hash': '305F3788235FA1D5FC..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F16",
+      "title": "Cyclic derived_from lineage",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_cyclic_lineage.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-EVIDENCE-DERIVED-CYCLE"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Derived-from cycle involving evidence e-po-C-P1-RESEARCH_OWNER",
+          "Derived-from cycle involving evidence e-v25-derived"
+        ]
+      },
+      "expected_codes": [
+        "E-EVIDENCE-DERIVED-CYCLE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-EVIDENCE-DERIVED-CYCLE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-po-C-P1-RESEARCH_OWNER/derived_from",
+          "kind": "TYPE",
+          "old": "NoneType",
+          "new": "str"
+        },
+        {
+          "path": "/evidence/e-v25-derived",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-v25-derived', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-e-po-C-P1-RESEARCH_OWNER', 'content_hash': '305F3788235FA1D5FC..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F17",
+      "title": "Explicit derived_from legitimate reuse",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture v25_legitimate_derived_association.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": true,
+      "classification": "reproduced-secure",
+      "classification_reason": "Legitimate case accepted with no blocking errors; no false positive.",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-v25-derived",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-v25-derived', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-e-po-C-P1-RESEARCH_OWNER', 'content_hash': '305F3788235FA1D5FC..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F18",
+      "title": "Legacy V2.4 relabelled clone (same source id)",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture d05_clone_relabelled.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-EVIDENCE-CLONE",
+          "E-SOURCE-ATTRIBUTION-MISMATCH"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence e-clone-relabelled clones source src-e-po-C-P1-RESEARCH_OWNER without an explicit derived_from reference",
+          "Source content is attributed to a different candidate or role in evidence e-clone-relabelled"
+        ]
+      },
+      "expected_codes": [
+        "E-EVIDENCE-CLONE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-EVIDENCE-CLONE']",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-clone-relabelled",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-clone-relabelled', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-e-po-C-P1-RESEARCH_OWNER', 'content_hash': '305F3788235FA..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F19",
+      "title": "Legacy V2.4 clone with explicit derived_from",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture d05_clone_explicit_derivation.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": true,
+      "classification": "reproduced-secure",
+      "classification_reason": "Legitimate case accepted with no blocking errors; no false positive.",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-clone-relabelled",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-clone-relabelled', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-e-po-C-P1-RESEARCH_OWNER', 'content_hash': '305F3788235FA..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F20",
+      "title": "Genuinely different bytes with same labels",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture d05_different_source_same_labels.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": true,
+      "classification": "reproduced-secure",
+      "classification_reason": "Legitimate case accepted with no blocking errors; no false positive.",
+      "fixture_diff": [
+        {
+          "path": "/evidence/e-clone-relabelled",
+          "kind": "ADDED",
+          "new": "{'evidence_id': 'e-clone-relabelled', 'evidence_type': 'PRODUCT_OWNER_APPROVAL', 'source_ref': 'src-e-clone-distinct', 'content_hash': '4658F789CA150539EC03B..."
+        },
+        {
+          "path": "/sources/src-e-clone-distinct",
+          "kind": "ADDED",
+          "new": "{'source_id': 'src-e-clone-distinct', 'content': 'genuinely different source text', 'content_hash': '4658F789CA150539EC03BFDCA7452112880B81874813C59B1EA85BC5..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "F21",
+      "title": "Baseline-equivalent distinct evidence",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Fixture d05_valid_distinct_evidence.json (diff vs valid_four_person.json recorded below).",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": true,
+      "classification": "reproduced-secure",
+      "classification_reason": "Legitimate case accepted with no blocking errors; no false positive.",
+      "fixture_diff": [],
+      "notes": ""
+    },
+    {
+      "case_id": "P00",
+      "title": "No blanket ban on repeated/similar content",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Changed one source to genuinely different but semantically similar bytes, recomputed its digest and updated all referencing evidence hashes. Different content identity must be accepted, not falsely rejected.",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": true,
+      "classification": "reproduced-secure",
+      "classification_reason": "Legitimate case accepted with no blocking errors; no false positive.",
+      "fixture_diff": null,
+      "notes": "Confirms duplicate detection keys on digest, not on textual similarity."
+    },
+    {
+      "case_id": "P01",
+      "title": "Probe: attacker omits source_id, uses source_ref only",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Same identical-bytes attack as A01, but the cloned evidence omits source_id and references the second source only via source_ref. Tests whether check_source_attribution (which reads source_id) can be bypassed and whether duplicate-content detection still blocks.",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE']",
+      "fixture_diff": null,
+      "notes": "check_source_attribution (validator.py:437-460) reads rec.get(\"source_id\") only; duplicate-content detection in source_registry_check (validator.py:422-430) is independent of evidence fields."
+    },
+    {
+      "case_id": "P02",
+      "title": "Probe: clone guard resolves source via source_ref",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Cloned evidence omits source_id but points at the original source through source_ref; validator.py:627 resolves source_id = source_id or source_ref before the clone guard.",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-EVIDENCE-CLONE"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence e-probe-ref-clone clones source src-e-po-C-P1-RESEARCH_OWNER without an explicit derived_from reference"
+        ]
+      },
+      "expected_codes": [
+        "E-EVIDENCE-CLONE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-EVIDENCE-CLONE']",
+      "fixture_diff": null,
+      "notes": ""
+    },
+    {
+      "case_id": "P03",
+      "title": "Probe: derived_from parent attributed to another candidate",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Child evidence explicitly derives from a VERIFIED parent but re-attributes the same source content to C-P2:MODERATOR. check_source_attribution skips derived records; check_derived_lineage checks verification and cycles only.",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": null,
+      "expected_stage_b_role_ready": null,
+      "classification": "inconclusive",
+      "classification_reason": "No a priori expected code set supplied; observation recorded for review.",
+      "fixture_diff": null,
+      "notes": "Retained V2.4 LOW residual family (unrelated/incompatible derived parent), not claimed fixed by V2.5 remediation. Recorded for residual status, not attributed as a NEW-D05-01 defect."
+    },
+    {
+      "case_id": "P04",
+      "title": "Probe: derived_from a revoked parent",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Parent is marked revoked but remains VERIFIED; child declares derived_from. Tests whether revocation blocks lineage.",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-EVIDENCE-DUPLICATE",
+          "E-EVIDENCE-REVOKED"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence record e-probe-derived-revoked-parent duplicates e-po-C-P1-RESEARCH_OWNER",
+          "Evidence is revoked: e-po-C-P1-RESEARCH_OWNER"
+        ]
+      },
+      "expected_codes": null,
+      "expected_stage_b_role_ready": null,
+      "classification": "inconclusive",
+      "classification_reason": "No a priori expected code set supplied; observation recorded for review.",
+      "fixture_diff": null,
+      "notes": "N-14 revocation semantics remain an UNDECIDED Product Owner decision in V2.4 register."
+    },
+    {
+      "case_id": "P05",
+      "title": "Deterministic duplicate detection (three identical sources, repeated run)",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Two second ids with identical bytes; validator run twice on equal input.",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 3,
+        "warnings": 0,
+        "issue_count": 3,
+        "codes": [
+          "E-SOURCE-ATTRIBUTION-MISMATCH",
+          "E-SOURCE-CONTENT-DUPLICATE"
+        ],
+        "dimensions_failed": [],
+        "messages": [
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Source bytes are identical to source src-e-po-C-P1-RESEARCH_OWNER under a different id",
+          "Source content is attributed to a different candidate or role in evidence e-clone-repro"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT-DUPLICATE"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT-DUPLICATE']",
+      "fixture_diff": null,
+      "notes": "deterministic_codes_equal=True; duplicate_code_count=2"
+    },
+    {
+      "case_id": "P06",
+      "title": "Caller digest lowercase normalization",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Declared digest differs only by hex letter case; engine compares actual != expected.upper().",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-SOURCE-HASH-MISMATCH"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence e-po-C-P1-RESEARCH_OWNER hash does not match its source digest"
+        ]
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": true,
+      "classification": "inconclusive",
+      "classification_reason": "Legitimate case rejected with codes ['E-SOURCE-HASH-MISMATCH']; reason requires review",
+      "fixture_diff": null,
+      "notes": "Not a bypass: content bytes unchanged and digest value unchanged apart from letter case."
+    },
+    {
+      "case_id": "P07",
+      "title": "Surrogate-containing source content yields structured issue",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Source content cannot be UTF-8 encoded; must produce E-SOURCE-CONTENT rather than raising.",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 2,
+        "warnings": 0,
+        "issue_count": 2,
+        "codes": [
+          "E-SOURCE-CONTENT",
+          "E-SOURCE-UNKNOWN"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Source content cannot be encoded for hashing",
+          "Evidence e-po-C-P1-RESEARCH_OWNER references an unknown source artifact"
+        ]
+      },
+      "expected_codes": [
+        "E-SOURCE-CONTENT"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-SOURCE-CONTENT']",
+      "fixture_diff": null,
+      "notes": "Source lines validator.py:410-415."
+    },
+    {
+      "case_id": "P08",
+      "title": "Probe: derived_from an unrelated parent (different candidate/source)",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Child derives from a VERIFIED parent belonging to a different candidate and source. V2.4 defect register lists unrelated parent sources as a LOW residual; V2.5 remediation claims only unverified parents and cycles are blocked.",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-EVIDENCE-DUPLICATE"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence record e-probe-derived-unrelated-parent duplicates e-po-C-P1-RESEARCH_OWNER"
+        ]
+      },
+      "expected_codes": null,
+      "expected_stage_b_role_ready": null,
+      "classification": "inconclusive",
+      "classification_reason": "No a priori expected code set supplied; observation recorded for review.",
+      "fixture_diff": null,
+      "notes": "Retained residual probe. Source lines: engine/validator.py:437-460 and 463-489."
+    },
+    {
+      "case_id": "P09",
+      "title": "Probe: derived_from parent of different evidence type",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Child evidence type CANDIDATE_ACCEPTANCE declares derived_from a PRODUCT_OWNER_APPROVAL parent. Lineage check does not compare evidence types.",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": null,
+      "expected_stage_b_role_ready": null,
+      "classification": "inconclusive",
+      "classification_reason": "No a priori expected code set supplied; observation recorded for review.",
+      "fixture_diff": null,
+      "notes": "Retained residual probe. Source lines: engine/validator.py:463-489."
+    },
+    {
+      "case_id": "P10",
+      "title": "Missing derived_from parent",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "Parent evidence id does not exist; must emit E-EVIDENCE-DERIVED-UNKNOWN.",
+      "observed": {
+        "stage_b_role_ready": false,
+        "blocking_errors": 1,
+        "warnings": 0,
+        "issue_count": 1,
+        "codes": [
+          "E-EVIDENCE-DERIVED-UNKNOWN"
+        ],
+        "dimensions_failed": [
+          "evidence_integrity"
+        ],
+        "messages": [
+          "Evidence e-po-C-P1-RESEARCH_OWNER derives from an unknown evidence id"
+        ]
+      },
+      "expected_codes": [
+        "E-EVIDENCE-DERIVED-UNKNOWN"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "reproduced-secure",
+      "classification_reason": "Attack blocked with expected stable code(s): ['E-EVIDENCE-DERIVED-UNKNOWN']",
+      "fixture_diff": null,
+      "notes": "Source lines: engine/validator.py:654-657."
+    },
+    {
+      "case_id": "C03",
+      "title": "CLI exit-code smoke test (disposable V2.5)",
+      "validator_version": "V2.5",
+      "scope": "V2.5_verification",
+      "description": "python cli/validate.py --state <fixture> --json-only",
+      "observed": {
+        "runs": [
+          {
+            "fixture": "valid_four_person.json",
+            "label": "baseline",
+            "returncode": 0,
+            "stderr": "",
+            "stdout_codes": []
+          },
+          {
+            "fixture": "v25_same_bytes_new_source_other_candidate.json",
+            "label": "attack",
+            "returncode": 1,
+            "stderr": "",
+            "stdout_codes": [
+              "E-SOURCE-ATTRIBUTION-MISMATCH",
+              "E-SOURCE-CONTENT-DUPLICATE"
+            ]
+          }
+        ]
+      },
+      "expected_codes": [],
+      "expected_stage_b_role_ready": null,
+      "classification": "reproduced-secure",
+      "classification_reason": "Exit codes 0 (valid) / 1 (invalid) with empty stderr."
+    }
+  ],
+  "classification_summary_v25_only": {
+    "reproduced-secure": 32,
+    "inconclusive": 5
+  },
+  "v24_historical_reproduction": [
+    {
+      "case_id": "A00",
+      "title": "Original NEW-D05-01 exploit on V2.4",
+      "validator_version": "V2.4",
+      "scope": "V2.4_historical_expected_defect",
+      "description": "Register second source id with byte-identical content + matching digest; clone evidence with new evidence id and re-attribute subject/role/appointment to C-P2:MODERATOR; run normal validate_state.",
+      "observed": {
+        "stage_b_role_ready": true,
+        "blocking_errors": 0,
+        "warnings": 0,
+        "issue_count": 0,
+        "codes": [],
+        "dimensions_failed": [],
+        "messages": []
+      },
+      "expected_codes": [
+        "<exploit success>"
+      ],
+      "expected_stage_b_role_ready": false,
+      "classification": "defect",
+      "classification_reason": "Historical NEW-D05-01 defect reproduced on disposable V2.4: stage_b_role_ready=True, zero issues, zero blocking errors. This is the expected pre-patch behaviour, NOT a V2.5 finding.",
+      "fixture_diff": null,
+      "notes": "Original source=src-e-po-C-P1-RESEARCH_OWNER; second id=src-new-alias; bytes_identical=True; digest_matches=True; clone id=e-clone-repro. EXPECTED historical V2.4 defect reproduction: success means stage_b_role_ready=True and zero issues.",
+      "finding_status": "EXPECTED_PRE_PATCH_DEFECT_REPRODUCED_ON_V24"
+    }
+  ],
+  "new_defects": [],
+  "retained_residuals": [
+    "NEW-D05-02 / V2.4 LOW residual: derived_from cycles were accepted in V2.4; V2.5 blocks cycles (case F16) and unverified parents (case F15).",
+    "V2.4 LOW residuals not claimed by V2.5: unrelated parent sources and incompatible parent evidence types remain unchecked (cases P03/P04).",
+    "N-14 revocation semantics remain an UNDECIDED Product Owner decision (case P04)."
+  ]
+}

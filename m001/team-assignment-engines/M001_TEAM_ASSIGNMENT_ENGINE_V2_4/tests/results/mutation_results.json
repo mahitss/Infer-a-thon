@@ -1,0 +1,51 @@
+{
+  "baseline_exit": 0,
+  "baseline_output": "PASS C00 valid state passes | \nPASS C01 stale source hash rejected | \nPASS C02 stale evidence timestamp rejected | \nPASS C03 identity normalization collision rejected | \nPASS C04 alias conflict rejected | \nPASS C05 glyphless Hangul filler rejected | \nPASS C06 relabelled evidence clone rejected | \nCANARY_PASS 7/7",
+  "total": 6,
+  "detected": 6,
+  "survived": [],
+  "mutants": [
+    {
+      "mutation": "M1_EVID03_hash_check_removed",
+      "detected": true,
+      "exit": 1,
+      "output": "PASS C00 valid state passes | \nFAIL C01 stale source hash rejected | \nPASS C02 stale evidence timestamp rejected | \nPASS C03 identity normalization collision rejected | \nPASS C04 alias conflict rejected | \nPASS C05 glyphless Hangul filler rejected | \nPASS C06 relabelled evidence clone rejected | \nCANARY_PASS 6/7",
+      "error": ""
+    },
+    {
+      "mutation": "M2_EVID06_stale_check_removed",
+      "detected": true,
+      "exit": 1,
+      "output": "PASS C00 valid state passes | \nPASS C01 stale source hash rejected | \nFAIL C02 stale evidence timestamp rejected | \nPASS C03 identity normalization collision rejected | \nPASS C04 alias conflict rejected | \nPASS C05 glyphless Hangul filler rejected | \nPASS C06 relabelled evidence clone rejected | \nCANARY_PASS 6/7",
+      "error": ""
+    },
+    {
+      "mutation": "M3_ID02_collision_check_removed",
+      "detected": true,
+      "exit": 1,
+      "output": "PASS C00 valid state passes | \nPASS C01 stale source hash rejected | \nPASS C02 stale evidence timestamp rejected | \nFAIL C03 identity normalization collision rejected | \nPASS C04 alias conflict rejected | \nPASS C05 glyphless Hangul filler rejected | \nPASS C06 relabelled evidence clone rejected | \nCANARY_PASS 6/7",
+      "error": ""
+    },
+    {
+      "mutation": "M4_ID07_alias_check_removed",
+      "detected": true,
+      "exit": 1,
+      "output": "PASS C00 valid state passes | \nPASS C01 stale source hash rejected | \nPASS C02 stale evidence timestamp rejected | \nPASS C03 identity normalization collision rejected | \nFAIL C04 alias conflict rejected | \nPASS C05 glyphless Hangul filler rejected | \nPASS C06 relabelled evidence clone rejected | \nCANARY_PASS 6/7",
+      "error": ""
+    },
+    {
+      "mutation": "M5_D04_glyphless_check_removed",
+      "detected": true,
+      "exit": 1,
+      "output": "PASS C00 valid state passes | \nPASS C01 stale source hash rejected | \nPASS C02 stale evidence timestamp rejected | \nPASS C03 identity normalization collision rejected | \nPASS C04 alias conflict rejected | \nFAIL C05 glyphless Hangul filler rejected | \nPASS C06 relabelled evidence clone rejected | \nCANARY_PASS 6/7",
+      "error": ""
+    },
+    {
+      "mutation": "M6_D05_clone_check_removed",
+      "detected": true,
+      "exit": 1,
+      "output": "PASS C00 valid state passes | \nPASS C01 stale source hash rejected | \nPASS C02 stale evidence timestamp rejected | \nPASS C03 identity normalization collision rejected | \nPASS C04 alias conflict rejected | \nPASS C05 glyphless Hangul filler rejected | \nFAIL C06 relabelled evidence clone rejected | \nCANARY_PASS 6/7",
+      "error": ""
+    }
+  ]
+}

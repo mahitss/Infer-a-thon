@@ -1,0 +1,202 @@
+{
+  "mission": "M001-TEAM-016",
+  "auditor_role": "Independent research-governance auditor (residual status, current state, freeze recommendation)",
+  "date": "2026-11-29",
+  "scope_boundaries": {
+    "workspace": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_5_FINAL_AUDIT",
+    "writes": [
+      "analysis/residual_and_state.json",
+      "reports/RESIDUAL_STATE_AGENT_NOTES.md"
+    ],
+    "read_only_sources": true,
+    "no_writes_to_v1_v2_5_prior_audits_or_git": true,
+    "pythondontwritebytecode": "1",
+    "installs": "none",
+    "network": "none",
+    "personal_paths_redacted": true
+  },
+  "inputs_read": [
+    {
+      "role": "V2.5 residual register",
+      "path": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_5/M001_RESIDUAL_FINDING_STATUS.md",
+      "baseline_sha256": "57F9AD487AA258F8E531807ECEA2B2148084FB17B644C48A807EA37D821725D1"
+    },
+    {
+      "role": "V2.4 final defect register",
+      "path": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_4_FINAL_AUDIT/M001_FINAL_DEFECT_REGISTER.json"
+    },
+    {
+      "role": "V2.5 final audit register",
+      "status": "NOT_PRESENT",
+      "note": "No M001_FINAL_DEFECT_REGISTER.json or equivalent final register found in the V2.5 workspace or in this final-audit workspace. The V2.5 residual register and remediation report are the authoritative V2.5 status documents."
+    },
+    {
+      "role": "V2.5 governance state note",
+      "path": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_5/M001_CURRENT_GOVERNANCE_STATE.md"
+    },
+    {
+      "role": "V2.5 remediation report",
+      "path": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_5/M001_V2_5_REMEDIATION_REPORT.md"
+    },
+    {
+      "role": "V2.5 real state file",
+      "path": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_5/state/current_assignment_state.json"
+    },
+    {
+      "role": "V2.5 verification runs",
+      "path": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_5/reports/verification_runs.json"
+    },
+    {
+      "role": "V2.5 50-case corpus results",
+      "path": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_5/tests/results/independent_adversarial_results.json"
+    },
+    {
+      "role": "V2.5 refined-case results",
+      "path": "<TEMP>/M001_TEAM_ASSIGNMENT_ENGINE_V2_5/tests/results/refined_case_results.json"
+    },
+    {
+      "role": "read-only hash baseline",
+      "path": "<WORKSPACE>/evidence/BASELINE_START.json"
+    }
+  ],
+  "residual_status": {
+    "governing_policy": "Preserve verbatim classification from the registers; no severity downgrade, no reclassification, no unrelated finding closed.",
+    "remediated": [
+      {
+        "id": "NEW-D05-01",
+        "severity_at_origin": "MEDIUM",
+        "status": "REMEDIATED_IN_V2_5",
+        "basis": "V2.5 residual register: independently reproduced against V2.4, corrected by content-digest identity, duplicate-content detection and source-attribution enforcement; 19 new tests and 2 detected mutations. Traceability update limited to NEW-D05-01."
+      }
+    ],
+    "five_low_findings_preserved": [
+      {
+        "id": "NEW-D05-02",
+        "severity": "LOW",
+        "status": "OPEN",
+        "topic": "cyclic/self-referential derived_from partially addressed (cycles blocked; parent type/source consistency not fully enforced)"
+      },
+      {
+        "id": "NEW-ID07-01",
+        "severity": "LOW",
+        "status": "OPEN",
+        "topic": "combination-review evidence subject not alias-resolved"
+      },
+      {
+        "id": "NEW-EVID03-01",
+        "severity": "LOW",
+        "status": "OPEN",
+        "topic": "surrogate source content now yields E-SOURCE-CONTENT instead of an exception; retained for independent confirmation"
+      },
+      {
+        "id": "NEW-EVID03-02",
+        "severity": "LOW",
+        "status": "OPEN",
+        "topic": "contradictory source_ref/source_id precedence"
+      },
+      {
+        "id": "NEW-EVID06-01",
+        "severity": "LOW",
+        "status": "OPEN",
+        "topic": "string-vs-instant equality for timestamp/acquired_at"
+      }
+    ],
+    "undecided_po_decisions_preserved": [
+      { "id": "N-10", "severity": "MEDIUM", "status": "UNDECIDED", "owner": "Product Owner", "topic": "evidence freshness windows / authoritative clock" },
+      { "id": "N-13", "severity": "MEDIUM", "status": "UNDECIDED", "owner": "Product Owner", "topic": "Unicode confusable-character identity policy" },
+      { "id": "N-14", "severity": "MEDIUM", "status": "UNDECIDED", "owner": "Product Owner", "topic": "revocation and decision-history semantics" }
+    ],
+    "corpus_artifacts_preserved": {
+      "ids": ["COMB-03", "COMB-12", "ST-02"],
+      "classification": "expectation/fixture artifacts, unchanged",
+      "corpus_totals": { "total_cases": 50, "secure": 47, "defects": 3 },
+      "note": "Recorded as expectation/fixture artifacts across the registers; not re-adjudicated or downgraded in this audit."
+    },
+    "refined_cases_preserved": {
+      "count": 14,
+      "classification": "inconclusive/observational",
+      "note": "All 14 entries in refined_case_results.json remain as recorded; no new conclusion asserted."
+    },
+    "no_downgrades": true,
+    "reclassification_performed": false,
+    "unrelated_findings_closed": 0
+  },
+  "v24_register_summary": {
+    "verdict": "CONDITIONAL PASS - TECHNICAL FIXES VERIFIED, HUMAN DECISIONS REMAIN",
+    "verified_closed_count": 6,
+    "verified_closed_ids": ["EVID-03", "EVID-06", "ID-02", "ID-07", "D-04", "D-05"],
+    "technical_defects_remaining": 0,
+    "stage_b_ready": false,
+    "stage_b_blockers": { "resolved_technically": 6, "partial": 1, "require_human_decision": 2 },
+    "governance_state": {
+      "m001": "OPEN",
+      "m002": "UNAUTHORIZED",
+      "recruitment": "UNAUTHORIZED",
+      "field_validation": "NOT_STARTED",
+      "research_owner": "ACCEPTED_IN_CONVERSATION",
+      "topology": "PROPOSED"
+    },
+    "no_severity_downgrade": true,
+    "no_decision_invented": true,
+    "new_finding_count": 6
+  },
+  "current_state_verification": {
+    "method": "Read-only import of the V2.5 validator from this workspace with PYTHONDONTWRITEBYTECODE=1; validate_state run on the real state file; plus a subprocess CLI run. No output or state files written by validation.",
+    "state_sha256_before": "E6DDC93C94506BA499878D642CBD29E71E1930409F4FBC9498FAE6A3009D094F",
+    "state_sha256_after": "E6DDC93C94506BA499878D642CBD29E71E1930409F4FBC9498FAE6A3009D094F",
+    "state_hash_unchanged": true,
+    "matches_baseline_sha256": true,
+    "research_owner": "ACCEPTED_IN_CONVERSATION",
+    "unassigned_roles": ["MODERATOR", "NOTE_TAKER", "DATA_CUSTODIAN", "ANALYST", "CONTINUE_STOP_OWNER"],
+    "unassigned_role_count": 5,
+    "topology_status": "PROPOSED",
+    "topology_model": "FOUR_PERSON",
+    "stage_b_role_ready": false,
+    "cli_exit_code": 1,
+    "recruitment_authorized": false,
+    "field_validation_authorized": false,
+    "stderr_length": 0,
+    "blocking_error_count": 7,
+    "warning_count": 0,
+    "populated_artifact_counts": {
+      "candidates": 0,
+      "sources": 0,
+      "aliases": 0,
+      "evidence": 0,
+      "appointments": 0,
+      "combination_approvals": 0
+    },
+    "governance": {
+      "m001_status": "OPEN",
+      "m002_status": "UNAUTHORIZED",
+      "recruitment": "UNAUTHORIZED",
+      "field_validation": "NOT_STARTED"
+    },
+    "git_repository_read_only": {
+      "head": "5e8c4770a8799737fdeec4318d718ac49772da93",
+      "status_porcelain_empty": true,
+      "matches_baseline": true
+    },
+    "all_asserted_conditions_met": true
+  },
+  "freeze_recommendation": {
+    "choice": "A",
+    "label": "Freeze V2.5 as the latest decision-support candidate",
+    "justification": [
+      "The only MEDIUM new defect, NEW-D05-01, has demonstrated remediation evidence: independent reproduction against V2.4, content-digest identity fix, duplicate-content detection and source-attribution enforcement, with 24/24 adversarial, 129/129 regression (19 new), canary 4/4, 2/2 mutations detected and 0 surviving.",
+      "Every remaining technical finding is LOW severity and OPEN as recorded; no demonstrated consequential bypass in scope remains after the V2.5 fix.",
+      "N-10, N-13 and N-14 are UNDECIDED Product Owner decisions. Engineering cannot resolve them without an authoritative decision; implementing a numeric freshness window, confusable map or revocation semantics would invent a decision the register forbids.",
+      "The three 50-case corpus items (COMB-03, COMB-12, ST-02) and 14 refined cases are preserved unchanged as expectation/fixture artifacts and inconclusive/observational cases. The possibility of writing more fixtures or tests is not, by itself, demonstrated evidence of a surviving consequential bypass.",
+      "The governance gate is demonstrably closed: independent re-run gives CLI exit 1, Stage B role readiness NO, both recruitment and field-validation flags NO, empty stderr, state hash unchanged, zero candidates/sources/aliases/evidence/appointments/approvals, and a clean Git tree. No consequential action can flow from this engine state.",
+      "Even the passing reference fixture (valid_four_person) reports recruitment NO and field validation NO, and the AUTH-01 corpus case records 'Passing staffing result must not authorize recruitment' with both authorization flags false. A PASS is therefore engineering-only."
+    ],
+    "why_not_b": "B (another focused patch) is not justified by demonstrated evidence: the single in-scope MEDIUM defect is remediated and verified, remaining technical findings are LOW and preserved by mandate, and the remaining open items are human/PO decisions or unchanged fixture artifacts. Additional test-writing is not evidence of an unresolved consequential bypass.",
+    "why_not_c": "C (retire engine) is not justified: V2.5 demonstrably enforces the authorization boundary (exit 1, both flags NO, no state mutation, clean Git) and its technical fixes were independently verified. It remains fit as a decision-support candidate while governance decisions are pending.",
+    "pass_scope_statement": "A PASS is an engineering verdict only. It does NOT constitute Stage B readiness, recruitment authorization, or field-validation authorization; those remain gated by the recorded UNDECIDED Product Owner decisions and the unchanged governance state.",
+    "residual_risk_carried_forward": [
+      "Five LOW findings remain OPEN; address only when independently reproduced and prioritized, not by speculative patching.",
+      "N-10/N-13/N-14 require explicit Product Owner decisions before any corresponding engine behavior is changed.",
+      "Any future authoritative use must re-run independent verification and confirm the governance gate remains closed."
+    ]
+  }
+}

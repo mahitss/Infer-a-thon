@@ -1,0 +1,14 @@
+COMMAND: C:\Users\pc\AppData\Local\Programs\Python\Python313\python.exe tests/mutation/canary_v24.py --root .
+EXIT: 0
+--- STDOUT ---
+PASS C00 valid state passes | 
+PASS C01 stale source hash rejected | 
+PASS C02 stale evidence timestamp rejected | 
+PASS C03 identity normalization collision rejected | 
+PASS C04 alias conflict rejected | 
+PASS C05 glyphless Hangul filler rejected | 
+PASS C06 relabelled evidence clone rejected | 
+CANARY_PASS 7/7
+
+--- STDERR ---
+

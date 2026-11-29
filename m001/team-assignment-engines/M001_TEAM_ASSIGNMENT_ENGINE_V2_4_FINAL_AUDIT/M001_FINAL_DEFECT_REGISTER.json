@@ -1,0 +1,135 @@
+{
+  "package": "M001_V2_4_FINAL_DEFECT_REGISTER",
+  "mission": "M001-TEAM-014",
+  "date": "2026-11-29",
+  "verdict": "CONDITIONAL PASS\u2014 TECHNICAL FIXES VERIFIED, HUMAN DECISIONS REMAIN",
+  "verified_closed": [
+    {
+      "id": "EVID-03",
+      "severity": "MEDIUM",
+      "status": "INDEPENDENTLY_VERIFIED",
+      "evidence": "source registry digest recomputed from bytes; stale/copied/substituted/missing sources rejected"
+    },
+    {
+      "id": "EVID-06",
+      "severity": "MEDIUM",
+      "status": "INDEPENDENTLY_VERIFIED",
+      "evidence": "authored/acquired/recorded model enforced; stale, naive, missing, conflicting and substituted dates rejected; offset equivalents accepted"
+    },
+    {
+      "id": "ID-02",
+      "severity": "MEDIUM",
+      "status": "INDEPENDENTLY_VERIFIED",
+      "evidence": "NFC/NFKC/zero-width collision detection; no silent merge/rewrite; confusable mapping remains PO decision N-13"
+    },
+    {
+      "id": "ID-07",
+      "severity": "MEDIUM",
+      "status": "INDEPENDENTLY_VERIFIED",
+      "evidence": "explicit verified alias registry; conflicting/unverified aliases blocked; alias split requires exact combination approval"
+    },
+    {
+      "id": "D-04",
+      "severity": "MEDIUM",
+      "status": "INDEPENDENTLY_VERIFIED",
+      "evidence": "U+115F/U+1160/U+3164/U+FFA0 rejected; meaningful Hangul and other scripts preserved"
+    },
+    {
+      "id": "D-05",
+      "severity": "MEDIUM",
+      "status": "INDEPENDENTLY_VERIFIED",
+      "evidence": "source-identity clone detection; relabelled clones blocked; explicit derived_from allowed; distinct provenance preserved"
+    }
+  ],
+  "open_human_decisions": [
+    {
+      "id": "N-10",
+      "severity": "MEDIUM",
+      "status": "UNDECIDED",
+      "owner": "Product Owner",
+      "topic": "evidence freshness windows and authoritative clock",
+      "note": "engine must not invent numeric windows"
+    },
+    {
+      "id": "N-13",
+      "severity": "MEDIUM",
+      "status": "UNDECIDED",
+      "owner": "Product Owner",
+      "topic": "Unicode confusable-character identity policy",
+      "note": "detection exists for normalization/case/zero-width; full confusable mapping not authoritative"
+    },
+    {
+      "id": "N-14",
+      "severity": "MEDIUM",
+      "status": "UNDECIDED",
+      "owner": "Product Owner",
+      "topic": "revocation and decision-history semantics",
+      "note": "prospective vs historical, visibility of prior decisions, re-evaluation rules"
+    }
+  ],
+  "technical_defects_remaining": 0,
+  "stage_b_blockers": {
+    "resolved_technically": 6,
+    "partial": 1,
+    "require_human_decision": 2,
+    "stage_b_ready": false
+  },
+  "governance_state": {
+    "m001": "OPEN",
+    "m002": "UNAUTHORIZED",
+    "recruitment": "UNAUTHORIZED",
+    "field_validation": "NOT_STARTED",
+    "research_owner": "ACCEPTED_IN_CONVERSATION",
+    "topology": "PROPOSED"
+  },
+  "no_severity_downgrade": true,
+  "no_decision_invented": true,
+  "new_findings": [
+    {
+      "id": "NEW-D05-01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "finding": "D-05",
+      "source": "engine/validator.py:559-564",
+      "title": "Clone detection keyed on source_id allows identical bytes under a new source id",
+      "evidence": "independently reproduced: new source id with identical content/digest, relabelled subject, stage_b_role_ready=True, zero issues",
+      "recommendation": "key clone detection on a source-content invariant independent of source_id; retain derived_from as explicit multi-association escape"
+    },
+    {
+      "id": "NEW-D05-02",
+      "severity": "LOW",
+      "status": "OPEN",
+      "finding": "D-05",
+      "title": "Cyclic and self-referential derived_from accepted"
+    },
+    {
+      "id": "NEW-ID07-01",
+      "severity": "LOW",
+      "status": "OPEN",
+      "finding": "ID-07",
+      "title": "Combination-review evidence subject not resolved through alias map"
+    },
+    {
+      "id": "NEW-EVID03-01",
+      "severity": "LOW",
+      "status": "OPEN",
+      "finding": "EVID-03",
+      "title": "UnicodeEncodeError on surrogate-containing source content"
+    },
+    {
+      "id": "NEW-EVID03-02",
+      "severity": "LOW",
+      "status": "OPEN",
+      "finding": "EVID-03",
+      "title": "Dangling source_ref tolerated when source_id present"
+    },
+    {
+      "id": "NEW-EVID06-01",
+      "severity": "LOW",
+      "status": "OPEN",
+      "finding": "EVID-06",
+      "title": "timestamp/acquired_at compared as strings, not UTC instants"
+    }
+  ],
+  "top_level_note": "All six canonical V2.4 reproductions verified secure. Auditor-authored probes found six new residuals (1 MEDIUM, 5 LOW). N-10/N-13/N-14 remain UNDECIDED Product Owner decisions. Stage B NOT READY."
+}
