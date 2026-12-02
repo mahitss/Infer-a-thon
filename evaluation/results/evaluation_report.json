@@ -34,7 +34,7 @@
       "reply_language": "hi",
       "approval_required": false,
       "clarifications": [
-        "item_reference:unknown product xyz"
+        "order_items"
       ],
       "passed": true
     },
@@ -132,7 +132,7 @@
       "reply_language": "hi",
       "approval_required": false,
       "clarifications": [
-        "item_reference:usual atta"
+        "order_items"
       ],
       "passed": true
     },
@@ -520,7 +520,7 @@
       "reply_language": "hi",
       "approval_required": false,
       "clarifications": [
-        "item_reference:unknown product xyz"
+        "order_items"
       ],
       "passed": true
     },
@@ -618,7 +618,7 @@
       "reply_language": "hi",
       "approval_required": false,
       "clarifications": [
-        "item_reference:usual atta"
+        "order_items"
       ],
       "passed": true
     },

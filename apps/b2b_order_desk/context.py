@@ -7,7 +7,7 @@ from pathlib import Path
 
 from packages.agent import Orchestrator
 from packages.ingestion import EvidenceStore
-from packages.sie import SIEAdapter
+from packages.sie import MultimodalSIEAdapter
 from packages.storage import Database, ToolGateway
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,7 +21,7 @@ def build_context() -> dict:
     db.initialize()
     gateway = ToolGateway(db)
     store = EvidenceStore(EVIDENCE_ROOT)
-    adapter = SIEAdapter()
+    adapter = MultimodalSIEAdapter()
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8")) if SCHEMA_PATH.exists() else {}
     return {"db": db, "gateway": gateway, "evidence": store,
             "orchestrator": Orchestrator(gateway, store, adapter, schema=schema),

@@ -62,8 +62,9 @@ class EvidenceStore:
                                        "fixture_marker": (metadata or {}).get("fixture_marker", "SYNTHETIC_TEST_DATA"),
                                        **(metadata or {})})
 
-    def read(self, asset: EvidenceAsset) -> bytes:
-        path = self.root / asset.storage_key
+    def read(self, asset) -> bytes:
+        key = asset.storage_key if hasattr(asset, "storage_key") else asset["storage_key"]
+        path = self.root / key
         if not str(path.resolve()).startswith(str(self.root.resolve())):
             raise PermissionError("path traversal blocked")
         return path.read_bytes()

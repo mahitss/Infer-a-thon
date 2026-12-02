@@ -43,8 +43,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"status": "ok", "mode": self.ctx["adapter"].mode})
         if path == "/api/v1/orders":
             with self.ctx["db"].connect() as conn:
-                rows = conn.execute("SELECT order_id,customer_id,language,decision,transaction_status FROM orders ORDER BY created_at DESC LIMIT 50").fetchall()
-            return self._send(200, {"orders": [dict(r) for r in rows]})
+                rows = conn.execute("SELECT order_id,customer_id,language,decision,transaction_status,canonical_json FROM orders ORDER BY created_at DESC LIMIT 50").fetchall()
+            orders = []
+            for r in rows:
+                item = {k: r[k] for k in ("order_id", "customer_id", "language", "decision", "transaction_status")}
+                try:
+                    item["processing_status"] = json.loads(r["canonical_json"]).get("processing_status", "-")
+                except Exception:
+                    item["processing_status"] = "-"
+                orders.append(item)
+            return self._send(200, {"orders": orders})
         if path.startswith("/api/v1/orders/") and path.endswith("/transaction"):
             order_id = unquote(path.split("/")[4])
             try:

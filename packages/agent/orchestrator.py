@@ -50,6 +50,10 @@ class Orchestrator:
         source_refs = []
         extracted_items = []
         clarification_fields = []
+        processing_statuses = []
+        extraction_methods = []
+        extraction_notes = []
+        extraction_fields = []
 
         for evidence_id in evidence_ids:
             asset = self.gateway.get_evidence(evidence_id)
@@ -57,15 +61,27 @@ class Orchestrator:
                                 "format": asset["format"],
                                 "fixture_marker": "SYNTHETIC_TEST_DATA"})
             tools.call("identify_input_format", {"format": asset["format"]})
+            metadata = asset.get("metadata") or {}
             if asset["format"] == "text":
-                text = (text_override or "").encode().decode("utf-8") if text_override else                     self.evidence_store.read(asset).decode("utf-8")
-                result = tools.call("extract_order_fields", {"text": text, "source_ref": evidence_id})
+                raw = self.evidence_store.read(asset)
+                text = text_override if text_override is not None else raw.decode("utf-8")
+                extract_args = {"format": "text", "text": text, "source_ref": evidence_id,
+                                "metadata": metadata}
             else:
-                result = tools.call("extract_order_fields", {
-                    "manual_items": manual_items or [], "source_ref": evidence_id})
+                extract_args = {"format": asset["format"], "content": self.evidence_store.read(asset),
+                                "filename": metadata.get("original_filename", "evidence.bin"),
+                                "source_ref": evidence_id, "metadata": metadata,
+                                "manual_items": manual_items or []}
+            result = tools.call("extract_order_fields", extract_args)
             extracted_items.extend(result["items"])
-            if result.get("method") == "MANUAL_ENTRY" and not result["items"]:
+            processing_statuses.append(result.get("processing_status", "FAILED"))
+            extraction_methods.append(result.get("method", "NONE"))
+            extraction_notes.extend(result.get("notes", []))
+            extraction_fields.extend(result.get("fields", []))
+            if result.get("processing_status") in ("FAILED", "CLARIFICATION_REQUIRED"):
                 clarification_fields.append("transcript_or_item_rows")
+            if result.get("reason"):
+                clarification_fields.append(result["reason"])
 
         identity = tools.call("resolve_customer", {"sender_ref": sender_ref})
         customer_id = identity.get("customer_id")
@@ -85,6 +101,11 @@ class Orchestrator:
                 clarification_fields.append("item_reference:" + item["description"])
                 match["sku"] = item.get("sku_hint")
             row = self.catalogue.by_sku(match["sku"]) if match["sku"] else None
+            if row and item.get("unit"):
+                allowed_units = {row.unit.lower(), "carton", "box", "pack", "bag", "piece"}
+                if str(item["unit"]).lower() not in allowed_units:
+                    needs_clarification = True
+                    clarification_fields.append("unit_incompatible:" + str(item["unit"]))
             matched_items.append({
                 "sku": match["sku"],
                 "original_customer_description": item["description"],
@@ -179,6 +200,17 @@ class Orchestrator:
             transaction_status="PENDING_APPROVAL" if approval["required"] else (
                 "CLARIFICATION_REQUIRED" if decision_value == "CLARIFICATION_REQUIRED" else "HOLD"),
             audit_trace=[audit], agent_trace=tools.calls)
+        order["processing_status"] = ("PARTIALLY_EXTRACTED"
+                                      if any(s != "EXTRACTED" for s in processing_statuses)
+                                      else "EXTRACTED")
+        order["extraction"] = {
+            "statuses": processing_statuses,
+            "methods": extraction_methods,
+            "fields": extraction_fields,
+            "notes": extraction_notes,
+            "language": language,
+            "guard_mode": order["guard_result"].get("mode"),
+        }
         order["digest"] = canonical_digest(order)
         if self.schema:
             errors = validate(order, self.schema)

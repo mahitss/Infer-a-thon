@@ -2,8 +2,8 @@ const $ = (id) => document.getElementById(id);
 async function api(path, options) { const r = await fetch(path, options); return r.json(); }
 async function refresh() {
   const data = await api('/api/v1/orders');
-  const rows = data.orders.map(o => `<tr><td>${o.order_id}</td><td>${o.customer_id || '-'}</td><td>${o.decision}</td><td>${o.transaction_status}</td></tr>`).join('');
-  $('orders').innerHTML = '<tr><th>Order</th><th>Customer</th><th>Decision</th><th>Status</th></tr>' + rows;
+  const rows = data.orders.map(o => `<tr><td>${o.order_id}</td><td>${o.customer_id || '-'}</td><td>${o.decision}</td><td>${o.processing_status || '-'}</td><td>${o.transaction_status}</td></tr>`).join('');
+  $('orders').innerHTML = '<tr><th>Order</th><th>Customer</th><th>Decision</th><th>Extraction</th><th>Status</th></tr>' + rows;
 }
 async function load(id) {
   const txn = await api(`/api/v1/orders/${id}/transaction`);

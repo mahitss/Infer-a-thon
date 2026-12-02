@@ -21,3 +21,5 @@ jobs:
         run: python evaluation/run_evaluation.py
       - name: Five-case demo
         run: python evaluation/demo/run_demo.py
+      - name: Offline multimodal benchmark
+        run: python evaluation/run_multimodal_evaluation.py

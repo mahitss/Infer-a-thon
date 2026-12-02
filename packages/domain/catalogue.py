@@ -33,7 +33,7 @@ ROWS = [
     ("SN-PEN-050", "Ball pen", "PaperCo", "Stationery", "10 pcs", "packet", 50, 3000, "ACTIVE",
      ["pen packet", "पेन", "pen 10"]),
     ("SN-OLD-009", "Legacy detergent", "Synack", "Home", "2 kg", "pack", 5, 19000, "DISCONTINUED",
-     ["old detergent", "पुराना डिटर्जेंट"]),
+     ["old detergent", "legacy detergent", "पुराना डिटर्जेंट"]),
 ]
 
 

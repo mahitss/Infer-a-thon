@@ -8,11 +8,23 @@ from pathlib import Path
 from apps.b2b_order_desk.context import SCHEMA_PATH
 from packages.agent import Orchestrator
 from packages.ingestion import EvidenceStore
-from packages.sie import ExecutionMode, SIEAdapter
+from packages.sie import ExecutionMode, MultimodalSIEAdapter
 from packages.storage import Database, ToolGateway
 
 MAGIC = {"text": b"order text", "audio": b"RIFF____WAVEfmt data",
-         "image": b"\x89PNG\r\n\x1a\n", "pdf": b"%PDF-1.4 synthetic"}
+         "image": b"\x89PNG\r\n\x1a\n"}
+
+
+def make_pdf(text: str) -> bytes:
+    """Minimal born-digital PDF carrying extractable text for offline tests."""
+    stream = ("BT /F1 12 Tf 72 720 Td (" + text.replace("(", "\\(").replace(")", "\\)") +
+              ") Tj ET").encode("utf-8")
+    body = (b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n"
+            b"2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
+            b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R>>endobj\n"
+            b"4 0 obj<</Length " + str(len(stream)).encode() + b">>stream\n" + stream +
+            b"\nendstream endobj\ntrailer<</Root 1 0 R>>\n%%EOF")
+    return body
 
 
 def run_scenarios(scenarios: list, gold: dict, workspace: Path = None) -> dict:
@@ -21,16 +33,21 @@ def run_scenarios(scenarios: list, gold: dict, workspace: Path = None) -> dict:
     db.initialize()
     gateway = ToolGateway(db)
     store = EvidenceStore(workspace / "evidence")
-    adapter = SIEAdapter(mode=ExecutionMode.OFFLINE_TEST)
+    adapter = MultimodalSIEAdapter(mode=ExecutionMode.OFFLINE_TEST)
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8")) if SCHEMA_PATH.exists() else {}
     results = []
     for scenario in scenarios:
         ext = {"text": ".txt", "audio": ".wav", "image": ".png", "pdf": ".pdf"}[scenario["format"]]
         content = (scenario.get("text", "").encode("utf-8") if scenario["format"] == "text"
+                   else make_pdf(scenario.get("text", "")) if scenario["format"] == "pdf"
                    else MAGIC[scenario["format"]])
+        metadata = {"sender_ref": scenario.get("sender_ref", "C-001"),
+                    "transcript": scenario.get("transcript"),
+                    "rows": scenario.get("rows"),
+                    "language": scenario["language"]}
         asset = store.save(filename="scenario" + ext, content=content,
                            channel=scenario["format"],
-                           claimed_language=scenario["language"])
+                           claimed_language=scenario["language"], metadata=metadata)
         gateway.create_evidence(asset.to_dict())
         orchestrator = Orchestrator(gateway, store, adapter, schema=schema,
                                     history=scenario.get("history", []))
@@ -59,7 +76,7 @@ def run_scenarios(scenarios: list, gold: dict, workspace: Path = None) -> dict:
             "clarifications": order["clarification_requirements"],
             "passed": (order["decision"] == target["expected_decision"]
                        and order["guard_result"].get("decision") == "TEST_ONLY_PASS"
-                       and order["language"] == scenario["language"]),
+                       and order["language"] == target.get("expected_language", scenario["language"])),
         })
     matched = sum(1 for r in results if r["passed"])
     clarification_wrong = [r["scenario_id"] for r in results

@@ -1,0 +1,529 @@
+{
+  "marker": "SYNTHETIC_TEST_DATA",
+  "count": 30,
+  "scenarios": [
+    {
+      "scenario_id": "MM-001",
+      "category": "audio_hindi_clear",
+      "format": "audio",
+      "language": "hi",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box 2 carton bhej dena",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": "Maggi 12 wala box 2 carton bhej dena"
+    },
+    {
+      "scenario_id": "MM-002",
+      "category": "audio_english_clear",
+      "format": "audio",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "2 carton sugar send tomorrow",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": "2 carton sugar send tomorrow"
+    },
+    {
+      "scenario_id": "MM-003",
+      "category": "audio_hinglish_mixed",
+      "format": "audio",
+      "language": "hinglish",
+      "sender_ref": "C-001",
+      "text": "Bhai 3 carton oil aur 5kg atta bhej do",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": "Bhai 3 carton oil aur 5kg atta bhej do"
+    },
+    {
+      "scenario_id": "MM-004",
+      "category": "audio_noise_ambiguous",
+      "format": "audio",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "something something maybe two of those",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": "something something maybe two of those"
+    },
+    {
+      "scenario_id": "MM-005",
+      "category": "audio_ambiguous_quantity",
+      "format": "audio",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "few cartons of sugar please",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": "few cartons of sugar please"
+    },
+    {
+      "scenario_id": "MM-006",
+      "category": "audio_unsupported_language",
+      "format": "audio",
+      "language": "ta",
+      "sender_ref": "C-001",
+      "text": " Tamil order text with sugar ",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": " Tamil order text with sugar "
+    },
+    {
+      "scenario_id": "MM-007",
+      "category": "image_handwritten_list",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box 2 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "Maggi 12 wala box 2 carton",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-008",
+      "category": "image_printed_slip",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Atta 5kg 2 bag",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "Atta 5kg 2 bag",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-009",
+      "category": "image_spelling_variation",
+      "format": "image",
+      "language": "hinglish",
+      "sender_ref": "C-001",
+      "text": "maagi box 2 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "maagi box 2 carton",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-010",
+      "category": "image_multiple_items",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box 2 carton and sugar 1 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "Maggi 12 wala box 2 carton",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        },
+        {
+          "description": "sugar 1 carton",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-011",
+      "category": "image_poor_quality",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "unreadable scribble",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "unreadable scribble",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-012",
+      "category": "image_rotated",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Aata 5kg 1 bag",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "Aata 5kg 1 bag",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-013",
+      "category": "image_ambiguous_unit",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "sugar 2",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "sugar 2",
+          "requested_quantity": null,
+          "unit": "",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-014",
+      "category": "image_partially_obscured",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box ? carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "Maggi 12 wala box ? carton",
+          "requested_quantity": null,
+          "unit": "",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-015",
+      "category": "pdf_purchase_order",
+      "format": "pdf",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box 2 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-016",
+      "category": "pdf_multi_page",
+      "format": "pdf",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Atta 5kg 2 bag",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-017",
+      "category": "pdf_table_row",
+      "format": "pdf",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Sugar 1 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-018",
+      "category": "pdf_invalid",
+      "format": "pdf",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "not a pdf",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-019",
+      "category": "audio_malformed",
+      "format": "audio",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": ""
+    },
+    {
+      "scenario_id": "MM-020",
+      "category": "image_malformed",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-021",
+      "category": "text_ambiguous_sku",
+      "format": "text",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "unknown product 2 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-022",
+      "category": "text_wrong_unit",
+      "format": "text",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box 2 litre",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-023",
+      "category": "text_pack_conflict",
+      "format": "text",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Aata 5kg 2 bag",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-024",
+      "category": "text_price_explicit",
+      "format": "text",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box 2 carton at 144.00",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-025",
+      "category": "text_negative_quantity",
+      "format": "text",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box -2 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-026",
+      "category": "audio_credit_hold",
+      "format": "audio",
+      "language": "en",
+      "sender_ref": "C-002",
+      "text": "basmati 10kg 5 bag",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": "basmati 10kg 5 bag"
+    },
+    {
+      "scenario_id": "MM-027",
+      "category": "image_credit_hold",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-002",
+      "text": "basmati 10kg 5 bag",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "basmati 10kg 5 bag",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "MM-028",
+      "category": "pdf_conflicting_extraction",
+      "format": "pdf",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box and unknown item 2 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "MM-029",
+      "category": "audio_missing_fields",
+      "format": "audio",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "transcript": "Maggi 12 wala box"
+    },
+    {
+      "scenario_id": "MM-030",
+      "category": "image_unknown_product",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "totally unknown item 2 carton",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "rows": [
+        {
+          "description": "totally unknown item 2 carton",
+          "requested_quantity": 2,
+          "unit": "carton",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          }
+        }
+      ]
+    }
+  ]
+}
