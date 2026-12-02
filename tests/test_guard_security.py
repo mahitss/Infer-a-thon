@@ -10,7 +10,7 @@ from unittest.mock import patch
 from packages.domain.approvals import ApprovalService, order_hash
 from packages.domain.orders import build_canonical_order
 from packages.integrations import MockMessaging, MockOrderAPI
-from packages.messaging import (GuardedMessage, OutboundPayload, create_guard_receipt,
+from packages.messaging import (GuardedMessage, OutboundPayload, ReceiptStore,
                                 guarded_send, verify_guard_receipt)
 from packages.messaging.guard_receipt import GuardReceiptError
 from packages.sie import ExecutionMode, SIEAdapter, SIEConfigurationError, evaluate_guard_response
@@ -100,10 +100,11 @@ class Critical01ModeTests(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         db = Database(tmp / "db.sqlite3"); db.initialize()
         gw = ToolGateway(db)
+        store = ReceiptStore(db)
         p = payload()
         guard = evaluate_guard_response(safe_body(), "Qwen/Qwen3Guard-Gen-4B",
                                         ExecutionMode.OFFLINE_TEST)
-        receipt = create_guard_receipt(p, guard, ExecutionMode.OFFLINE_TEST)
+        receipt = store.issue(p, guard, ExecutionMode.OFFLINE_TEST)
         msg = GuardedMessage(p, receipt)
         with self.assertRaises(GuardReceiptError):
             guarded_send(msg, sender=MockMessaging(), gateway=gw, allow_test_sends=False)
@@ -121,9 +122,10 @@ class Critical02ReceiptTests(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         db = Database(self.tmp / "db.sqlite3"); db.initialize()
         self.gateway = ToolGateway(db)
+        self.store = ReceiptStore(db)
         self.original = payload()
         guard = evaluate_guard_response(safe_body(), "Qwen/Qwen3Guard-Gen-4B", ExecutionMode.LIVE)
-        self.receipt = create_guard_receipt(self.original, guard, ExecutionMode.LIVE)
+        self.receipt = self.store.issue(self.original, guard, ExecutionMode.LIVE)
         self.message = GuardedMessage(self.original, self.receipt)
 
     def test_exact_original_valid(self):
@@ -182,7 +184,7 @@ class Critical02ReceiptTests(unittest.TestCase):
     def test_test_only_receipt_rejected_in_live_mode(self):
         guard = evaluate_guard_response(safe_body(), "Qwen/Qwen3Guard-Gen-4B",
                                         ExecutionMode.OFFLINE_TEST)
-        test_receipt = create_guard_receipt(self.original, guard, ExecutionMode.OFFLINE_TEST)
+        test_receipt = self.store.issue(self.original, guard, ExecutionMode.OFFLINE_TEST)
         with self.assertRaises(GuardReceiptError):
             verify_guard_receipt(self.original, test_receipt, mode=ExecutionMode.LIVE)
 

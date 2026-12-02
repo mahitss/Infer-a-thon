@@ -43,13 +43,19 @@ class MockMessaging:
 
     SIMULATED = True
 
-    def send(self, message: GuardedMessage, gateway, allow_test_sends: bool = False) -> dict:
+    def send(self, message: GuardedMessage, gateway, receipt_store=None,
+             allow_test_sends: bool = False) -> dict:
         if not isinstance(message, GuardedMessage):
             raise GuardReceiptError("unguarded message rejected")
         mode = ExecutionMode(message.receipt.mode)
         # Re-verify the exact bytes at the moment of send.
         verify_guard_receipt(message.payload, message.receipt, mode=mode,
                              allow_test_sends=allow_test_sends)
+        if receipt_store is not None:
+            receipt_store.verify_consumed(message.receipt, message.payload, mode)
+        else:
+            from packages.messaging import ReceiptStore
+            ReceiptStore(gateway.db).verify_consumed(message.receipt, message.payload, mode)
         envelope = {"message_id": "msg-" + uuid.uuid4().hex[:10],
                     "order_id": message.payload.order_id,
                     "language": message.payload.language,

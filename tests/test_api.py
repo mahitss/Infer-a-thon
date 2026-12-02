@@ -9,6 +9,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+from apps.b2b_order_desk.auth import AuthManager
 from apps.b2b_order_desk.context import build_context
 from apps.b2b_order_desk.server import Handler
 
@@ -20,8 +21,13 @@ class ApiTests(unittest.TestCase):
         os.environ["ORDER_DESK_DB"] = str(cls.tmp / "db.sqlite3")
         os.environ["ORDER_DESK_EVIDENCE"] = str(cls.tmp / "evidence")
         Handler.ctx = build_context()
+        Handler.auth = AuthManager(operator_token="t" * 40)
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         cls.port = cls.server.server_address[1]
+        Handler.allowed_origin = f"http://127.0.0.1:{cls.port}"
+        cls.session_id = Handler.auth.login("t" * 40, "test-client").session_id
+        cls.headers = {"Content-Type": "application/json",
+                       "Authorization": "Bearer " + cls.session_id}
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
 
@@ -35,12 +41,13 @@ class ApiTests(unittest.TestCase):
     def post(self, path, payload):
         data = json.dumps(payload).encode()
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", data=data,
-                                     headers={"Content-Type": "application/json"}, method="POST")
+                                     headers=self.headers, method="POST")
         with urllib.request.urlopen(req, timeout=10) as resp:
             return resp.status, json.loads(resp.read().decode())
 
     def get(self, path):
-        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}{path}", timeout=10) as resp:
+        req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", headers=self.headers)
+        with urllib.request.urlopen(req, timeout=10) as resp:
             return resp.status, json.loads(resp.read().decode())
 
     def test_health_and_order_flow(self):

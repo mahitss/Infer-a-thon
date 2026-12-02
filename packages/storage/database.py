@@ -70,3 +70,5 @@ class Database:
     def initialize(self) -> None:
         with self.connect() as conn:
             conn.executescript(SCHEMA)
+        from packages.storage.migrations import migrate
+        migrate(self)

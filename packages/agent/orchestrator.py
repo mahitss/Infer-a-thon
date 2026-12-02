@@ -13,7 +13,7 @@ from packages.domain.approvals import ApprovalService
 from packages.domain.orders import build_canonical_order, canonical_digest
 from packages.domain.validation import validate
 from packages.matching import Matcher
-from packages.messaging import prepare_outbound, OutboundBlocked
+from packages.messaging import prepare_outbound, OutboundBlocked, ReceiptStore
 
 from .tools import ToolRegistry
 
@@ -22,7 +22,7 @@ LANGUAGES = {"en", "hi", "hinglish"}
 
 class Orchestrator:
     def __init__(self, gateway, evidence_store, adapter, schema: dict = None,
-                 history: list = None):
+                 history: list = None, receipt_store=None):
         self.gateway = gateway
         self.evidence_store = evidence_store
         self.adapter = adapter
@@ -34,6 +34,7 @@ class Orchestrator:
         self.engine = DecisionEngine()
         self.approvals = ApprovalService()
         self.history = history or []
+        self.receipt_store = receipt_store or ReceiptStore(gateway.db)
 
     def _ctx(self, max_tool_calls=24):
         return {"gateway": self.gateway, "catalogue": self.catalogue, "matcher": self.matcher,
@@ -168,7 +169,8 @@ class Orchestrator:
             guarded = prepare_outbound(
                 text=reply["text"], recipient=customer_id or "unresolved-customer",
                 channel=channel, order_id=order_id, order_version="1", language=language,
-                canonical_values=values, adapter=self.adapter)
+                canonical_values=values, adapter=self.adapter,
+                receipt_store=self.receipt_store)
             receipt = guarded.receipt
             guard_result = {
                 "guard_id": receipt.receipt_id, "decision": receipt.decision,

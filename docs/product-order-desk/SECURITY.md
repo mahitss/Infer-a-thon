@@ -33,4 +33,18 @@ python -m unittest tests.test_guard_security -v
 python -m unittest discover -s tests -v
 ```
 
-Local prototype only: no API authn/authz, no CSRF protection, localhost bind by default. Do not expose to multiple operators or a network interface until those controls are added.
+## Operator authentication (M002.5)
+
+- `ORDER_DESK_OPERATOR_TOKEN` is required for operator login; no default token exists. Use at least 32 random bytes. It is never returned by any API and is compared with `hmac.compare_digest`.
+- Optional `ORDER_DESK_VIEWER_TOKEN` grants read-only access. Viewers cannot create orders, approve, reject or execute.
+- `POST /api/v1/auth/login` exchanges a token for an in-memory session id (`Authorization: Bearer <session-id>`). Sessions expire after 30 minutes. The UI keeps the session id only in a JavaScript variable; it never writes tokens to local/session storage, IndexedDB, URL parameters or history.
+- All sensitive API routes require a session; all mutating routes require the operator role. `/api/v1/healthz` and `/api/v1/auth/status` are the only public API routes.
+- `Origin` headers must match `ORDER_DESK_ALLOWED_ORIGIN` (default localhost). No wildcard CORS. Security headers: `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`.
+- Login attempts are rate-limited per client address (5 failures / 60 s). Errors never include token values.
+- `SIE_API_KEY` is never used as the operator token.
+
+## Guard receipt lifecycle (M002.5)
+
+Receipts are server-issued, persisted in SQLite with states `ISSUED`, `CONSUMED`, `EXPIRED`, `REVOKED`, and carry a context digest binding recipient, channel, order id, order version, language, mode and model in addition to the exact-byte payload digest. `ReceiptStore.consume()` uses `BEGIN IMMEDIATE` and a conditional `UPDATE ... WHERE state='ISSUED' AND payload_digest=? AND context_digest=? AND expires_at > now`; exactly one row must change. A consumed receipt is never reset. `MockMessaging.send()` verifies the receipt is CONSUMED with matching digests before queuing a mock send, so direct adapter calls cannot bypass the pipeline. If a send fails after consumption, a fresh Guard call and new receipt are required. Test-only receipts are rejected by production send paths.
+
+Local prototype only: no external identity provider, no production multi-tenant isolation, localhost bind by default. Do not expose to a network interface without a production auth review.
