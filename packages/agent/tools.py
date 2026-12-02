@@ -34,6 +34,7 @@ class ToolRegistry:
     def __init__(self, ctx):
         self.ctx = ctx
         self.calls = []
+        self.steps = 0
         self.functions = {
             "receive_order_input": self._receive,
             "identify_input_format": self._format,
@@ -62,6 +63,9 @@ class ToolRegistry:
             raise PermissionError("tool not in allowlist: " + name)
         if len(self.calls) >= self.ctx.get("max_tool_calls", 24):
             raise RuntimeError("tool budget exceeded")
+        if self.steps >= self.ctx.get("max_execution_steps", 32):
+            raise RuntimeError("execution step budget exceeded")
+        self.steps += 1
         result = self.functions[name](dict(args or {}))
         self.calls.append({"tool": name, "arguments_hash": str(hash(str(sorted((args or {}).items())))),
                            "status": result.get("status", "OK")})

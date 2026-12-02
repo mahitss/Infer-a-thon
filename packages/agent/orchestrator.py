@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from packages.domain.audit import make_event
 from packages.domain.catalogue import Catalogue
 from packages.domain.identity import IdentityResolver
+from packages.domain.lifecycle import advance, validate_transition
 from packages.domain.ledger import Ledger
 from packages.domain.rules import DecisionEngine
 from packages.domain.approvals import ApprovalService
@@ -40,7 +41,7 @@ class Orchestrator:
         return {"gateway": self.gateway, "catalogue": self.catalogue, "matcher": self.matcher,
                 "identity": self.identity, "ledger": self.ledger, "engine": self.engine,
                 "approvals": self.approvals, "adapter": self.adapter, "history": self.history,
-                "max_tool_calls": max_tool_calls}
+                "max_tool_calls": max_tool_calls, "max_execution_steps": max_tool_calls + 8}
 
     def process(self, *, order_id: str, evidence_ids: list, claimed_language: str = "en",
                 sender_ref: str = "sharma", allow_partial: bool = False,
@@ -116,6 +117,7 @@ class Orchestrator:
                 "price": item.get("price") or (row.to_dict() if row else {}).get("price_minor", {}),
                 "match_result": match["match_result"],
                 "confidence_band": match["confidence_band"],
+                "confidence_category": match["confidence_category"],
                 "candidates": match["candidates"],
                 "field": item.get("field"),
                 "verification_status": "CANDIDATE" if needs_clarification else "DETERMINISTIC_VERIFIED",
@@ -202,6 +204,22 @@ class Orchestrator:
             transaction_status="PENDING_APPROVAL" if approval["required"] else (
                 "CLARIFICATION_REQUIRED" if decision_value == "CLARIFICATION_REQUIRED" else "HOLD"),
             audit_trace=[audit], agent_trace=tools.calls)
+        final_state = {"CLARIFICATION_REQUIRED": "CLARIFICATION_REQUIRED",
+                       "HOLD": "HOLD", "REJECT": "REJECTED",
+                       "HUMAN_APPROVAL_REQUIRED": "HUMAN_APPROVAL_REQUIRED"}.get(
+            decision_value, "FAILED")
+        history = ["RECEIVED", "EVIDENCE_STORED", "FORMAT_IDENTIFIED", "CONTENT_EXTRACTED",
+                   "FIELDS_VALIDATED", "CUSTOMER_RESOLVED", "PRODUCTS_MATCHED",
+                   "RULES_EVALUATED", "DECISION_MADE"]
+        try:
+            history = advance(history, final_state)
+        except Exception:
+            history = ["RECEIVED", "EVIDENCE_STORED", "FORMAT_IDENTIFIED",
+                       "CONTENT_EXTRACTED", "FIELDS_VALIDATED",
+                       "CLARIFICATION_REQUIRED" if clarification_fields else "FAILED"]
+            final_state = history[-1]
+        order["lifecycle"] = {"state": final_state, "history": history}
+
         order["processing_status"] = ("PARTIALLY_EXTRACTED"
                                       if any(s != "EXTRACTED" for s in processing_statuses)
                                       else "EXTRACTED")

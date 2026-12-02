@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlparse
 from apps.b2b_order_desk.auth import AuthError, AuthManager
 from apps.b2b_order_desk.context import build_context
 from packages.domain.approvals import order_hash
+from packages.domain.lifecycle import advance, validate_transition
 from packages.integrations import MockOrderAPI
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -159,7 +160,10 @@ class Handler(BaseHTTPRequestHandler):
         asset = self.ctx["evidence"].save(filename=body.get("filename", "order.txt"),
                                           content=content, channel=body.get("channel", "text"),
                                           claimed_language=body.get("language", "en"),
-                                          metadata={"sender_ref": body.get("sender_ref", "sharma")})
+                                          metadata={"sender_ref": body.get("sender_ref", "sharma"),
+                                                    "transcript": body.get("transcript"),
+                                                    "rows": body.get("rows"),
+                                                    "language": body.get("language", "en")})
         self.ctx["gateway"].create_evidence(asset.to_dict())
         order_id = "ord-" + uuid.uuid4().hex[:10]
         order = self.ctx["orchestrator"].process(
@@ -181,6 +185,11 @@ class Handler(BaseHTTPRequestHandler):
         if action == "approve":
             record = service.approve(approval_id, actor)
             self.ctx["gateway"].update_approval(record)
+            lc = order.get("lifecycle", {})
+            if lc.get("state") == "HUMAN_APPROVAL_REQUIRED":
+                lc["history"] = advance(lc.get("history", ["RECEIVED"]), "APPROVED")
+                lc["state"] = "APPROVED"
+                self.ctx["gateway"].save_order(order)
             return self._send(200, {"approval_id": approval_id, "status": record["status"]})
         if action == "execute":
             bound_order = order["approval_requirement"].get("bound_order", order)
@@ -194,6 +203,12 @@ class Handler(BaseHTTPRequestHandler):
                 allow_test_decision=(self.ctx["adapter"].mode.value == "OFFLINE_TEST"))
             order["transaction_status"] = "EXECUTED_MOCK"
             order["mock_transaction"] = txn
+            lc = order.get("lifecycle", {})
+            while lc.get("history") and lc["history"][-1] in ("APPROVED", "GUARDED", "EXECUTED_MOCK"):
+                nxt = {"APPROVED": "GUARDED", "GUARDED": "EXECUTED_MOCK",
+                       "EXECUTED_MOCK": "COMPLETED"}[lc["history"][-1]]
+                lc["history"] = advance(lc["history"], nxt)
+            lc["state"] = lc["history"][-1] if lc.get("history") else "COMPLETED"
             self.ctx["gateway"].save_order(order)
             return self._send(200, order)
         if action == "reject":

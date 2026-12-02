@@ -18,10 +18,30 @@ class MatchResult:
     explanation: str = ""
     sku: str = None
 
+    @property
+    def confidence_category(self) -> str:
+        """Evidence-backed band derived from benchmark-observed score ranges.
+
+        These are ranking categories, not calibrated probabilities.
+        """
+        if self.outcome in ("INVALID_INPUT", "NO_MATCH"):
+            return self.outcome
+        if self.outcome == "MULTIPLE_CANDIDATES":
+            return "AMBIGUOUS"
+        if not self.candidates:
+            return "NO_MATCH"
+        score = self.candidates[0]["score"]
+        if self.outcome == "MATCH_CONFIRMED":
+            return "EXACT_MATCH" if score >= 1.0 else "HIGH_CONFIDENCE_CANDIDATE"
+        if score >= LOW_THRESHOLD:
+            return "REVIEW_REQUIRED"
+        return "NO_MATCH"
+
     def to_dict(self) -> dict:
         return {"match_result": self.outcome, "candidates": self.candidates,
-                "confidence_band": self.confidence_band, "explanation": self.explanation,
-                "sku": self.sku}
+                "confidence_band": self.confidence_band,
+                "confidence_category": self.confidence_category,
+                "explanation": self.explanation, "sku": self.sku}
 
 
 class Matcher:

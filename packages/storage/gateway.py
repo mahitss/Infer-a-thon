@@ -114,6 +114,27 @@ class ToolGateway:
                          (txn["txn_id"], txn["order_id"], txn["idempotency_key"],
                           json.dumps(txn, sort_keys=True), now()))
 
+    def write_mock_transaction_once(self, txn: dict, tool: str = "execute_mock_order") -> dict:
+        """Atomically allow at most one mock transaction per order.
+
+        Returns the already-recorded transaction when either the idempotency key
+        or the order id has been used before. A write lock serializes concurrent
+        attempts so the same order can never be executed twice.
+        """
+        self._check(tool)
+        with self.db.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            existing = conn.execute(
+                "SELECT receipt_json FROM mock_transaction "
+                "WHERE order_id=? OR idempotency_key=? ORDER BY created_at LIMIT 1",
+                (txn["order_id"], txn["idempotency_key"])).fetchone()
+            if existing:
+                return json.loads(existing[0])
+            conn.execute("INSERT INTO mock_transaction VALUES (?,?,?,?,?)",
+                         (txn["txn_id"], txn["order_id"], txn["idempotency_key"],
+                          json.dumps(txn, sort_keys=True), now()))
+        return txn
+
     def get_mock_transaction(self, order_id: str) -> dict:
         with self.db.connect() as conn:
             row = conn.execute("SELECT receipt_json FROM mock_transaction WHERE order_id=?",

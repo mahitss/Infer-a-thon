@@ -34,6 +34,9 @@ class MockOrderAPI:
                "order_hash": order_hash(order), "approval_id": approval_id,
                "mode": "MOCK", "created_at": datetime.now(timezone.utc).isoformat(),
                "fixture_marker": "SYNTHETIC_TEST_DATA"}
+        once = getattr(gateway, "write_mock_transaction_once", None)
+        if once is not None:
+            return once(txn, tool="execute_mock_order")
         gateway.write_mock_transaction(txn, tool="execute_mock_order")
         return txn
 

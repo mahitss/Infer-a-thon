@@ -9,8 +9,19 @@ async function api(path, options = {}) {
 async function refresh() {
   const r = await api('/api/v1/orders');
   if (r.status !== 200) return;
-  const rows = r.body.orders.map(o => `<tr><td>${o.order_id}</td><td>${o.customer_id || '-'}</td><td>${o.decision}</td><td>${o.processing_status || '-'}</td><td>${o.transaction_status}</td></tr>`).join('');
-  $('orders').innerHTML = '<tr><th>Order</th><th>Customer</th><th>Decision</th><th>Extraction</th><th>Status</th></tr>' + rows;
+  const table = $('orders');
+  table.replaceChildren();
+  const head = document.createElement('tr');
+  ['Order','Customer','Decision','Extraction','Status'].forEach(h => {
+    const th = document.createElement('th'); th.textContent = h; head.appendChild(th);
+  });
+  table.appendChild(head);
+  r.body.orders.forEach(o => {
+    const tr = document.createElement('tr');
+    [o.order_id, o.customer_id || '-', o.decision, o.processing_status || '-', o.transaction_status]
+      .forEach(v => { const td = document.createElement('td'); td.textContent = String(v); tr.appendChild(td); });
+    table.appendChild(tr);
+  });
 }
 async function load(id) {
   const txn = await api(`/api/v1/orders/${id}/transaction`);
@@ -28,7 +39,7 @@ $('loginBtn').onclick = async () => {
 };
 $('logout').onclick = async () => {
   if (sessionId) await api('/api/v1/auth/logout', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
-  sessionId = null; window.currentOrder = null; $('transaction').textContent = ''; $('orders').innerHTML='';
+  sessionId = null; window.currentOrder = null; $('transaction').textContent = ''; $('orders').replaceChildren();
 };
 $('refresh').onclick = refresh;
 $('submit').onclick = async () => {

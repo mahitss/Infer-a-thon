@@ -18,4 +18,14 @@ python evaluation/run_evaluation.py
 python evaluation/demo/run_demo.py
 python -m unittest discover -s tests -v
 python -m unittest tests.test_guard_security -v
+python -m unittest tests.test_workflow -v
+python evaluation/run_e2e_workflow.py
 ```
+
+The end-to-end runner starts a local in-process server, logs in, submits five
+cases across text/audio/image/PDF and English/Hindi/Hinglish, approves the
+valid orders, executes the mock transaction twice with the same idempotency key
+and records lifecycle states, tool-call counts, Guard receipts and audit traces
+in `evaluation/results/e2e_workflow_report.json`. Runtime code cannot read gold
+labels; fixture results, actual local parsing results and simulated Guard
+outcomes are reported separately.
