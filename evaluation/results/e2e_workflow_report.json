@@ -15,9 +15,9 @@
       "lifecycle_state": "HUMAN_APPROVAL_REQUIRED",
       "guard_decision": "TEST_ONLY_PASS",
       "guard_authoritative": false,
-      "receipt_id": "grc-ce576da331",
+      "receipt_id": "grc-22969b6aa6",
       "tool_calls": 11,
-      "transaction_id": "txn-5f5644e910",
+      "transaction_id": "txn-dc162fc5cb",
       "idempotent_repeat_same_txn": true
     },
     {
@@ -31,7 +31,7 @@
       "lifecycle_state": "CLARIFICATION_REQUIRED",
       "guard_decision": "TEST_ONLY_PASS",
       "guard_authoritative": false,
-      "receipt_id": "grc-300b8d5452",
+      "receipt_id": "grc-dea566dfee",
       "tool_calls": 6,
       "transaction_id": null,
       "idempotent_repeat_same_txn": null
@@ -47,7 +47,7 @@
       "lifecycle_state": "HOLD",
       "guard_decision": "TEST_ONLY_PASS",
       "guard_authoritative": false,
-      "receipt_id": "grc-bcd866e2c6",
+      "receipt_id": "grc-fb058424c2",
       "tool_calls": 10,
       "transaction_id": null,
       "idempotent_repeat_same_txn": null
@@ -63,9 +63,9 @@
       "lifecycle_state": "HUMAN_APPROVAL_REQUIRED",
       "guard_decision": "TEST_ONLY_PASS",
       "guard_authoritative": false,
-      "receipt_id": "grc-ad17b9e541",
+      "receipt_id": "grc-e01e04f7a4",
       "tool_calls": 11,
-      "transaction_id": "txn-c173111cd4",
+      "transaction_id": "txn-f23a435530",
       "idempotent_repeat_same_txn": true
     },
     {
@@ -79,9 +79,9 @@
       "lifecycle_state": "HUMAN_APPROVAL_REQUIRED",
       "guard_decision": "TEST_ONLY_PASS",
       "guard_authoritative": false,
-      "receipt_id": "grc-4784adbdba",
+      "receipt_id": "grc-06ebbaa738",
       "tool_calls": 11,
-      "transaction_id": "txn-84752aa4c9",
+      "transaction_id": "txn-53ab119799",
       "idempotent_repeat_same_txn": true
     }
   ],

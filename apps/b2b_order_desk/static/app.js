@@ -57,4 +57,8 @@ $('approve').onclick = async () => { if(!window.currentOrder) return;
 $('execute').onclick = async () => { if(!window.currentOrder) return;
   await api(`/api/v1/orders/${window.currentOrder.order_id}/approvals`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'execute',idempotency_key:window.currentOrder.order_id})});
   await load(window.currentOrder.order_id); };
-api('/api/v1/healthz').then(d => $('mode').textContent = d.body.mode);
+api('/api/v1/healthz').then(d => {
+  const live = String(d.body.mode || '').toUpperCase() === 'LIVE';
+  $('mode').textContent = live ? 'LIVE SIE' : 'SIMULATED — NOT SENT TO CUSTOMER';
+  $('simulation-banner').style.display = live ? 'none' : 'block';
+});
