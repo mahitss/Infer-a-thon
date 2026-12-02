@@ -17,7 +17,8 @@ class EvaluationTests(unittest.TestCase):
         report = run_scenarios(raw["scenarios"], gold, workspace=Path(tempfile.mkdtemp()))
         self.assertEqual(report["scenario_count"], 54)
         self.assertEqual(report["false_approval_on_clarification"], [])
-        self.assertTrue(all(r["actual_guard"] == "PASS" for r in report["results"]))
+        self.assertTrue(all(r["actual_guard"] == "TEST_ONLY_PASS" for r in report["results"]))
+        self.assertFalse(report["guard_authoritative"])
 
     def test_gold_not_in_runtime_inputs(self):
         raw = json.loads((DATA / "raw_inputs" / "scenarios.json").read_text(encoding="utf-8"))

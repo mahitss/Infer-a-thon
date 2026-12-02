@@ -14,7 +14,6 @@ from packages.domain.orders import build_canonical_order, canonical_digest
 from packages.domain.validation import validate
 from packages.matching import Matcher
 from packages.messaging import prepare_outbound, OutboundBlocked
-from packages.integrations import MockMessaging
 
 from .tools import ToolRegistry
 
@@ -143,18 +142,31 @@ class Orchestrator:
             approval.update(approval_id=approval_id, status=rec["status"],
                             expires_at=rec["expires_at"], bound_order=canonical_preview)
 
+        channel = source_refs[0].get("format", "text") if source_refs else "text"
         try:
-            envelope = prepare_outbound(draft=reply["text"], language=language,
-                                        canonical_values=values, financial_commitment=False,
-                                        approval_valid=True, adapter=self.adapter)
-            envelope["order_id"] = order_id
-            guard_result = envelope["guard_result"]
-            outgoing = {"text": envelope["text"], "language": language,
-                        "value_parity_verified": True, "mode": envelope["mode"]}
+            guarded = prepare_outbound(
+                text=reply["text"], recipient=customer_id or "unresolved-customer",
+                channel=channel, order_id=order_id, order_version="1", language=language,
+                canonical_values=values, adapter=self.adapter)
+            receipt = guarded.receipt
+            guard_result = {
+                "guard_id": receipt.receipt_id, "decision": receipt.decision,
+                "reason": receipt.reason, "verdict": receipt.verdict,
+                "categories": [], "model": receipt.model, "mode": receipt.mode,
+                "request_id": receipt.request_id, "authoritative": receipt.authoritative,
+                "payload_digest": receipt.payload_digest,
+            }
+            outgoing = {"text": guarded.payload.text(), "language": language,
+                        "value_parity_verified": True, "mode": receipt.mode,
+                        "guard_mode": receipt.mode,
+                        "guard_authoritative": receipt.authoritative,
+                        "payload_digest": receipt.payload_digest}
         except OutboundBlocked as exc:
             guard_result = {"guard_id": "grd-blocked", "verdict": None,
-                            "reason": str(exc), "decision": "BLOCK", "mode": self.adapter.mode}
-            outgoing = {"text": None, "language": language, "value_parity_verified": False}
+                            "reason": str(exc), "decision": "BLOCK",
+                            "mode": self.adapter.mode.value, "authoritative": False}
+            outgoing = {"text": None, "language": language,
+                        "value_parity_verified": False, "mode": self.adapter.mode.value}
 
         audit = make_event(order_id, "agent", "process", {}, {"decision": decision_value})
         order = build_canonical_order(
@@ -175,5 +187,6 @@ class Orchestrator:
         self.gateway.save_order(order)
         self.gateway.save_guard_result(order_id, guard_result)
         self.gateway.save_run("run-" + uuid.uuid4().hex[:8], order_id, decision_value, tools.calls)
-        MockMessaging().send(envelope, self.gateway) if guard_result.get("decision") == "PASS" else None
+        # Outbound sending is intentionally NOT performed here. It requires a
+        # separate guarded_send() call that re-verifies the exact payload.
         return order

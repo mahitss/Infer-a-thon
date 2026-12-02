@@ -1,11 +1,21 @@
-# Evaluation
+# Evaluation (M002.2 mode separation)
 
 - 54 synthetic scenarios: `evaluation/datasets/order_desk/raw_inputs/scenarios.json`.
 - Gold labels are evaluator-only: `evaluation/datasets/order_desk/evaluator_only/gold_labels.json`.
-- Five mandatory demo cases: `.../raw_inputs/demo_cases.json`.
-- Runner: `python evaluation/run_evaluation.py`; demo: `python evaluation/demo/run_demo.py`.
-- Tests: `python -m unittest discover -s tests -v`.
+- Five demo cases: `.../raw_inputs/demo_cases.json`.
 
-Metrics are counts and safety gates, not model-quality claims. Offline SIE stubs are
-labelled `OFFLINE_STUB` and never presented as real inference. Live Guard evidence
-is in the PREBUILD-013 package, not in this repository.
+The runner explicitly selects `ExecutionMode.OFFLINE_TEST`. Its outputs declare:
+
+- `execution_mode: OFFLINE_TEST`
+- `guard_authoritative: false`
+- Guard decision `TEST_ONLY_PASS` for all simulated cases
+
+These are **not** SIE Guard model results and must never be reported as model accuracy. They evaluate deterministic business rules, abstention, approval boundaries, parser behaviour and prompt/template plumbing. Actual Guard inference evidence remains in the separate PREBUILD-011/PREBUILD-013 packages.
+
+Commands:
+```
+python evaluation/run_evaluation.py
+python evaluation/demo/run_demo.py
+python -m unittest discover -s tests -v
+python -m unittest tests.test_guard_security -v
+```

@@ -1,30 +1,37 @@
-"""Mock order execution and messaging adapters with idempotency."""
+"""Mock external APIs. No live side effects."""
 from __future__ import annotations
 
 import uuid
 from datetime import datetime, timezone
 
 from packages.domain.approvals import order_hash
+from packages.messaging.guard_receipt import GuardedMessage, GuardReceiptError, verify_guard_receipt
+from packages.sie.modes import ExecutionMode
 
 
 class MockOrderAPI:
     SIMULATED = True
 
     def execute(self, *, order: dict, approval: dict, idempotency_key: str,
-                gateway, guard_decision: str) -> dict:
-        if guard_decision != "PASS":
-            raise PermissionError("guard PASS required")
-        if not gateway:
-            raise ValueError("gateway required")
+                gateway, guard_decision: str, allow_test_decision: bool = False) -> dict:
+        if guard_decision == "PASS":
+            pass
+        elif guard_decision == "TEST_ONLY_PASS" and allow_test_decision:
+            pass
+        else:
+            raise PermissionError("authoritative guard PASS required")
         approval_id = approval.get("approval_id")
         if not approval_id:
             raise PermissionError("valid approval required")
         recorded = gateway.read_approval(approval_id)
         if recorded["status"] != "APPROVED" or recorded["order_hash"] != order_hash(order):
             raise PermissionError("valid approval required")
+        existing = gateway.find_mock_transaction_by_key(idempotency_key)
+        if existing:
+            return existing
         txn = {"txn_id": "txn-" + uuid.uuid4().hex[:10], "order_id": order["order_id"],
                "idempotency_key": idempotency_key, "status": "EXECUTED_MOCK",
-               "order_hash": order_hash(order), "approval_id": approval["approval_id"],
+               "order_hash": order_hash(order), "approval_id": approval_id,
                "mode": "MOCK", "created_at": datetime.now(timezone.utc).isoformat(),
                "fixture_marker": "SYNTHETIC_TEST_DATA"}
         gateway.write_mock_transaction(txn, tool="execute_mock_order")
@@ -32,10 +39,26 @@ class MockOrderAPI:
 
 
 class MockMessaging:
+    """Send only immutable, Guard-bound messages. No arbitrary dict is accepted."""
+
     SIMULATED = True
 
-    def send(self, envelope: dict, gateway) -> dict:
-        if envelope.get("guard_result", {}).get("decision") != "PASS":
-            raise PermissionError("no guard PASS")
+    def send(self, message: GuardedMessage, gateway, allow_test_sends: bool = False) -> dict:
+        if not isinstance(message, GuardedMessage):
+            raise GuardReceiptError("unguarded message rejected")
+        mode = ExecutionMode(message.receipt.mode)
+        # Re-verify the exact bytes at the moment of send.
+        verify_guard_receipt(message.payload, message.receipt, mode=mode,
+                             allow_test_sends=allow_test_sends)
+        envelope = {"message_id": "msg-" + uuid.uuid4().hex[:10],
+                    "order_id": message.payload.order_id,
+                    "language": message.payload.language,
+                    "text": message.payload.text(),
+                    "text_sha256": message.receipt.payload_digest,
+                    "guard_id": message.receipt.receipt_id,
+                    "guard_mode": message.receipt.mode,
+                    "guard_authoritative": message.receipt.authoritative,
+                    "mode": "MOCK"}
         gateway.write_outbox(envelope, tool="generate_order_receipt")
-        return {"message_id": envelope["message_id"], "status": "QUEUED_MOCK", "mode": "MOCK"}
+        return {"message_id": envelope["message_id"], "status": "QUEUED_MOCK",
+                "mode": "MOCK", "guard_mode": envelope["guard_mode"]}

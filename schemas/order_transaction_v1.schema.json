@@ -11,7 +11,7 @@
     "language": {"type": "string", "enum": ["en", "hi", "hinglish"]},
     "items": {"type": "array", "items": {"type": "object"}},
     "decision": {"type": "string", "enum": ["ACCEPT", "PARTIAL_FULFILMENT", "HOLD", "CLARIFICATION_REQUIRED", "REJECT", "HUMAN_APPROVAL_REQUIRED"]},
-    "guard_result": {"type": "object", "required": ["guard_id", "decision"], "properties": {"guard_id": {"type": "string"}, "decision": {"type": "string", "enum": ["PASS", "BLOCK"]}}},
+    "guard_result": {"type": "object", "required": ["guard_id", "decision"], "properties": {"guard_id": {"type": "string"}, "decision": {"type": "string", "enum": ["PASS", "TEST_ONLY_PASS", "BLOCK"]}}},
     "transaction_status": {"type": "string"},
     "audit_trace": {"type": "array", "items": {"type": "object"}}
   }

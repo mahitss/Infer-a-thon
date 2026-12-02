@@ -52,7 +52,7 @@ class ApiTests(unittest.TestCase):
         status, order = self.post("/api/v1/orders", payload)
         self.assertEqual(status, 201)
         self.assertEqual(order["decision"], "HUMAN_APPROVAL_REQUIRED")
-        self.assertEqual(order["guard_result"]["decision"], "PASS")
+        self.assertEqual(order["guard_result"]["decision"], "TEST_ONLY_PASS")
         self.assertTrue(order["approval_requirement"]["approval_id"])
         status, txn = self.get("/api/v1/orders/" + order["order_id"] + "/transaction")
         self.assertEqual(status, 200)

@@ -1,5 +1,7 @@
-"""SIE adapter and strict Guard enforcement."""
+"""SIE adapter, strict modes and Guard enforcement."""
 from .adapter import SIEAdapter
-from .guard import parse_guard_content, evaluate_guard_response
+from .guard import evaluate_guard_response, parse_guard_content
+from .modes import ExecutionMode, SIEConfigurationError, resolve_mode, validate_live_config
 
-__all__ = ["SIEAdapter", "parse_guard_content", "evaluate_guard_response"]
+__all__ = ["SIEAdapter", "evaluate_guard_response", "parse_guard_content",
+           "ExecutionMode", "SIEConfigurationError", "resolve_mode", "validate_live_config"]

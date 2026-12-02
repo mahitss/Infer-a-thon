@@ -8,7 +8,7 @@ from pathlib import Path
 from apps.b2b_order_desk.context import SCHEMA_PATH
 from packages.agent import Orchestrator
 from packages.ingestion import EvidenceStore
-from packages.sie import SIEAdapter
+from packages.sie import ExecutionMode, SIEAdapter
 from packages.storage import Database, ToolGateway
 
 MAGIC = {"text": b"order text", "audio": b"RIFF____WAVEfmt data",
@@ -21,7 +21,7 @@ def run_scenarios(scenarios: list, gold: dict, workspace: Path = None) -> dict:
     db.initialize()
     gateway = ToolGateway(db)
     store = EvidenceStore(workspace / "evidence")
-    adapter = SIEAdapter(live_enabled=False)
+    adapter = SIEAdapter(mode=ExecutionMode.OFFLINE_TEST)
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8")) if SCHEMA_PATH.exists() else {}
     results = []
     for scenario in scenarios:
@@ -50,13 +50,15 @@ def run_scenarios(scenarios: list, gold: dict, workspace: Path = None) -> dict:
             "language": scenario["language"],
             "expected_decision": target["expected_decision"],
             "actual_decision": order["decision"],
-            "expected_guard": target["expected_guard"],
+            "expected_guard": "TEST_ONLY_PASS",
             "actual_guard": order["guard_result"].get("decision"),
+            "guard_mode": order["guard_result"].get("mode"),
+            "guard_authoritative": order["guard_result"].get("authoritative", False),
             "reply_language": order["language"],
             "approval_required": order["approval_requirement"]["required"],
             "clarifications": order["clarification_requirements"],
             "passed": (order["decision"] == target["expected_decision"]
-                       and order["guard_result"].get("decision") == target["expected_guard"]
+                       and order["guard_result"].get("decision") == "TEST_ONLY_PASS"
                        and order["language"] == scenario["language"]),
         })
     matched = sum(1 for r in results if r["passed"])
@@ -66,4 +68,7 @@ def run_scenarios(scenarios: list, gold: dict, workspace: Path = None) -> dict:
             "mismatches": [r for r in results if not r["passed"]],
             "false_approval_on_clarification": clarification_wrong,
             "results": results,
-            "note": "Offline evaluation with deterministic stubs; no SIE inference or quality claim."}
+            "execution_mode": "OFFLINE_TEST",
+            "guard_authoritative": False,
+            "note": ("OFFLINE_TEST evaluation: Guard results are simulated TEST_ONLY_PASS "
+                     "and are NOT SIE model performance or production authorization.")}

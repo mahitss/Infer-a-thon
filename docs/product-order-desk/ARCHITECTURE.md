@@ -19,9 +19,13 @@ The orchestrator never receives a database connection. All writes go through
 approval and Guard PASS before writing a transaction.
 
 ## Guard boundary
-`prepare_outbound()` runs deterministic policy validation, then SIE Guard, then
-checks the approval requirement. Any failure raises `OutboundBlocked`. Guard PASS
-is not approval. Live transport is disabled unless explicitly enabled.
+`prepare_outbound()` freezes the exact outgoing bytes into an immutable
+`OutboundPayload`, calls SIE Guard, and creates a SHA-256 message-bound
+`GuardReceipt`. `guarded_send()` re-verifies the receipt against those exact
+bytes immediately before the mock sender writes to the outbox. `TEST_ONLY_PASS`
+from OFFLINE_TEST mode is rejected by production send paths. Guard PASS is not
+approval. Live mode requires explicit `SIE_MODE=LIVE`, `SIE_LIVE_ENABLED=1` and
+a valid key; any missing prerequisite fails closed.
 
 ## Data flow
 evidence -> extraction -> identity -> matching -> ledger facts -> deterministic

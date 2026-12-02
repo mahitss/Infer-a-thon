@@ -125,10 +125,12 @@ class Handler(BaseHTTPRequestHandler):
             bound_order = order["approval_requirement"].get("bound_order", order)
             if not service.is_valid(approval_id, bound_order):
                 return self._send(403, {"error": "APPROVAL_INVALID"})
-            txn = MockOrderAPI().execute(order=bound_order, approval=record,
-                                         idempotency_key=body.get("idempotency_key", str(uuid.uuid4())),
-                                         gateway=self.ctx["gateway"],
-                                         guard_decision=order["guard_result"].get("decision"))
+            txn = MockOrderAPI().execute(
+                order=bound_order, approval=record,
+                idempotency_key=body.get("idempotency_key", str(uuid.uuid4())),
+                gateway=self.ctx["gateway"],
+                guard_decision=order["guard_result"].get("decision"),
+                allow_test_decision=(self.ctx["adapter"].mode.value == "OFFLINE_TEST"))
             order["transaction_status"] = "EXECUTED_MOCK"
             order["mock_transaction"] = txn
             self.ctx["gateway"].save_order(order)

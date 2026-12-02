@@ -122,6 +122,12 @@ class ToolGateway:
             raise KeyError("transaction not found")
         return json.loads(row[0])
 
+    def find_mock_transaction_by_key(self, idempotency_key: str) -> dict:
+        with self.db.connect() as conn:
+            row = conn.execute("SELECT receipt_json FROM mock_transaction WHERE idempotency_key=?",
+                               (idempotency_key,)).fetchone()
+        return json.loads(row[0]) if row else {}
+
     def write_outbox(self, message: dict, tool: str = "generate_order_receipt") -> None:
         self._check(tool)
         with self.db.connect() as conn:
