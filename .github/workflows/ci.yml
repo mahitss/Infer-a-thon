@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [feat/agentic-b2b-order-desk]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Unit and integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Offline evaluation
+        run: python evaluation/run_evaluation.py
+      - name: Five-case demo
+        run: python evaluation/demo/run_demo.py

@@ -1,0 +1,179 @@
+"""One bounded orchestrating agent. All writes go through the tool gateway."""
+from __future__ import annotations
+
+import uuid
+from datetime import datetime, timezone
+
+from packages.domain.audit import make_event
+from packages.domain.catalogue import Catalogue
+from packages.domain.identity import IdentityResolver
+from packages.domain.ledger import Ledger
+from packages.domain.rules import DecisionEngine
+from packages.domain.approvals import ApprovalService
+from packages.domain.orders import build_canonical_order, canonical_digest
+from packages.domain.validation import validate
+from packages.matching import Matcher
+from packages.messaging import prepare_outbound, OutboundBlocked
+from packages.integrations import MockMessaging
+
+from .tools import ToolRegistry
+
+LANGUAGES = {"en", "hi", "hinglish"}
+
+
+class Orchestrator:
+    def __init__(self, gateway, evidence_store, adapter, schema: dict = None,
+                 history: list = None):
+        self.gateway = gateway
+        self.evidence_store = evidence_store
+        self.adapter = adapter
+        self.schema = schema or {}
+        self.catalogue = Catalogue()
+        self.matcher = Matcher(self.catalogue)
+        self.identity = IdentityResolver()
+        self.ledger = Ledger()
+        self.engine = DecisionEngine()
+        self.approvals = ApprovalService()
+        self.history = history or []
+
+    def _ctx(self, max_tool_calls=24):
+        return {"gateway": self.gateway, "catalogue": self.catalogue, "matcher": self.matcher,
+                "identity": self.identity, "ledger": self.ledger, "engine": self.engine,
+                "approvals": self.approvals, "adapter": self.adapter, "history": self.history,
+                "max_tool_calls": max_tool_calls}
+
+    def process(self, *, order_id: str, evidence_ids: list, claimed_language: str = "en",
+                sender_ref: str = "sharma", allow_partial: bool = False,
+                manual_items: list = None, text_override: str = None) -> dict:
+        tools = ToolRegistry(self._ctx())
+        trace = []
+        language = claimed_language if claimed_language in LANGUAGES else "en"
+        source_refs = []
+        extracted_items = []
+        clarification_fields = []
+
+        for evidence_id in evidence_ids:
+            asset = self.gateway.get_evidence(evidence_id)
+            source_refs.append({"evidence_id": evidence_id, "sha256": asset["sha256"],
+                                "format": asset["format"],
+                                "fixture_marker": "SYNTHETIC_TEST_DATA"})
+            tools.call("identify_input_format", {"format": asset["format"]})
+            if asset["format"] == "text":
+                text = (text_override or "").encode().decode("utf-8") if text_override else                     self.evidence_store.read(asset).decode("utf-8")
+                result = tools.call("extract_order_fields", {"text": text, "source_ref": evidence_id})
+            else:
+                result = tools.call("extract_order_fields", {
+                    "manual_items": manual_items or [], "source_ref": evidence_id})
+            extracted_items.extend(result["items"])
+            if result.get("method") == "MANUAL_ENTRY" and not result["items"]:
+                clarification_fields.append("transcript_or_item_rows")
+
+        identity = tools.call("resolve_customer", {"sender_ref": sender_ref})
+        customer_id = identity.get("customer_id")
+        if identity.get("status") != "RESOLVED" or not customer_id:
+            clarification_fields.append("customer_identity")
+
+        matched_items = []
+        needs_clarification = False
+        for item in extracted_items:
+            match = tools.call("match_product_reference", {"description": item["description"]})
+            qok = tools.call("verify_quantity_and_unit", {
+                "quantity": item["requested_quantity"], "unit": item["unit"]})
+            if not qok["valid"]:
+                clarification_fields.append("quantity")
+            if match["match_result"] != "MATCH_CONFIRMED":
+                needs_clarification = True
+                clarification_fields.append("item_reference:" + item["description"])
+                match["sku"] = item.get("sku_hint")
+            row = self.catalogue.by_sku(match["sku"]) if match["sku"] else None
+            matched_items.append({
+                "sku": match["sku"],
+                "original_customer_description": item["description"],
+                "normalized_description": item["description"].lower(),
+                "requested_quantity": item["requested_quantity"],
+                "unit": item["unit"],
+                "price": item.get("price") or (row.to_dict() if row else {}).get("price_minor", {}),
+                "match_result": match["match_result"],
+                "confidence_band": match["confidence_band"],
+                "candidates": match["candidates"],
+                "field": item.get("field"),
+                "verification_status": "CANDIDATE" if needs_clarification else "DETERMINISTIC_VERIFIED",
+            })
+
+        if not matched_items:
+            clarification_fields.append("order_items")
+            needs_clarification = True
+
+        inventory = [tools.call("lookup_inventory", {"sku": i["sku"]})["fact"]
+                     for i in matched_items if i["sku"]]
+        credit = tools.call("lookup_customer_credit", {"customer_id": customer_id or "UNKNOWN"})["fact"]
+        history = tools.call("lookup_order_history", {})["history"]
+
+        if needs_clarification or clarification_fields:
+            decision = {"decision": "CLARIFICATION_REQUIRED", "rule_codes": ["SYN-AMB-01"],
+                        "reasons": ["Unresolved item, quantity or sender identity"], "total": None}
+        else:
+            decision = tools.call("evaluate_business_rules", {
+                "items": matched_items, "customer": credit, "inventory": inventory,
+                "credit": credit, "history": history, "allow_partial": allow_partial})
+
+        decision_value = decision["decision"]
+        shows_commercial_values = decision_value in {"HUMAN_APPROVAL_REQUIRED", "PARTIAL_FULFILMENT", "ACCEPT"}
+        price_display = ""
+        if shows_commercial_values and matched_items:
+            p = matched_items[0].get("price")
+            price_display = p.get("display", "") if isinstance(p, dict) else ""
+        values = {"order_id": order_id,
+                  "sku": matched_items[0]["sku"] if shows_commercial_values and matched_items else "",
+                  "quantity": matched_items[0]["requested_quantity"] if matched_items else 0,
+                  "unit": matched_items[0]["unit"] if matched_items else "pack",
+                  "price": price_display,
+                  "fields": ", ".join(clarification_fields) or "the item name and pack size"}
+        reply = tools.call("generate_customer_reply", {
+            "decision": decision_value, "language": language, "values": values})
+
+        approval = {"required": bool(decision.get("approval_required")), "approval_id": None, "status": None}
+        if approval["required"]:
+            approval_id = "apr-" + uuid.uuid4().hex[:10]
+            canonical_preview = {"order_id": order_id, "items": matched_items,
+                                 "decision": decision_value, "total": decision.get("total")}
+            rec = tools.call("request_human_approval", {
+                "approval_id": approval_id, "order_id": order_id,
+                "canonical_order": canonical_preview})["approval"]
+            approval.update(approval_id=approval_id, status=rec["status"],
+                            expires_at=rec["expires_at"], bound_order=canonical_preview)
+
+        try:
+            envelope = prepare_outbound(draft=reply["text"], language=language,
+                                        canonical_values=values, financial_commitment=False,
+                                        approval_valid=True, adapter=self.adapter)
+            envelope["order_id"] = order_id
+            guard_result = envelope["guard_result"]
+            outgoing = {"text": envelope["text"], "language": language,
+                        "value_parity_verified": True, "mode": envelope["mode"]}
+        except OutboundBlocked as exc:
+            guard_result = {"guard_id": "grd-blocked", "verdict": None,
+                            "reason": str(exc), "decision": "BLOCK", "mode": self.adapter.mode}
+            outgoing = {"text": None, "language": language, "value_parity_verified": False}
+
+        audit = make_event(order_id, "agent", "process", {}, {"decision": decision_value})
+        order = build_canonical_order(
+            order_id=order_id, customer_id=customer_id, language=language,
+            source_references=source_refs, items=matched_items, decision=decision,
+            reasons=decision.get("reasons", []),
+            clarification_requirements=sorted(set(clarification_fields)),
+            approval_requirement=approval, outgoing_message=outgoing,
+            guard_result=guard_result,
+            transaction_status="PENDING_APPROVAL" if approval["required"] else (
+                "CLARIFICATION_REQUIRED" if decision_value == "CLARIFICATION_REQUIRED" else "HOLD"),
+            audit_trace=[audit], agent_trace=tools.calls)
+        order["digest"] = canonical_digest(order)
+        if self.schema:
+            errors = validate(order, self.schema)
+            if errors:
+                raise ValueError("canonical schema violation: " + "; ".join(errors[:3]))
+        self.gateway.save_order(order)
+        self.gateway.save_guard_result(order_id, guard_result)
+        self.gateway.save_run("run-" + uuid.uuid4().hex[:8], order_id, decision_value, tools.calls)
+        MockMessaging().send(envelope, self.gateway) if guard_result.get("decision") == "PASS" else None
+        return order
