@@ -1,0 +1,117 @@
+{
+  "marker": "SYNTHETIC_TEST_DATA",
+  "count": 5,
+  "scenarios": [
+    {
+      "scenario_id": "OD-DEMO-01",
+      "category": "messy_reference_match",
+      "format": "text",
+      "language": "hi",
+      "sender_ref": "C-001",
+      "text": "Maggi 12 wala box 2 carton at 144.00",
+      "manual_items": [],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "OD-DEMO-02",
+      "category": "clarification",
+      "format": "audio",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "send 2 cartons of the usual atta",
+      "manual_items": [
+        {
+          "description": "usual atta",
+          "requested_quantity": 2,
+          "unit": "bag",
+          "price": {
+            "amount_minor": 0,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 0.00"
+          }
+        }
+      ],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "OD-DEMO-03",
+      "category": "rule_hold",
+      "format": "image",
+      "language": "en",
+      "sender_ref": "C-002",
+      "text": "5 bag basmati rice",
+      "manual_items": [
+        {
+          "description": "basmati 10kg",
+          "requested_quantity": 5,
+          "unit": "bag",
+          "price": {
+            "amount_minor": 68000,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 680.00"
+          },
+          "sku_hint": "SN-RIC-010"
+        }
+      ],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "OD-DEMO-04",
+      "category": "approval_ready",
+      "format": "pdf",
+      "language": "en",
+      "sender_ref": "C-001",
+      "text": "Atta 5kg 2 bag",
+      "manual_items": [
+        {
+          "description": "atta 5kg",
+          "requested_quantity": 2,
+          "unit": "bag",
+          "price": {
+            "amount_minor": 21500,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 215.00"
+          },
+          "sku_hint": "SN-ATA-005"
+        }
+      ],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    },
+    {
+      "scenario_id": "OD-DEMO-05",
+      "category": "multilingual",
+      "format": "audio",
+      "language": "hinglish",
+      "sender_ref": "C-003",
+      "text": "2 carton maggi box kal tak",
+      "manual_items": [
+        {
+          "description": "maggi box",
+          "requested_quantity": 2,
+          "unit": "pack",
+          "price": {
+            "amount_minor": 14400,
+            "currency": "INR",
+            "exponent": 2,
+            "display": "INR 144.00"
+          },
+          "sku_hint": "SN-ACK-012"
+        }
+      ],
+      "allow_partial": false,
+      "history": [],
+      "fixture_marker": "SYNTHETIC_TEST_DATA"
+    }
+  ]
+}

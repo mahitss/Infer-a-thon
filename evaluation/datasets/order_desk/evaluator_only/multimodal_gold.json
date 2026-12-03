@@ -1,0 +1,285 @@
+{
+  "marker": "SYNTHETIC_TEST_DATA",
+  "note": "Evaluator only",
+  "gold": {
+    "MM-001": {
+      "scenario_id": "MM-001",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "hi",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-002": {
+      "scenario_id": "MM-002",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-003": {
+      "scenario_id": "MM-003",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "hinglish",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-004": {
+      "scenario_id": "MM-004",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-005": {
+      "scenario_id": "MM-005",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-006": {
+      "scenario_id": "MM-006",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-007": {
+      "scenario_id": "MM-007",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-008": {
+      "scenario_id": "MM-008",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-009": {
+      "scenario_id": "MM-009",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "hinglish",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-010": {
+      "scenario_id": "MM-010",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-011": {
+      "scenario_id": "MM-011",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-012": {
+      "scenario_id": "MM-012",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-013": {
+      "scenario_id": "MM-013",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-014": {
+      "scenario_id": "MM-014",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-015": {
+      "scenario_id": "MM-015",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-016": {
+      "scenario_id": "MM-016",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-017": {
+      "scenario_id": "MM-017",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-018": {
+      "scenario_id": "MM-018",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-019": {
+      "scenario_id": "MM-019",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-020": {
+      "scenario_id": "MM-020",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-021": {
+      "scenario_id": "MM-021",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-022": {
+      "scenario_id": "MM-022",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-023": {
+      "scenario_id": "MM-023",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-024": {
+      "scenario_id": "MM-024",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-025": {
+      "scenario_id": "MM-025",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-026": {
+      "scenario_id": "MM-026",
+      "expected_decision": "HOLD",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-027": {
+      "scenario_id": "MM-027",
+      "expected_decision": "HOLD",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-028": {
+      "scenario_id": "MM-028",
+      "expected_decision": "HUMAN_APPROVAL_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": [
+        "quantity",
+        "unit"
+      ]
+    },
+    "MM-029": {
+      "scenario_id": "MM-029",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    },
+    "MM-030": {
+      "scenario_id": "MM-030",
+      "expected_decision": "CLARIFICATION_REQUIRED",
+      "expected_language": "en",
+      "expected_guard": "TEST_ONLY_PASS",
+      "fixture_marker": "SYNTHETIC_TEST_DATA",
+      "expected_fields": []
+    }
+  }
+}

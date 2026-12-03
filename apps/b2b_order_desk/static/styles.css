@@ -1,0 +1,12 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#f6f7fb;color:#1a1c23}
+header{background:#1f2937;color:#fff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1rem 2rem}
+section{background:#fff;border:1px solid #dfe3ea;border-radius:8px;padding:1rem}
+label{display:block;margin:.6rem 0}input,select,textarea{width:100%;padding:.4rem;box-sizing:border-box}
+button{background:#2563eb;color:#fff;border:0;border-radius:4px;padding:.5rem .9rem;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-word;background:#f3f4f6;padding:.6rem;border-radius:4px;max-height:320px;overflow:auto}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:.35rem;text-align:left}
+.badge{background:#10b981;padding:.2rem .6rem;border-radius:99px;color:#062e22;font-size:.8rem}
+.banner{background:#fff3cd;color:#7a4b00;border:1px solid #ffd970;padding:.6rem 2rem;font-weight:600}
+details{margin:.6rem 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:900px){main{grid-template-columns:1fr}}

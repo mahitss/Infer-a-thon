@@ -1,0 +1,255 @@
+{
+  "package": "M001-TEAM-014 / Stage B reconciliation verification",
+  "mission": "M001-TEAM-014",
+  "auditor_role": "independent research-governance auditor",
+  "date": "2026-11-29",
+  "decision_status": "UNDECIDED",
+  "path_redaction": "Source locations are symbolic package roots ([V24_ROOT], [V23_REGISTER], [STAGE_B_RECON], [ROLE_PACK], [STAFFING_PACK], [AUTH_GATE], [OPS_PACK]). No personal filesystem paths are reproduced.",
+  "sources": [
+    "[V23_REGISTER]/M001_COMPLETE_RESIDUAL_RISK_REGISTER.json (34 rows; 9 rows blocks_stage_b=true)",
+    "[STAGE_B_RECON]/M001_STAGE_B_BLOCKER_RECONCILIATION.md (reported six-of-nine progress)",
+    "[V24_ROOT]/engine/validator.py, /policy/role_constraints.json, /schemas/team_assignment.schema.json, /state/current_assignment_state.json, /tests/fixtures",
+    "[V24_ROOT] M001_V2_4_AUDIT.md, M001_V2_4_REMEDIATION_REPORT.md, M001_FINDING_TRACEABILITY_MATRIX.md and per-finding remediation notes",
+    "[ROLE_PACK], [STAFFING_PACK], [AUTH_GATE], [OPS_PACK] authoritative charter, staffing and authorization documents"
+  ],
+  "method": "Read-only inspection plus in-memory execution of the V2.4 validator with PYTHONDONTWRITEBYTECODE=1 against unmodified fixtures and deep-copied in-memory mutations. No source file, fixture, register, prior audit or Git state was modified. No severity was downgraded and no decision was closed.",
+  "register_verification": {
+    "expected_row_count": 34,
+    "observed_row_count": 34,
+    "original_severity_counts": {"MEDIUM": 27, "LOW": 7},
+    "original_status_counts": {"open": 29, "verified_closed": 5},
+    "current_status_counts": {
+      "open": 6,
+      "open_documented_limitation": 1,
+      "open_pending_human_decision": 10,
+      "accepted_documented_limitation": 7,
+      "invalid_fixture_no_engine_residual": 1,
+      "verified_closed_v23": 9
+    },
+    "severity_downgrades": 0,
+    "expected_rows_blocking_stage_b": [
+      "N-07", "N-09", "N-10", "N-13", "N-14",
+      "CORPUS-EVID-03", "CORPUS-EVID-06", "CORPUS-ID-02", "CORPUS-ID-07"
+    ],
+    "observed_rows_blocking_stage_b": [
+      "N-07", "N-09", "N-10", "N-13", "N-14",
+      "CORPUS-EVID-03", "CORPUS-EVID-06", "CORPUS-ID-02", "CORPUS-ID-07"
+    ],
+    "count_check": "PASS - 34 rows and 9 blocking rows match the register summary; all severities preserved."
+  },
+  "reported_progress_check": {
+    "reported_claim": "Six of nine Stage B blocking rows technically resolved; one partial (N-13); two require human decisions (N-10, N-14).",
+    "reported_by": "[STAGE_B_RECON] and [V24_ROOT]/M001_V2_4_REMEDIATION_REPORT.md",
+    "technically_substantiated_count": 6,
+    "technically_substantiated_rows": [
+      "N-07", "N-09", "CORPUS-EVID-03", "CORPUS-EVID-06", "CORPUS-ID-02", "CORPUS-ID-07"
+    ],
+    "partially_substantiated_rows": ["N-13"],
+    "not_substantiated_rows": ["N-10", "N-14"],
+    "verification_result": "The reported six-of-nine technical progress is substantiated as a count of code changes with passing tests. It is NOT substantiated as closure of the underlying governance findings.",
+    "auditor_qualifications": [
+      "N-07 and CORPUS-EVID-03: source_registry_check() recomputes SHA-256 over source content supplied in the same state file. This proves internal consistency, not comparison with an independent trusted digest feed; the register's required contract (lexical token versus authoritative source digest feed) was not decided by a governance owner.",
+      "N-09 and CORPUS-EVID-06: authored/acquired/recorded chronology is enforced, but E-EVIDENCE-STALE still means contradictory chronology, not evidence age. Freshness remains a human decision (N-10), so N-09 cannot be treated as fully closed in governance terms.",
+      "N-13 and CORPUS-ID-02: canonical Unicode equivalence detection is verified, but id02_confusable_lookalike.json still yields stage_b_role_ready=true with zero errors. Confusable policy is unresolved, so N-13 is partial, not closed.",
+      "CORPUS-ID-07: verified alias model blocks split identities without exact combination approval, but alias authority itself is not defined by the authoritative packs.",
+      "No row's original severity was changed; none of the nine rows was closed by this audit."
+    ]
+  },
+  "nine_blocker_reconciliation": [
+    {
+      "finding_id": "N-07",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "YES - EVID-03 source registry plus deterministic digest",
+      "verification": "source_registry_check() recomputes SHA-256 of source content and emits E-SOURCE-HASH-INVALID, E-SOURCE-UNKNOWN, E-SOURCE-HASH-MISMATCH and E-SOURCE-ID-MISMATCH. Fixture ev03_source_content_changed blocks with E-SOURCE-HASH-INVALID; ev03_source_substitution blocks with E-SOURCE-HASH-MISMATCH and E-EVIDENCE-CLONE; valid source passes.",
+      "auditor_assessment": "TECHNICAL_CHANGE_VERIFIED; GOVERNANCE_CONTRACT_UNCONFIRMED",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "PO decision on the authoritative digest/contract and whether an independent trusted source feed is required."
+    },
+    {
+      "finding_id": "N-09",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "YES - EVID-06 authored/acquired/recorded model; full freshness policy still a human decision",
+      "verification": "authored_at <= acquired_at <= recorded_at and evidence.timestamp == acquired_at enforced with E-EVIDENCE-STALE, E-EVIDENCE-TIMESTAMP-MISSING and E-EVIDENCE-TIMESTAMP-MISMATCH. Fixtures ev06_acquired_before_authored, ev06_missing_timestamps and ev06_timestamp_mismatch block; ev06_valid_timestamps and ev06_equivalent_offsets pass. No wall-clock age check exists.",
+      "auditor_assessment": "TECHNICAL_CHANGE_VERIFIED; PARTIAL_GOVERNANCE_OVERLAP_WITH_N-10",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "Freshness policy and authoritative clock under N-10."
+    },
+    {
+      "finding_id": "N-10",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "NO - define freshness windows for acceptance and approval",
+      "verification": "No freshness fields in policy or schema; no wall-clock comparison; in-memory mutation to a 2020 acceptance with later PO/formal timestamps yields stage_b_role_ready=true with zero errors (ST-02 pattern persists).",
+      "auditor_assessment": "OPEN - HUMAN DECISION REQUIRED",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "PO decision on evidence types, window consequences and authoritative timestamp. See analysis/decision_boundary.json; no numeric window selected."
+    },
+    {
+      "finding_id": "N-13",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "PARTIAL - ID-02 collision detection and ID-07 alias model; confusable mapping unresolved",
+      "verification": "NFC/NFKC/casefold and format-stripped collision keys block canonical variants; explicit verified alias registry blocks split identities without exact combination approval. Fixture id02_confusable_lookalike.json passes with zero errors; no identity authority in policy.",
+      "auditor_assessment": "PARTIAL - NOT CLOSED",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "PO decision on identity authority, normalization and confusable-character policy. See analysis/decision_boundary.json."
+    },
+    {
+      "finding_id": "N-14",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "NO - define revoked_at/supersedes/effective intervals in policy",
+      "verification": "Only evidence records carry revoked/revoked_at; acceptance_revoked.json blocks with E-EVIDENCE-REVOKED. In-memory additions of revocation/supersedes fields to role, appointment or combination records produce E-SCHEMA. No effective-interval, as-of or decision-log semantics.",
+      "auditor_assessment": "OPEN - HUMAN DECISION REQUIRED",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "PO decision on prospective/historical revocation, prior-decision visibility and audit preservation. No policy invented."
+    },
+    {
+      "finding_id": "CORPUS-EVID-03",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "YES - EVID-03",
+      "verification": "Source substitution, stale hash, copied hash and unknown source fixtures block; valid source passes. Canonical companion to N-07.",
+      "auditor_assessment": "TECHNICAL_CHANGE_VERIFIED; GOVERNANCE_CONTRACT_UNCONFIRMED",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "Same trust-anchor decision as N-07."
+    },
+    {
+      "finding_id": "CORPUS-EVID-06",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "YES - EVID-06",
+      "verification": "Contradictory chronology, missing/naive timestamps and timestamp mismatch block; offset-equivalent and valid chronology pass. Canonical companion to N-09.",
+      "auditor_assessment": "TECHNICAL_CHANGE_VERIFIED; PARTIAL_GOVERNANCE_OVERLAP_WITH_N-10",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "Same freshness decision as N-10."
+    },
+    {
+      "finding_id": "CORPUS-ID-02",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "YES - ID-02",
+      "verification": "NFC/NFD, case, fullwidth compatibility and zero-width variants block with E-CANDIDATE-IDENTITY-COLLISION; CJK international ref passes; confusable lookalike still passes.",
+      "auditor_assessment": "TECHNICAL_CHANGE_VERIFIED_FOR_CANONICAL_VARIANTS; CONFUSABLE_LIMITATION_REMAINS",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "Confusable policy decision under N-13."
+    },
+    {
+      "finding_id": "CORPUS-ID-07",
+      "original_severity": "MEDIUM",
+      "register_current_status": "open_pending_human_decision",
+      "register_category": "missing_human_decision",
+      "v24_claim": "YES - ID-07",
+      "verification": "id07_valid_alias passes; id07_alias_split_requires_approval blocks with E-COMBINATION-APPROVAL-MISSING; conflicting, unverified and unknown aliases block.",
+      "auditor_assessment": "TECHNICAL_CHANGE_VERIFIED; ALIAS_AUTHORITY_UNDECIDED",
+      "decision_status": "UNDECIDED",
+      "remaining_dependency": "Alias authority definition under N-13."
+    }
+  ],
+  "classification_taxonomy": [
+    "technical defect",
+    "Product Owner decision",
+    "human appointment",
+    "storage-encryption configuration",
+    "access-control requirement",
+    "backup-retention requirement",
+    "consent-withdrawal safeguard",
+    "other operational dependency"
+  ],
+  "remaining_stage_b_blockers": [
+    {
+      "blocker": "N-13 confusable-character / canonical identity policy (source: register nine)",
+      "classification": "Product Owner decision",
+      "basis": "Code provides detection and explicit aliases only; confusable lookalikes still pass with zero errors and no authoritative identity/normalization policy exists. Technical partial remediation does not close the decision.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "N-10 evidence freshness windows (source: register nine)",
+      "classification": "Product Owner decision",
+      "basis": "No policy window, no authoritative clock, no wall-clock check; old acceptance still passes. No numeric window selected here.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "N-14 revocation and decision-history semantics (source: register nine)",
+      "classification": "Product Owner decision",
+      "basis": "Evidence-only revocation exists; role/appointment/combination lifecycle metadata is schema-rejected; no supersession, effective interval or audit-history model.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "Topology status PROPOSED (source: current state and [STAGE_B_RECON])",
+      "classification": "Product Owner decision",
+      "basis": "policy require_topology_approved_for_stage_b=true; current state yields E-TOPOLOGY-UNAPPROVED. No PO approval of topology is recorded.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "Formal appointments absent: Moderator, Note-taker, Data Custodian, Analyst and Continue/Stop Owner UNASSIGNED; Research Owner ACCEPTED_IN_CONVERSATION only, no formal signature or register update (source: [ROLE_PACK], [STAFFING_PACK], current state)",
+      "classification": "human appointment",
+      "basis": "Current state has zero appointments and five UNASSIGNED roles; all role records other than Research Owner are non-formal, producing E-APPOINTMENT-MISSING. Human accountability cannot be assigned to an AI assistant; one person may hold multiple roles only with explicit PO documentation.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "Storage location and encryption not configured or technically verified (source: [AUTH_GATE]/storage_configuration_decision.md, [OPS_PACK])",
+      "classification": "storage-encryption configuration",
+      "basis": "No storage location or folder created; encryption is not claimed active; connected-service paths are not approved; technical verification evidence required before any claim.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "Access control lists / least-privilege role access and access logging not configured (source: [AUTH_GATE]/research_roles_and_access_matrix.md, [OPS_PACK]/research_owner_and_access_controls.md)",
+      "classification": "access-control requirement",
+      "basis": "No access list is active; least-privilege, no shared links, no external tools and access logging are stated as requirements to configure, not as implemented controls.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "Backup treatment, retention period, deletion trigger, deadline and deletion verification undecided (source: [AUTH_GATE]/retention_and_withdrawal_decision.md, m001_remaining_blockers.md)",
+      "classification": "backup-retention requirement",
+      "basis": "No retention period selected; backup treatment undecided; do not promise deletion from backups unless technically configured; exact deletion date and owner required.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "Withdrawal contact/cutoff and consent-form revisions not configured; recording off and separate quotation opt-in not confirmed (source: [AUTH_GATE]/consent_and_participant_safety_review.md, [OPS_PACK]/withdrawal_and_deletion_procedure.md)",
+      "classification": "consent-withdrawal safeguard",
+      "basis": "Withdrawal procedure is inactive until a contact method, cutoff date and data custodian are configured; placeholders only; two candidate consent-form revisions identified but not applied; no unconfigured promise may be made.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "Recruitment authorization, field-validation authorization, M002 authorization, official brief, D-PO dispositions and ADR-001 Amendment A remain open (source: [AUTH_GATE]/m001_remaining_blockers.md, [ROLE_PACK], current state)",
+      "classification": "other operational dependency",
+      "basis": "Engine hardcodes recruitment_authorized=false and field_validation_authorized=false; governance state is recruitment UNAUTHORIZED, field_validation NOT_STARTED, M002 UNAUTHORIZED; these are separate human decisions not set by code tests.",
+      "decision_status": "UNDECIDED"
+    },
+    {
+      "blocker": "Trust anchor for evidence source digests and residual freshness claims on N-07/N-09 (source: register category missing_human_decision and [V24_ROOT]/engine/validator.py)",
+      "classification": "Product Owner decision",
+      "basis": "Source content and digest are both supplied in the same state file; no independent trusted digest feed exists. E-EVIDENCE-STALE does not enforce age. Technical test PASS does not decide the underlying contract. This caveat does not alter the register's nine-row count.",
+      "decision_status": "UNDECIDED"
+    }
+  ],
+  "stage_b_readiness_conclusion": {
+    "engine_test_result": "Technical validation can pass on compliant fixtures, and V2.4 reports 24/24 adversarial, 110/110 regression and six-of-nine blocker remediation.",
+    "actual_governance_state": "NOT READY",
+    "current_state_observations": {
+      "governance": "m001_status OPEN; m002_status UNAUTHORIZED; recruitment UNAUTHORIZED; field_validation NOT_STARTED",
+      "topology": "PROPOSED (model FOUR_PERSON)",
+      "role_states": "RESEARCH_OWNER ACCEPTED_IN_CONVERSATION; five other roles UNASSIGNED",
+      "appointments": 0,
+      "combination_approvals": 0,
+      "validator_errors": ["E-TOPOLOGY-UNAPPROVED", "E-APPOINTMENT-MISSING"],
+      "recruitment_authorized": false,
+      "field_validation_authorized": false
+    },
+    "declaration": "Stage B must NOT be declared ready because code tests pass. Three register blockers remain unresolved (N-13 partial, N-10 and N-14 open), formal appointments do not exist, topology is PROPOSED, and storage, ACL, backup/retention and consent/withdrawal safeguards are unconfigured/unauthorized.",
+    "severity_downgrades": 0,
+    "decisions_closed": 0,
+    "all_decision_status": "UNDECIDED"
+  }
+}

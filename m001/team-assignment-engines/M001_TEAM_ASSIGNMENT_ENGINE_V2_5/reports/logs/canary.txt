@@ -1,0 +1,11 @@
+COMMAND: C:\Users\pc\AppData\Local\Programs\Python\Python313\python.exe tests/mutation/canary_v25.py --root .
+EXIT: 0
+--- STDOUT ---
+PASS C00 valid state passes | 
+PASS C01 duplicate content under new source id rejected | 
+PASS C02 cross-candidate attribution rejected | 
+PASS C03 legitimate derived association passes | 
+CANARY_PASS 4/4
+
+--- STDERR ---
+

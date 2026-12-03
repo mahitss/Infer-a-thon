@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "ready": true,
+    "codes": []
+  },
+  "EVID03_stale_hash": {
+    "ready": false,
+    "codes": [
+      "E-SOURCE-HASH-MISMATCH"
+    ]
+  },
+  "EVID03_source_substitution": {
+    "ready": false,
+    "codes": [
+      "E-EVIDENCE-CLONE",
+      "E-SOURCE-HASH-MISMATCH"
+    ]
+  },
+  "EVID06_stale": {
+    "ready": false,
+    "codes": [
+      "E-EVIDENCE-STALE",
+      "E-EVIDENCE-TIMESTAMP-MISMATCH"
+    ]
+  },
+  "ID02_collision": {
+    "ready": true,
+    "codes": []
+  },
+  "ID07_conflict": {
+    "ready": false,
+    "codes": [
+      "E-ALIAS-REF-INVALID",
+      "E-ALIAS-UNVERIFIED"
+    ]
+  },
+  "D04_filler": {
+    "ready": false,
+    "codes": [
+      "E-DECISION-EVIDENCE-EMPTY"
+    ]
+  },
+  "D04_valid_hangul": {
+    "ready": true,
+    "codes": []
+  },
+  "D05_clone": {
+    "ready": false,
+    "codes": [
+      "E-EVIDENCE-CLONE"
+    ]
+  }
+}

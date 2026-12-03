@@ -1,0 +1,10 @@
+COMMAND: C:\Users\pc\AppData\Local\Programs\Python\Python313\python.exe tests/mutation/mutation_harness_v25.py
+EXIT: 0
+--- STDOUT ---
+BASELINE_EXIT 0
+DETECTED 2/2
+DETECTED M1_duplicate_content_detection_removed exit=1
+DETECTED M2_source_attribution_removed exit=1
+
+--- STDERR ---
+

@@ -1,0 +1,30 @@
+{
+  "check_id": "M001.3.2-generated-resource-gate",
+  "checked_at": "2026-11-20T19:05:13.756494Z",
+  "generated_by": "generate_resource_gate.py",
+  "generator_version": "1.0",
+  "freshness_window_seconds": 600,
+  "branch": "research/m001-sie-feasibility",
+  "memory_safety_threshold_gb": 8.0,
+  "memory_safety_threshold_note": "Internal conservative safety policy for this experiment, not an official SIE minimum requirement.",
+  "status": "BLOCKED",
+  "observed": {
+    "cpu": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+    "os": "Windows 11",
+    "python": "3.13.5",
+    "ram_available_gb": 1.4,
+    "docker_engine_ready": false,
+    "docker_engine_detail": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+    "disk_free_gb": 149.88
+  },
+  "ram_available_gb": 1.4,
+  "docker_engine_ready": false,
+  "criteria": {
+    "physical_memory_headroom": "FAIL",
+    "linux_docker_engine_ready": "FAIL"
+  },
+  "reason": "Docker Linux engine unavailable: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.; available RAM 1.4 GB is below internal policy minimum 8.0 GB",
+  "downloads_attempted": false,
+  "inference_executed": false,
+  "note": "Generated from live diagnostics; a gate alone is not proof of current availability. The smoke test performs an independent live RAM recheck."
+}

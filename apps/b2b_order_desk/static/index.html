@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>B2B Order Desk</title>
+<link rel="stylesheet" href="/static/styles.css"></head>
+<body>
+<header><h1>B2B Order Desk</h1><span id="mode" class="badge">offline</span>
+<button id="logout">Log out</button></header>
+<div id="simulation-banner" class="banner">SIMULATED — NOT SENT TO CUSTOMER · Offline mode</div>
+<main>
+<section id="login"><h2>Operator login</h2>
+<label>Access token <input id="token" type="password" autocomplete="off"></label>
+<button id="loginBtn">Sign in</button><pre id="loginResult"></pre></section>
+<section id="intake"><h2>New order</h2>
+<label>Language <select id="language"><option value="en">English</option><option value="hi">Hindi</option><option value="hinglish">Hinglish</option></select></label>
+<label>Channel <select id="channel"><option value="text">Text</option><option value="audio">Voice</option><option value="image">Photograph</option><option value="pdf">PDF</option></select></label>
+<label>Sender <input id="sender" value="sharma"></label>
+<label>Order details — type the order, or enter item rows <textarea id="text" rows="5"></textarea></label>
+<button id="submit">Process order</button><pre id="result"></pre>
+</section>
+<section id="queue"><h2>Order queue</h2><button id="refresh">Refresh</button><table id="orders"></table></section>
+<section id="detail"><h2>Order detail</h2>
+<details><summary>Advanced technical details (JSON)</summary><pre id="transaction"></pre></details>
+<div id="approval-actions"><button id="approve">Approve</button><button id="execute">Execute mock order</button></div>
+<details><summary>How this order was checked</summary><pre id="trace"></pre></details></section>
+</main>
+<script src="/static/app.js"></script></body></html>

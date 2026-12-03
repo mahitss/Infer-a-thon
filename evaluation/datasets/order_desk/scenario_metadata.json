@@ -1,0 +1,16 @@
+{
+  "marker": "SYNTHETIC_TEST_DATA",
+  "format_counts": {
+    "text": 14,
+    "audio": 14,
+    "image": 13,
+    "pdf": 13
+  },
+  "language_counts": {
+    "en": 18,
+    "hi": 18,
+    "hinglish": 18
+  },
+  "category_count": 30,
+  "scenario_count": 54
+}

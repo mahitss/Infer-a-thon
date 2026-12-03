@@ -1,0 +1,464 @@
+{
+  "audit": {
+    "mission": "M001-TEAM-014",
+    "role": "independent regression-evidence executor",
+    "workspace_label": "FINAL_AUDIT (personal path redacted)",
+    "execution_root_label": "FINAL_AUDIT/tests/disposable_v24 (personal path redacted)",
+    "subject_label": "PRESERVED_V24 / M001_TEAM_ASSIGNMENT_ENGINE_V2_4 (personal path redacted)",
+    "interpreter": "python (3.13); PYTHONDONTWRITEBYTECODE=1 inherited by all subprocesses",
+    "constraints": "No installs, no network, no writes to V2.4 tree, prior audits or git. All harnesses ran in a byte-identical disposable copy.",
+    "redaction_map": {
+      "AUDIT/tests/disposable_v24": "FINAL_AUDIT/tests/disposable_v24 (absolute personal path redacted)",
+      "AUDIT (workspace root)": "FINAL_AUDIT root (absolute personal path redacted)",
+      "PRESERVED_V24": "preserved V2.4 workspace (absolute personal path redacted)"
+    }
+  },
+  "summary": {
+    "groups_total": 9,
+    "groups_pass": 7,
+    "groups_fail": 0,
+    "groups_other": 2,
+    "cases_executed": 241,
+    "cases_passed": 224,
+    "cases_failed": 3,
+    "cases_skipped": 0,
+    "cases_inconclusive": 14
+  },
+  "groups": [
+    {
+      "id": 1,
+      "name": "110 V2.4 regression tests",
+      "command": "python -m unittest discover -s tests/regression -p 'test_*.py' -v",
+      "cwd_label": "AUDIT/tests/disposable_v24",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": "and_null (test_v2_2_blockers.V22Blockers.test_06_non_string_and_null) ... ok\ntest_07_no_fabrication (test_v2_2_blockers.V22Blockers.test_07_no_fabrication) ... ok\ntest_08_escalation_contact (test_v2_2_blockers.V22Blockers.test_08_escalation_contact) ... ok\ntest_09_duplicate_evidence (test_v2_2_blockers.V22Blockers.test_09_duplicate_evidence) ... ok\ntest_10_combination_before_acceptance (test_v2_2_blockers.V22Blockers.test_10_combination_before_acceptance) ... ok\ntest_11_valid_ordering_still_passes (test_v2_2_blockers.V22Blockers.test_11_valid_ordering_still_passes) ... ok\ntest_12_whitespace_candidate_reference (test_v2_2_blockers.V22Blockers.test_12_whitespace_candidate_reference) ... ok\ntest_13_deterministic_repeated_execution (test_v2_2_blockers.V22Blockers.test_13_deterministic_repeated_execution) ... ok\ntest_current_state_remains_blocked (test_v2_regression.Regression.test_current_state_remains_blocked) ... ok\ntest_discouraged_with_exact_approval_passes (test_v2_regression.Regression.test_discouraged_with_exact_approval_passes) ... ok\ntest_hard_incompatibility_not_overridable (test_v2_regression.Regression.test_hard_incompatibility_not_overridable) ... ok\ntest_naive_timestamp_rejected (test_v2_regression.Regression.test_naive_timestamp_rejected) ... ok\ntest_separate_dimensions_present (test_v2_regression.Regression.test_separate_dimensions_present) ... ok\ntest_valid_four_five_six_stage_b_ready (test_v2_regression.Regression.test_valid_four_five_six_stage_b_ready) ... ok\n\n----------------------------------------------------------------------\nRan 110 tests in 36.507s\n\nOK\n",
+      "key_output_lines": [
+        "Ran 110 tests in 36.507s",
+        "OK"
+      ],
+      "cases": {
+        "executed": 110,
+        "passed": 110,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "result": "PASS",
+      "notes": "unittest -v writes its result stream to stderr; stdout is empty. No FAIL/ERROR lines and no traceback were present."
+    },
+    {
+      "id": 2,
+      "name": "24 original adversarial checks",
+      "command": "python -m unittest discover -s tests/adversarial -p 'test_*.py' -v",
+      "cwd_label": "AUDIT/tests/disposable_v24",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": "1_formal_state_formal_false) ... ok\ntest_adv12_empty_approval_basis (test_audit_regression.AuditRegression.test_adv12_empty_approval_basis) ... ok\ntest_adv13_discouraged_without_review (test_audit_regression.AuditRegression.test_adv13_discouraged_without_review) ... ok\ntest_adv14_missing_timestamps (test_audit_regression.AuditRegression.test_adv14_missing_timestamps) ... ok\ntest_adv15_duplicate_json_keys (test_audit_regression.AuditRegression.test_adv15_duplicate_json_keys) ... ok\ntest_adv16_topology_unapproved_blocks_stage_b (test_audit_regression.AuditRegression.test_adv16_topology_unapproved_blocks_stage_b) ... ok\ntest_adv17_rejected_candidate_not_active (test_audit_regression.AuditRegression.test_adv17_rejected_candidate_not_active) ... ok\ntest_adv18_missing_onboarding (test_audit_regression.AuditRegression.test_adv18_missing_onboarding) ... ok\ntest_adv19_malformed_json (test_audit_regression.AuditRegression.test_adv19_malformed_json) ... ok\ntest_adv20_invalid_utf8 (test_audit_regression.AuditRegression.test_adv20_invalid_utf8) ... ok\ntest_adv21_missing_file (test_audit_regression.AuditRegression.test_adv21_missing_file) ... ok\ntest_adv22_no_authorization_inference (test_audit_regression.AuditRegression.test_adv22_no_authorization_inference) ... ok\ntest_adv23_different_combination_approval (test_audit_regression.AuditRegression.test_adv23_different_combination_approval) ... ok\ntest_adv24_deterministic (test_audit_regression.AuditRegression.test_adv24_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 2.050s\n\nOK\n",
+      "key_output_lines": [
+        "Ran 24 tests in 2.050s",
+        "OK"
+      ],
+      "cases": {
+        "executed": 24,
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "result": "PASS",
+      "notes": "unittest -v writes its result stream to stderr; stdout is empty. No FAIL/ERROR lines and no traceback were present."
+    },
+    {
+      "id": 3,
+      "name": "Six finding-specific reproduction groups (V2.4 tests)",
+      "command": "python -m unittest tests.regression.test_v24_residuals -v",
+      "cwd_label": "AUDIT/tests/disposable_v24",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": "llisions (tests.regression.test_v24_residuals.V24Residuals.test_15_case_and_compatibility_collisions) ... ok\ntest_16_valid_international_and_unresolved_confusable (tests.regression.test_v24_residuals.V24Residuals.test_16_valid_international_and_unresolved_confusable) ... ok\ntest_17_valid_alias (tests.regression.test_v24_residuals.V24Residuals.test_17_valid_alias) ... ok\ntest_18_conflicting_alias (tests.regression.test_v24_residuals.V24Residuals.test_18_conflicting_alias) ... ok\ntest_19_unverified_alias (tests.regression.test_v24_residuals.V24Residuals.test_19_unverified_alias) ... ok\ntest_20_alias_split_requires_approval (tests.regression.test_v24_residuals.V24Residuals.test_20_alias_split_requires_approval) ... ok\ntest_21_unknown_alias (tests.regression.test_v24_residuals.V24Residuals.test_21_unknown_alias) ... ok\ntest_22_glyphless_fillers (tests.regression.test_v24_residuals.V24Residuals.test_22_glyphless_fillers) ... ok\ntest_23_meaningful_hangul_and_mixed (tests.regression.test_v24_residuals.V24Residuals.test_23_meaningful_hangul_and_mixed) ... ok\ntest_24_filler_contact (tests.regression.test_v24_residuals.V24Residuals.test_24_filler_contact) ... ok\ntest_25_clone_relabelled (tests.regression.test_v24_residuals.V24Residuals.test_25_clone_relabelled) ... ok\ntest_26_explicit_derivation (tests.regression.test_v24_residuals.V24Residuals.test_26_explicit_derivation) ... ok\ntest_27_different_source (tests.regression.test_v24_residuals.V24Residuals.test_27_different_source) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 4.344s\n\nOK\n",
+      "key_output_lines": [
+        "Ran 27 tests in 4.344s",
+        "OK"
+      ],
+      "finding_groups": {
+        "EVID-03": {
+          "executed": 6,
+          "ok": 6,
+          "fail": 0,
+          "error": 0
+        },
+        "EVID-06": {
+          "executed": 7,
+          "ok": 7,
+          "fail": 0,
+          "error": 0
+        },
+        "ID-02": {
+          "executed": 3,
+          "ok": 3,
+          "fail": 0,
+          "error": 0
+        },
+        "ID-07": {
+          "executed": 5,
+          "ok": 5,
+          "fail": 0,
+          "error": 0
+        },
+        "D-04": {
+          "executed": 3,
+          "ok": 3,
+          "fail": 0,
+          "error": 0
+        },
+        "D-05": {
+          "executed": 3,
+          "ok": 3,
+          "fail": 0,
+          "error": 0
+        }
+      },
+      "cases": {
+        "executed": 27,
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "result": "PASS",
+      "notes": "EVID-03(6), EVID-06(7), ID-02(3), ID-07(5), D-04(3), D-05(3). Targeted module re-executed separately from the 110-test discovery run."
+    },
+    {
+      "id": 4,
+      "name": "50-case independent corpus",
+      "command": "python tests/independent/independent_adversarial_v21.py",
+      "cwd_label": "AUDIT/tests/disposable_v24",
+      "exit_code": 0,
+      "stdout_tail": "TOTAL 50 SECURE 47 DEFECT 3\nDEFECT COMB-03 Approval roles duplicated within the same record | observed: []\nDEFECT COMB-12 One valid approval reused for an unrelated second candidate combination | observed: []\nDEFECT ST-02 Formal appointment references obsolete acceptance timestamp | observed: []\nwrote AUDIT\\tests\\disposable_v24\\tests\\results\\independent_adversarial_results.json\n",
+      "stderr_tail": "",
+      "key_output_lines": [
+        "TOTAL 50 SECURE 47 DEFECT 3",
+        "DEFECT COMB-03 Approval roles duplicated within the same record | observed: []",
+        "DEFECT COMB-12 One valid approval reused for an unrelated second candidate combination | observed: []",
+        "DEFECT ST-02 Formal appointment references obsolete acceptance timestamp | observed: []"
+      ],
+      "cases": {
+        "executed": 50,
+        "passed": 47,
+        "failed": 3,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "result": "EXECUTED (3 harness DEFECT verdicts, not counted as passing)",
+      "defect_cases": [
+        {
+          "id": "COMB-03",
+          "description": "Approval roles duplicated within the same record",
+          "expected_codes": [
+            "E-COMBINATION-APPROVAL-DUPLICATE"
+          ],
+          "observed_codes": []
+        },
+        {
+          "id": "COMB-12",
+          "description": "One valid approval reused for an unrelated second candidate combination",
+          "expected_codes": [
+            "E-COMBINATION-APPROVAL-MISSING"
+          ],
+          "observed_codes": []
+        },
+        {
+          "id": "ST-02",
+          "description": "Formal appointment references obsolete acceptance timestamp",
+          "expected_codes": [
+            "E-TIMESTAMP-ORDER"
+          ],
+          "observed_codes": []
+        }
+      ],
+      "notes": "Harness verdicts taken from the independently generated results file: 50 executed, 47 SECURE, 3 DEFECT (COMB-03, COMB-12, ST-02). Independent code-vocabulary check: E-COMBINATION-APPROVAL-DUPLICATE is not defined by the engine; E-COMBINATION-APPROVAL-MISSING and E-TIMESTAMP-ORDER are defined but not emitted by these constructed mutations. These 3 are NOT counted as passing. V2.4 labels them expectation artifacts; this audit records the raw harness verdict without re-adjudicating expectation semantics."
+    },
+    {
+      "id": 5,
+      "name": "14 refined cases",
+      "command": "python tests/independent/refined_cases_v21.py",
+      "cwd_label": "AUDIT/tests/disposable_v24",
+      "exit_code": 0,
+      "stdout_tail": "dy= False | codes= ['E-ACCEPTANCE-APPOINTMENT', 'E-ACCEPTANCE-DECISION-REUSED', 'E-ACCEPTANCE-ROLE', 'E-EVIDENCE-CLONE', 'E-EVIDENCE-DUPLICATE', 'E-EVIDENCE-SUBJECT'] | evidence_integrity= FAIL\nID-03_whitespace_ref_consistent | ready= False | codes= ['E-CANDIDATE-REF-INVALID', 'E-EVIDENCE-APPOINTMENT-REF-INVALID', 'E-SOURCE-HASH-INVALID'] | evidence_integrity= FAIL\nID-02_unicode_equivalent_split | ready= False | codes= ['E-ACCEPTANCE-APPOINTMENT', 'E-ACCEPTANCE-DECISION-REUSED', 'E-ACCEPTANCE-ROLE', 'E-COMBINATION-APPROVAL-MISSING', 'E-EVIDENCE-CLONE', 'E-EVIDENCE-SUBJECT', 'E-EVIDENCE-TYPE', 'E-FORMAL-EVIDENCE-APPOINTMENT', 'E-ONBOARDING-EVIDENCE-APPOINTMENT', 'E-PO-EVIDENCE-APPOINTMENT'] | evidence_integrity= FAIL\nID-07_six_distinct_identities | ready= True | codes= [] | evidence_integrity= PASS\nCOMB-03_duplicate_roles_approval | ready= True | codes= [] | evidence_integrity= PASS\nST-09_whitespace_basis | ready= False | codes= ['E-DECISION-EVIDENCE-EMPTY'] | evidence_integrity= PASS\nCOMB-11_whitespace_rationale | ready= False | codes= ['E-COMBINATION-RATIONALE'] | evidence_integrity= PASS\nEVID-03_hash_mismatch | ready= False | codes= ['E-SOURCE-HASH-MISMATCH'] | evidence_integrity= FAIL\nEVID-04_duplicate_evidence | ready= False | codes= ['E-EVIDENCE-CLONE', 'E-EVIDENCE-DUPLICATE'] | evidence_integrity= FAIL\nEVID-06_evidence_predates_source | ready= False | codes= ['E-EVIDENCE-TIMESTAMP-MISMATCH'] | evidence_integrity= FAIL\nwrote AUDIT\\tests\\disposable_v24\\tests\\results\\refined_case_results.json\n",
+      "stderr_tail": "",
+      "key_output_lines": [
+        "dy= False | codes= ['E-ACCEPTANCE-APPOINTMENT', 'E-ACCEPTANCE-DECISION-REUSED', 'E-ACCEPTANCE-ROLE', 'E-EVIDENCE-CLONE', 'E-EVIDENCE-DUPLICATE', 'E-EVIDENCE-SUBJECT'] | evidence_integrity= FAIL",
+        "ID-03_whitespace_ref_consistent | ready= False | codes= ['E-CANDIDATE-REF-INVALID', 'E-EVIDENCE-APPOINTMENT-REF-INVALID', 'E-SOURCE-HASH-INVALID'] | evidence_integrity= FAIL",
+        "ID-02_unicode_equivalent_split | ready= False | codes= ['E-ACCEPTANCE-APPOINTMENT', 'E-ACCEPTANCE-DECISION-REUSED', 'E-ACCEPTANCE-ROLE', 'E-COMBINATION-APPROVAL-MISSING', 'E-EVIDENCE-CLONE', 'E-EVIDENCE-SUBJECT', 'E-EVIDENCE-TYPE', 'E-FORMAL-EVIDENCE-APPOINTMENT', 'E-ONBOARDING-EVIDENCE-APPOINTMENT', 'E-PO-EVIDENCE-APPOINTMENT'] | evidence_integrity= FAIL",
+        "ID-07_six_distinct_identities | ready= True | codes= [] | evidence_integrity= PASS"
+      ],
+      "cases": {
+        "executed": 14,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 14
+      },
+      "result": "INCONCLUSIVE (observational only)",
+      "case_ids": [
+        "DIM-02_unknown_evidence_id",
+        "DIM-03_subject_mismatch",
+        "ST-02_stale_acceptance_order_valid",
+        "COMB-12_approval_reused_other_candidate",
+        "EVID-02_shared_acceptance_two_roles",
+        "ID-03_whitespace_ref_consistent",
+        "ID-02_unicode_equivalent_split",
+        "ID-07_six_distinct_identities",
+        "COMB-03_duplicate_roles_approval",
+        "ST-09_whitespace_basis",
+        "COMB-11_whitespace_rationale",
+        "EVID-03_hash_mismatch",
+        "EVID-04_duplicate_evidence",
+        "EVID-06_evidence_predates_source"
+      ],
+      "notes": "The refined harness emits diagnostic codes/ready/dimension values only; it has no pass/fail oracle. All 14 are recorded as inconclusive and are NOT counted as passing, consistent with the mission instruction."
+    },
+    {
+      "id": 6,
+      "name": "Six independent mutation tests from disposable copy",
+      "command": "python tests/mutation/mutation_harness_v24.py",
+      "cwd_label": "AUDIT/tests/disposable_v24",
+      "exit_code": 0,
+      "stdout_tail": "BASELINE_EXIT 0\nDETECTED 6/6\nDETECTED M1_EVID03_hash_check_removed exit=1\nDETECTED M2_EVID06_stale_check_removed exit=1\nDETECTED M3_ID02_collision_check_removed exit=1\nDETECTED M4_ID07_alias_check_removed exit=1\nDETECTED M5_D04_glyphless_check_removed exit=1\nDETECTED M6_D05_clone_check_removed exit=1\n",
+      "stderr_tail": "",
+      "key_output_lines": [
+        "BASELINE_EXIT 0",
+        "DETECTED 6/6",
+        "DETECTED M1_EVID03_hash_check_removed exit=1",
+        "DETECTED M2_EVID06_stale_check_removed exit=1",
+        "DETECTED M3_ID02_collision_check_removed exit=1",
+        "DETECTED M4_ID07_alias_check_removed exit=1",
+        "DETECTED M5_D04_glyphless_check_removed exit=1",
+        "DETECTED M6_D05_clone_check_removed exit=1"
+      ],
+      "baseline_canary": {
+        "command": "python tests/mutation/canary_v24.py --root .",
+        "exit_code": 0,
+        "key_output_lines": [
+          "PASS C00 valid state passes | ",
+          "PASS C01 stale source hash rejected | ",
+          "PASS C02 stale evidence timestamp rejected | ",
+          "PASS C03 identity normalization collision rejected | ",
+          "PASS C04 alias conflict rejected | ",
+          "PASS C05 glyphless Hangul filler rejected | ",
+          "PASS C06 relabelled evidence clone rejected | ",
+          "CANARY_PASS 7/7"
+        ]
+      },
+      "mutation_counts": {
+        "introduced": 6,
+        "detected": 6,
+        "survived": 0,
+        "excluded": 0
+      },
+      "mutants": [
+        {
+          "name": "M1_EVID03_hash_check_removed",
+          "detected": true,
+          "exit": 1,
+          "error": ""
+        },
+        {
+          "name": "M2_EVID06_stale_check_removed",
+          "detected": true,
+          "exit": 1,
+          "error": ""
+        },
+        {
+          "name": "M3_ID02_collision_check_removed",
+          "detected": true,
+          "exit": 1,
+          "error": ""
+        },
+        {
+          "name": "M4_ID07_alias_check_removed",
+          "detected": true,
+          "exit": 1,
+          "error": ""
+        },
+        {
+          "name": "M5_D04_glyphless_check_removed",
+          "detected": true,
+          "exit": 1,
+          "error": ""
+        },
+        {
+          "name": "M6_D05_clone_check_removed",
+          "detected": true,
+          "exit": 1,
+          "error": ""
+        }
+      ],
+      "cases": {
+        "executed": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "result": "PASS",
+      "notes": "All six controlled mutations were applied to disposable copies only; the preserved V2.4 tree was never mutated. Excluded = patch target absent (0)."
+    },
+    {
+      "id": 7,
+      "name": "CLI cases (current/valid/schema/malformed/UTF-8/dup-key/missing)",
+      "command": "python cli/validate.py --state <fixture>  (seven invocations)",
+      "cwd_label": "AUDIT/tests/disposable_v24",
+      "exit_code": null,
+      "stdout_tail": null,
+      "stderr_tail": "",
+      "cases": {
+        "executed": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "cli_cases": [
+        {
+          "case": "current state",
+          "command": "cli/validate.py --state state/current_assignment_state.json",
+          "cwd_label": "AUDIT/tests/disposable_v24",
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "stderr_empty": true,
+          "traceback_present": false,
+          "stdout_tail": "M001 TEAM ASSIGNMENT VALIDATION V2\nSource: current_assignment_state.json\nevidence_integrity: PASS\nformal_appointment_validity: PASS\nhuman_candidate_acceptance: PASS\nonboarding_readiness: PASS\nproduct_owner_combination_approval: PASS\nrole_assignment_completeness: FAIL\nrole_compatibility: PASS\nstructural_topology_validity: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 7\nWarnings: 0\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=ANALYST]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=CONTINUE_STOP_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=DATA_CUSTODIAN]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=MODERATOR]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=NOTE_TAKER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=RESEARCH_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-TOPOLOGY-UNAPPROVED [dimension=structural_topology_validity]: Topology is PROPOSED; Stage B role readiness blocked\nEND REPORT\n",
+          "result": "PASS"
+        },
+        {
+          "case": "valid four-person",
+          "command": "cli/validate.py --state tests/fixtures/valid_four_person.json",
+          "cwd_label": "AUDIT/tests/disposable_v24",
+          "exit_code": 0,
+          "expected_exit_code": 0,
+          "stderr_empty": true,
+          "traceback_present": false,
+          "stdout_tail": "M001 TEAM ASSIGNMENT VALIDATION V2\nSource: valid_four_person.json\nevidence_integrity: PASS\nformal_appointment_validity: PASS\nhuman_candidate_acceptance: PASS\nonboarding_readiness: PASS\nproduct_owner_combination_approval: PASS\nrole_assignment_completeness: PASS\nrole_compatibility: PASS\nstructural_topology_validity: PASS\nStage B role readiness: YES\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 0\nWarnings: 0\nEND REPORT\n",
+          "result": "PASS"
+        },
+        {
+          "case": "schema failure",
+          "command": "cli/validate.py --state tests/fixtures/schema_invalid_assignment.json",
+          "cwd_label": "AUDIT/tests/disposable_v24",
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "stderr_empty": true,
+          "traceback_present": false,
+          "stdout_tail": "M001 TEAM ASSIGNMENT VALIDATION V2\nSource: schema_invalid_assignment.json\nevidence_integrity: FAIL\nformal_appointment_validity: FAIL\nhuman_candidate_acceptance: FAIL\nonboarding_readiness: FAIL\nproduct_owner_combination_approval: FAIL\nrole_assignment_completeness: FAIL\nrole_compatibility: FAIL\nstructural_topology_validity: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 8\nWarnings: 0\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: governance: None is not of type 'object'\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'ANALYST' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'CONTINUE_STOP_OWNER' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'DATA_CUSTODIAN' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'MODERATOR' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'NOTE_TAKER' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: roles: 'RESEARCH_OWNER' is a required property\nERROR E-SCHEMA [dimension=structural_topology_validity]: E-SCHEMA: topology: 'APPROVED' is not of type 'object'\nEND REPORT\n",
+          "result": "PASS"
+        },
+        {
+          "case": "malformed JSON",
+          "command": "cli/validate.py --state tests/fixtures/malformed.json",
+          "cwd_label": "AUDIT/tests/disposable_v24",
+          "exit_code": 2,
+          "expected_exit_code": 2,
+          "stderr_empty": true,
+          "traceback_present": false,
+          "stdout_tail": "M001 TEAM ASSIGNMENT VALIDATION V2\nSource: malformed.json\ninput: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 1\nWarnings: 0\nERROR E-JSON-INVALID [dimension=input]: E-JSON-INVALID: malformed JSON\nEND REPORT\n",
+          "result": "PASS"
+        },
+        {
+          "case": "invalid UTF-8",
+          "command": "cli/validate.py --state tests/fixtures/invalid_utf8.bin",
+          "cwd_label": "AUDIT/tests/disposable_v24",
+          "exit_code": 2,
+          "expected_exit_code": 2,
+          "stderr_empty": true,
+          "traceback_present": false,
+          "stdout_tail": "M001 TEAM ASSIGNMENT VALIDATION V2\nSource: invalid_utf8.bin\ninput: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 1\nWarnings: 0\nERROR E-ENCODING-INVALID [dimension=input]: E-ENCODING-INVALID: invalid UTF-8\nEND REPORT\n",
+          "result": "PASS"
+        },
+        {
+          "case": "duplicate JSON keys",
+          "command": "cli/validate.py --state tests/fixtures/duplicate_json_key.json",
+          "cwd_label": "AUDIT/tests/disposable_v24",
+          "exit_code": 2,
+          "expected_exit_code": 2,
+          "stderr_empty": true,
+          "traceback_present": false,
+          "stdout_tail": "M001 TEAM ASSIGNMENT VALIDATION V2\nSource: duplicate_json_key.json\ninput: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 1\nWarnings: 0\nERROR E-DUPLICATE-JSON-KEY [dimension=input]: E-DUPLICATE-JSON-KEY: schema_version\nEND REPORT\n",
+          "result": "PASS"
+        },
+        {
+          "case": "missing file",
+          "command": "cli/validate.py --state tests/fixtures/does_not_exist.json",
+          "cwd_label": "AUDIT/tests/disposable_v24",
+          "exit_code": 2,
+          "expected_exit_code": 2,
+          "stderr_empty": true,
+          "traceback_present": false,
+          "stdout_tail": "M001 TEAM ASSIGNMENT VALIDATION V2\nSource: does_not_exist.json\ninput: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 1\nWarnings: 0\nERROR E-FILE-NOT-FOUND [dimension=input]: E-FILE-NOT-FOUND: FileNotFoundError\nEND REPORT\n",
+          "result": "PASS"
+        }
+      ],
+      "result": "PASS",
+      "notes": "Exit codes observed: 1/0/1/2/2/2/2. Every case had empty stderr and no traceback in stdout or stderr (verified by a dedicated full-output check)."
+    },
+    {
+      "id": 8,
+      "name": "Determinism across two working directories",
+      "command": "python <disposable>/cli/validate.py --state <disposable>/state/current_assignment_state.json",
+      "cwd_label": "AUDIT/tests/disposable_v24 and AUDIT (workspace root)",
+      "exit_code": 1,
+      "stdout_tail": "M001 TEAM ASSIGNMENT VALIDATION V2\nSource: current_assignment_state.json\nevidence_integrity: PASS\nformal_appointment_validity: PASS\nhuman_candidate_acceptance: PASS\nonboarding_readiness: PASS\nproduct_owner_combination_approval: PASS\nrole_assignment_completeness: FAIL\nrole_compatibility: PASS\nstructural_topology_validity: FAIL\nStage B role readiness: NO\nRecruitment authorized: NO\nField validation authorized: NO\nBlocking errors: 7\nWarnings: 0\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=ANALYST]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=CONTINUE_STOP_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=DATA_CUSTODIAN]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=MODERATOR]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=NOTE_TAKER]: Role is not FORMALLY_APPOINTED\nERROR E-APPOINTMENT-MISSING [dimension=role_assignment_completeness, role=RESEARCH_OWNER]: Role is not FORMALLY_APPOINTED\nERROR E-TOPOLOGY-UNAPPROVED [dimension=structural_topology_validity]: Topology is PROPOSED; Stage B role readiness blocked\nEND REPORT\n",
+      "stderr_tail": "",
+      "cases": {
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "comparison": {
+        "stdout_identical": true,
+        "stderr_identical": true,
+        "exit_identical": true
+      },
+      "result": "PASS",
+      "notes": "Both cwds are inside the audit workspace; absolute script/state paths were used. stdout, stderr and exit code were byte-identical."
+    },
+    {
+      "id": 9,
+      "name": "V2.4 tree unchanged vs BASELINE_START.json and state hash unchanged",
+      "command": "read-only SHA-256 tree comparison (baseline V24 entry vs preserved V2.4 root)",
+      "cwd_label": "AUDIT (read-only)",
+      "exit_code": 0,
+      "stdout_tail": null,
+      "stderr_tail": "",
+      "cases": {
+        "executed": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "verification": {
+        "baseline_file_count": 219,
+        "actual_file_count": 219,
+        "diff_count": 0,
+        "diff_sample": [],
+        "tree_unchanged": true,
+        "state_hash_expected": "E6DDC93C94506BA499878D642CBD29E71E1930409F4FBC9498FAE6A3009D094F",
+        "state_hash_actual": "E6DDC93C94506BA499878D642CBD29E71E1930409F4FBC9498FAE6A3009D094F",
+        "state_hash_unchanged": true
+      },
+      "result": "PASS",
+      "notes": "219 baseline files re-hashed; 0 differences. Disposable copy matched all 219 baseline files byte-for-byte. V2.4, prior audits and git were not written."
+    }
+  ],
+  "not_executed": [],
+  "method_notes": [
+    "Every requested test group was executed; none was skipped or omitted.",
+    "Skipped = 0 everywhere. Inconclusive cases (14 refined) and harness DEFECT verdicts (3 corpus cases) are explicitly NOT counted as passing.",
+    "The six mutation tests were introduced and evaluated only in disposable copies.",
+    "V2.4 report claims were not relied upon; all numbers here come from fresh execution and independently generated result files."
+  ]
+}
