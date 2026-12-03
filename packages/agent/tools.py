@@ -1,6 +1,10 @@
 """Typed tool registry. Every consequential write goes through the gateway."""
 from __future__ import annotations
 
+import hashlib
+import json
+import re
+import threading
 import uuid
 
 from packages.domain.catalogue import Catalogue
@@ -35,6 +39,9 @@ class ToolRegistry:
         self.ctx = ctx
         self.calls = []
         self.steps = 0
+        self._reserved_calls = 0
+        self._lock = threading.RLock()
+        self._thread_local = threading.local()
         self.functions = {
             "receive_order_input": self._receive,
             "identify_input_format": self._format,
@@ -58,20 +65,69 @@ class ToolRegistry:
         if set(self.functions) != set(TOOL_NAMES):
             raise RuntimeError("tool registry mismatch")
 
+    @staticmethod
+    def _arg_digest(args: dict) -> str:
+        payload = json.dumps(args or {}, sort_keys=True, default=str, ensure_ascii=False).encode("utf-8")
+        return hashlib.sha256(payload).hexdigest()[:16]
+
+    @staticmethod
+    def _redact(text: str) -> str:
+        return re.sub(r"Bearer\s+[A-Za-z0-9._-]+", "Bearer [REDACTED]", str(text or ""))
+
+    def _run_with_timeout(self, fn, arg_copy: dict, timeout_s: float):
+        if timeout_s <= 0 or getattr(self._thread_local, "inside", False):
+            return fn(arg_copy)
+        box = {}
+
+        def target():
+            self._thread_local.inside = True
+            try:
+                box["result"] = fn(arg_copy)
+            except BaseException as exc:
+                box["error"] = exc
+            finally:
+                self._thread_local.inside = False
+
+        worker = threading.Thread(target=target, daemon=True)
+        worker.start()
+        worker.join(timeout_s)
+        if worker.is_alive():
+            raise TimeoutError(f"tool call exceeded {timeout_s:.1f}s timeout")
+        if "error" in box:
+            raise box["error"]
+        return box.get("result")
+
     def call(self, name: str, args: dict) -> dict:
         if name not in self.functions:
             raise PermissionError("tool not in allowlist: " + name)
-        if len(self.calls) >= self.ctx.get("max_tool_calls", 24):
-            raise RuntimeError("tool budget exceeded")
-        if self.steps >= self.ctx.get("max_execution_steps", 32):
-            raise RuntimeError("execution step budget exceeded")
-        self.steps += 1
-        result = self.functions[name](dict(args or {}))
-        self.calls.append({"tool": name, "arguments_hash": str(hash(str(sorted((args or {}).items())))),
-                           "status": result.get("status", "OK")})
-        if not isinstance(result, dict):
-            raise TypeError("tool result must be an object")
-        return result
+        with self._lock:
+            max_calls = int(self.ctx.get("max_tool_calls", 24))
+            max_steps = int(self.ctx.get("max_execution_steps", 32))
+            if self._reserved_calls >= max_calls:
+                raise RuntimeError("tool budget exceeded")
+            if self.steps >= max_steps:
+                raise RuntimeError("execution step budget exceeded")
+            self._reserved_calls += 1
+            self.steps += 1
+            entry = {
+                "tool": name,
+                "arguments_hash": self._arg_digest(args or {}),
+                "status": "RUNNING",
+            }
+            self.calls.append(entry)
+
+        timeout_s = float(self.ctx.get("tool_timeout_s", 10.0) or 0.0)
+        try:
+            result = self._run_with_timeout(self.functions[name], dict(args or {}), timeout_s)
+            if not isinstance(result, dict):
+                entry["status"] = "ERROR"
+                raise TypeError("tool result must be an object")
+            entry["status"] = result.get("status", "OK")
+            return result
+        except Exception as exc:
+            entry["status"] = "ERROR"
+            entry["error"] = f"{type(exc).__name__}: {self._redact(str(exc))}"
+            raise
 
     def _receive(self, args):
         return {"status": "OK", "evidence_id": args["evidence_id"]}
@@ -127,10 +183,15 @@ class ToolRegistry:
                             "items": [], "fields": [], "processing_status": "FAILED",
                             "method": "SIE_TRANSCRIBE"}
             elif metadata.get("transcript") or args.get("manual_items"):
-                fixture_text = metadata.get("transcript") or " ".join(
-                    str(i.get("description", "")) + " " + str(i.get("requested_quantity", "")) +
-                    " " + str(i.get("unit", ""))
-                    for i in args.get("manual_items", []))
+                def _row_line(i):
+                    desc = str(i.get("description", "")).strip()
+                    if re.search(r"\b\d+\s*(?:cartons?|boxes?|bags?|packs?|packets?|pieces?|pcs?)\b|\b\d+\s+(?:kg|kilo|litre|litres|liter|liters)\b", desc, re.IGNORECASE):
+                        return desc
+                    qty = i.get("requested_quantity")
+                    unit = i.get("unit") or ""
+                    return f"{desc} {qty} {unit}".strip() if qty is not None else desc
+                fixture_text = metadata.get("transcript") or "\n".join(
+                    _row_line(i) for i in args.get("manual_items", []))
                 transcript_obj = OfflineTranscript(fixture_text,
                                                    metadata.get("language", "en")).to_result()
                 text = transcript_obj.text
@@ -165,9 +226,14 @@ class ToolRegistry:
             elif metadata.get("rows") or args.get("manual_items"):
                 fixture_rows = metadata.get("rows") or args.get("manual_items", [])
                 extraction = OfflineRows(fixture_rows, metadata.get("language", "en")).to_result()
-                text = " ".join(
-                    str(r.get("description", "")) + " " + str(r.get("requested_quantity", "")) +
-                    " " + str(r.get("unit", "")) for r in fixture_rows)
+                def _img_line(r):
+                    desc = str(r.get("description", "")).strip()
+                    if re.search(r"\b\d+\s*(?:cartons?|boxes?|bags?|packs?|packets?|pieces?|pcs?)\b|\b\d+\s+(?:kg|kilo|litre|litres|liter|liters)\b", desc, re.IGNORECASE):
+                        return desc
+                    qty = r.get("requested_quantity")
+                    unit = r.get("unit") or ""
+                    return f"{desc} {qty} {unit}".strip() if qty is not None else desc
+                text = "\n".join(_img_line(r) for r in fixture_rows)
             else:
                 return {"status": "BLOCKED", "reason": "MANUAL_ENTRY_REQUIRED",
                         "items": [], "fields": [], "processing_status": "CLARIFICATION_REQUIRED",
@@ -247,5 +313,73 @@ class ToolRegistry:
         return {"status": "OK", "transaction": self.ctx["gateway"].get_mock_transaction(args["order_id"])}
 
     def _receipt(self, args):
-        self.ctx["gateway"].write_outbox(args["envelope"])
-        return {"status": "OK", "receipt": {"order_id": args["envelope"]["order_id"], "mode": "MOCK"}}
+        if "envelope" in args:
+            raise PermissionError(
+                "direct unguarded outbox envelope rejected; receipt generation requires canonical order_id"
+            )
+        order_id = str(args.get("order_id") or "").strip()
+        if not order_id:
+            raise PermissionError("order_id is required to generate an order receipt")
+        gateway = self.ctx.get("gateway")
+        adapter = self.ctx.get("adapter")
+        if gateway is None or adapter is None:
+            raise PermissionError("gateway and guard adapter required for receipt dispatch")
+        order = gateway.get_order(order_id)
+        lc_state = (order.get("lifecycle") or {}).get("state")
+        if lc_state not in ("APPROVED", "GUARDED", "EXECUTED_MOCK", "COMPLETED"):
+            raise PermissionError("order lifecycle state not authorized for receipt: " + str(lc_state))
+        if order.get("decision") not in ("HUMAN_APPROVAL_REQUIRED", "PARTIAL_FULFILMENT", "ACCEPT"):
+            raise PermissionError("order decision not authorized for receipt: " + str(order.get("decision")))
+        recipient = order.get("customer_id")
+        if not recipient:
+            raise PermissionError("validated customer recipient required")
+        if args.get("recipient") and args.get("recipient") != recipient:
+            raise PermissionError("recipient mismatch against canonical order")
+
+        with gateway.db.connect() as conn:
+            existing_outbox = conn.execute(
+                "SELECT message_id, order_id, guard_id FROM outbox WHERE order_id=? ORDER BY created_at LIMIT 1",
+                (order_id,),
+            ).fetchone()
+        if existing_outbox:
+            return {"status": "OK", "idempotent": True,
+                    "receipt": {"order_id": order_id, "message_id": existing_outbox["message_id"],
+                                "guard_id": existing_outbox["guard_id"], "mode": "MOCK", "simulated": True}}
+
+        from packages.messaging import ReceiptStore, guarded_send
+        items = order.get("items") or []
+        first = items[0] if items else {}
+        price = first.get("price") or {}
+        values = {
+            "order_id": order_id,
+            "sku": first.get("sku", ""),
+            "quantity": first.get("requested_quantity", 0),
+            "unit": first.get("unit", "pack"),
+            "price": price.get("display", "") if isinstance(price, dict) else "",
+        }
+        lang = order.get("language", "en")
+        reply_text = render_reply(decision=order["decision"], language=lang, values=values)
+        channel = (order.get("source_references") or [{}])[0].get("format", "text")
+        store = ReceiptStore(gateway.db)
+        guarded = prepare_outbound(
+            text=reply_text,
+            recipient=recipient,
+            channel=channel,
+            order_id=order_id,
+            order_version="receipt",
+            language=lang,
+            canonical_values=values,
+            adapter=adapter,
+            receipt_store=store,
+        )
+        sent = guarded_send(
+            guarded,
+            sender=MockMessaging(),
+            gateway=gateway,
+            receipt_store=store,
+            allow_test_sends=(adapter.mode == ExecutionMode.OFFLINE_TEST),
+        )
+        gateway.audit(make_event(order_id, "agent", "generate_order_receipt",
+                                 {"order_id": order_id}, {"message_id": sent["message_id"], "simulated": True}),
+                      tool="generate_order_receipt")
+        return {"status": "OK", "receipt": {**sent, "order_id": order_id, "simulated": True}}

@@ -9,4 +9,11 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;pad
 .badge{background:#10b981;padding:.2rem .6rem;border-radius:99px;color:#062e22;font-size:.8rem}
 .banner{background:#fff3cd;color:#7a4b00;border:1px solid #ffd970;padding:.6rem 2rem;font-weight:600}
 details{margin:.6rem 0}summary{cursor:pointer;font-weight:600}
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}
+.counter{background:#eef2ff;border-radius:6px;padding:.6rem;display:flex;flex-direction:column}
+.counter strong{font-size:1.4rem;color:#1e40af}.counter span{font-size:.8rem}
+.scenario{margin:.25rem;background:#0f766e}.stage{padding:.3rem .5rem;border-left:3px solid #9ca3af;margin:.2rem 0;font-size:.9rem}
+.stage.done{border-color:#10b981}.stage.blocked{border-color:#ef4444}.stage.pending{border-color:#f59e0b}
+.stage.current{border-color:#2563eb;background:#eff6ff}
+button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:900px){main{grid-template-columns:1fr}}

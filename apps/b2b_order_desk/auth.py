@@ -1,6 +1,7 @@
 """Minimal local operator authentication and session handling."""
 from __future__ import annotations
 
+import hashlib
 import hmac
 import os
 import secrets
@@ -22,6 +23,13 @@ class Session:
     session_id: str
     role: str
     expires_at: float
+    actor_id: str
+
+
+def _derive_actor_id(role: str, token: str) -> str:
+    """Create a non-secret pseudonymous actor ID distinct from Bearer tokens and credentials."""
+    digest = hashlib.sha256(f"{role}:{token}".encode("utf-8")).hexdigest()[:8]
+    return f"local-{role}-{digest}"
 
 
 class AuthManager:
@@ -46,6 +54,16 @@ class AuthManager:
             return "viewer"
         return None
 
+    def redact(self, text: str) -> str:
+        out = str(text or "")
+        for sid in list(self._sessions.keys()):
+            if sid and sid in out:
+                out = out.replace(sid, "[REDACTED_SESSION]")
+        for secret_val in (self.operator_token, self.viewer_token):
+            if secret_val and len(secret_val) >= 8 and secret_val in out:
+                out = out.replace(secret_val, "[REDACTED_TOKEN]")
+        return out
+
     def login(self, token: str, client: str) -> Session:
         with self._lock:
             now = time.monotonic()
@@ -57,7 +75,8 @@ class AuthManager:
                 self._failures[client] = recent + [now]
                 raise AuthError("INVALID_CREDENTIALS")
             self._failures.pop(client, None)
-            session = Session(secrets.token_urlsafe(32), role, time.monotonic() + SESSION_TTL_S)
+            session = Session(secrets.token_urlsafe(32), role, time.monotonic() + SESSION_TTL_S,
+                              _derive_actor_id(role, token))
             self._sessions[session.session_id] = session
             return session
 

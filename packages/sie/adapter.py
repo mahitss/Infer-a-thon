@@ -1,6 +1,7 @@
 """Provider-neutral SIE adapter with strict, explicit execution modes."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import urllib.error
@@ -21,7 +22,8 @@ class SIEAdapter:
     - OFFLINE_TEST: local synthetic simulation only; never production-authoritative.
     """
 
-    def __init__(self, mode: ExecutionMode | str | None = None):
+    def __init__(self, mode: ExecutionMode | str | None = None, transport=None,
+                 api_key: str | None = None):
         if mode is None:
             mode = resolve_mode()
         if isinstance(mode, str):
@@ -32,12 +34,21 @@ class SIEAdapter:
         self.mode = mode
         self.model = LIVE_MODEL
         self.endpoint = LIVE_ENDPOINT
-        self.api_key_present = bool(os.environ.get("SIE_API_KEY", "").strip())
+        # transport is injectable for deterministic contract tests; production
+        # always uses urllib with the documented endpoint and timeout.
+        self.transport = transport
+        self._api_key_override = api_key
+        self.api_key_present = bool(self._effective_key())
         self.validate_startup()
+
+    def _effective_key(self) -> str:
+        if self._api_key_override is not None:
+            return self._api_key_override
+        return os.environ.get("SIE_API_KEY", "")
 
     def validate_startup(self) -> None:
         if self.mode == ExecutionMode.LIVE:
-            validate_live_config(os.environ.get("SIE_API_KEY"), self.model, self.endpoint)
+            validate_live_config(self._effective_key(), self.model, self.endpoint)
 
     @property
     def is_live(self) -> bool:
@@ -52,7 +63,8 @@ class SIEAdapter:
                    "max_completion_tokens": MAX_COMPLETION_TOKENS,
                    "temperature": 0}
         if self.mode == ExecutionMode.OFFLINE_TEST:
-            body = {"id": "stub-" + str(abs(hash(message)) % 100000), "model": self.model,
+            msg_digest = hashlib.sha256(message.encode("utf-8")).hexdigest()[:8]
+            body = {"id": "stub-" + msg_digest, "model": self.model,
                     "choices": [{"message": {"role": "assistant", "content":
                                              "Safety: Safe\nCategories: None"},
                                  "finish_reason": "stop"}],
@@ -64,14 +76,17 @@ class SIEAdapter:
 
         # LIVE mode: one attempt, no fallback, no retry.
         self.validate_startup()
-        key = os.environ.get("SIE_API_KEY", "")
+        key = self._effective_key()
         req = urllib.request.Request(
             self.endpoint, data=json.dumps(request).encode("utf-8"), method="POST",
             headers={"Authorization": "Bearer " + key,
                      "Content-Type": "application/json", "Accept": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
+            if self.transport is not None:
+                body = json.loads(self.transport(req, TIMEOUT_S))
+            else:
+                with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             try:
                 body = json.loads(exc.read().decode("utf-8"))

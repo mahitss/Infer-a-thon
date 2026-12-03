@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS evidence_asset (
 );
 CREATE TABLE IF NOT EXISTS orders (
   order_id TEXT PRIMARY KEY, customer_id TEXT, language TEXT, decision TEXT,
-  transaction_status TEXT, canonical_json TEXT, created_at TEXT
+  transaction_status TEXT, lifecycle_state TEXT NOT NULL DEFAULT 'RECEIVED',
+  canonical_json TEXT, created_at TEXT
 );
 CREATE TABLE IF NOT EXISTS order_version (
   version_id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT, digest TEXT, created_at TEXT
@@ -28,7 +29,15 @@ CREATE TABLE IF NOT EXISTS agent_run (
   run_id TEXT PRIMARY KEY, order_id TEXT, status TEXT, trace_json TEXT, created_at TEXT
 );
 CREATE TABLE IF NOT EXISTS mock_transaction (
-  txn_id TEXT PRIMARY KEY, order_id TEXT, idempotency_key TEXT UNIQUE, receipt_json TEXT, created_at TEXT
+  txn_id TEXT PRIMARY KEY, order_id TEXT UNIQUE, idempotency_key TEXT UNIQUE,
+  order_hash TEXT, receipt_json TEXT, created_at TEXT
+);
+CREATE TABLE IF NOT EXISTS idempotency_ledger (
+  idempotency_key TEXT PRIMARY KEY,
+  order_id TEXT NOT NULL,
+  order_hash TEXT NOT NULL,
+  txn_id TEXT NOT NULL,
+  created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS audit_event (
   event_id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT, actor TEXT, action TEXT,

@@ -1,16 +1,27 @@
 # Setup and reproducible run
 
-Requires Python 3.12+ (tested on 3.13). No third-party packages.
+Requires Python 3.12+ (tested on 3.13.5). No third-party packages.
 
 ```
-git checkout feat/agentic-b2b-order-desk
+git checkout fix/order-desk-m0027.1-integrity-remediation
 python -m unittest discover -s tests -v
 python evaluation/run_evaluation.py
 python evaluation/demo/run_demo.py
 python evaluation/run_multimodal_evaluation.py
-python evaluation/run_e2e_workflow.py           # five-case end-to-end workflow
+python evaluation/run_e2e_workflow.py           # isolated temp workspace by default
 python -m apps.b2b_order_desk.server           # http://127.0.0.1:8765
 ```
+
+All evaluation commands write outputs to temporary directories by default (pass `--output <file.json>` or set `ORDER_DESK_E2E_DIR` to store results elsewhere) so source checkouts remain clean.
+
+### Environment Variables
+- `ORDER_DESK_OPERATOR_TOKEN` (required for protected mutating routes, >= 32 chars, no built-in default)
+- `ORDER_DESK_VIEWER_TOKEN` (optional read-only viewer token)
+- `ORDER_DESK_ALLOWED_ORIGIN` (defaults to `http://<host>:<port>`)
+- `ORDER_DESK_DB` / `ORDER_DESK_EVIDENCE` (default to `var/order_desk.sqlite3` and `var/evidence/`)
+- `ORDER_DESK_E2E_DIR` (optional isolated directory for `run_e2e_workflow.py`)
+- `ORDER_DESK_LOG` (`1` enables HTTP request stderr logging; off by default)
+- `SIE_MODE` (`OFFLINE_TEST` default; `LIVE` requires `SIE_LIVE_ENABLED=1` and valid `SIE_API_KEY`)
 
 The default is `SIE_MODE=OFFLINE_TEST`. Guard results are `TEST_ONLY_PASS`
 with `authoritative: false`; messages are queued to a mock outbox and are
