@@ -12,16 +12,16 @@ from packages.sie import MultimodalSIEAdapter
 from packages.storage import Database, ToolGateway
 
 ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = Path(os.environ.get("ORDER_DESK_DB", str(ROOT / "var" / "order_desk.sqlite3")))
-EVIDENCE_ROOT = Path(os.environ.get("ORDER_DESK_EVIDENCE", str(ROOT / "var" / "evidence")))
 SCHEMA_PATH = ROOT / "schemas" / "order_transaction_v1.schema.json"
 
 
 def build_context() -> dict:
-    db = Database(DB_PATH)
+    db_path = Path(os.environ.get("ORDER_DESK_DB", str(ROOT / "var" / "order_desk.sqlite3")))
+    evidence_root = Path(os.environ.get("ORDER_DESK_EVIDENCE", str(ROOT / "var" / "evidence")))
+    db = Database(db_path)
     db.initialize()
     gateway = ToolGateway(db)
-    store = EvidenceStore(EVIDENCE_ROOT)
+    store = EvidenceStore(evidence_root)
     adapter = MultimodalSIEAdapter()
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8")) if SCHEMA_PATH.exists() else {}
     receipts = ReceiptStore(db)

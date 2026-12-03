@@ -9,19 +9,53 @@ from .models import ExtractionBundle, ExtractedField
 
 MAX_BYTES = 16 * 1024 * 1024
 MAX_PAGES = 20
+MAX_DECOMPRESSED_STREAM_BYTES = 1 * 1024 * 1024
+MAX_TOTAL_DECOMPRESSED_BYTES = 2 * 1024 * 1024
+MAX_EXPANSION_RATIO = 100
+CHUNK_SIZE = 16384
 
 
 class PdfExtractionError(ValueError):
     pass
 
 
+def _bounded_decompress(data: bytes, remaining_budget: int) -> bytes:
+    """Streaming bounded zlib decompression protecting against decompression bombs."""
+    decomp = zlib.decompressobj()
+    out = bytearray()
+    stream_limit = min(MAX_DECOMPRESSED_STREAM_BYTES, remaining_budget)
+    ratio_limit = max(65536, len(data) * MAX_EXPANSION_RATIO)
+    cap = min(stream_limit, ratio_limit)
+    for idx in range(0, len(data), CHUNK_SIZE):
+        chunk = decomp.decompress(data[idx: idx + CHUNK_SIZE], max_length=max(1, cap - len(out) + 1))
+        out.extend(chunk)
+        if len(out) > cap or decomp.unconsumed_tail:
+            raise PdfExtractionError("PDF stream exceeds bounded decompression limits")
+    while not decomp.eof:
+        tail = decomp.flush(max(1, cap - len(out) + 1))
+        if not tail:
+            break
+        out.extend(tail)
+        if len(out) > cap:
+            raise PdfExtractionError("PDF stream exceeds bounded decompression limits")
+    return bytes(out)
+
+
 def _streams(content: bytes):
+    total_inflated = 0
     for match in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", content, re.DOTALL):
         data = match.group(1)
-        try:
-            data = zlib.decompress(data)
-        except zlib.error:
-            pass
+        if len(data) >= 2 and data[0] == 0x78 and (data[0] * 256 + data[1]) % 31 == 0:
+            try:
+                data = _bounded_decompress(data, MAX_TOTAL_DECOMPRESSED_BYTES - total_inflated)
+            except zlib.error:
+                pass
+        else:
+            if len(data) > MAX_DECOMPRESSED_STREAM_BYTES:
+                raise PdfExtractionError("PDF stream exceeds size limit")
+        total_inflated += len(data)
+        if total_inflated > MAX_TOTAL_DECOMPRESSED_BYTES:
+            raise PdfExtractionError("total decompressed PDF content exceeds limit")
         yield data
 
 

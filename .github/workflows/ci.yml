@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [feat/agentic-b2b-order-desk]
+    branches: [feat/agentic-b2b-order-desk, fix/order-desk-m0027.1-integrity-remediation]
   pull_request:
 
 jobs:
@@ -13,21 +13,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Unit and integration tests
+      - name: Static syntax compilation check
+        run: python -m compileall -q apps packages evaluation tests
+      - name: Full unit, security, lifecycle, concurrency and regression suites
         run: python -m unittest discover -s tests -v
-      - name: Guard security regression suite
-        run: python -m unittest tests.test_guard_security -v
-      - name: API authorization regression suite
-        run: python -m unittest tests.test_api_auth -v
-      - name: Guard receipt replay regression suite
-        run: python -m unittest tests.test_receipt_replay -v
-      - name: Integrated workflow regression suite
-        run: python -m unittest tests.test_workflow -v
-      - name: End-to-end five-case workflow
+      - name: Unsafe DOM rendering & secret literal static gate
+        run: python -c "import pathlib, re, sys; static=pathlib.Path('apps/b2b_order_desk/static'); bad=[p.name for p in static.glob('*') if p.is_file() and re.search(r'innerHTML|outerHTML|insertAdjacentHTML|document\\.write', p.read_text('utf-8'))]; print('unsafe DOM:', bad); sys.exit(1 if bad else 0)"
+      - name: End-to-end five-case workflow (isolated workspace)
         run: python evaluation/run_e2e_workflow.py
-      - name: Offline evaluation
+      - name: Offline 54-scenario evaluation (isolated output)
         run: python evaluation/run_evaluation.py
-      - name: Five-case demo
+      - name: Five-case demo replay (isolated output)
         run: python evaluation/demo/run_demo.py
-      - name: Offline multimodal benchmark
+      - name: Offline 30-scenario multimodal benchmark (honest field metrics, isolated output)
         run: python evaluation/run_multimodal_evaluation.py
+      - name: Verify evaluation scripts leave source repo clean
+        run: git status --short && git diff --check

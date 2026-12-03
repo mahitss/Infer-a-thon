@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime, timezone
+from typing import Optional
 
-from packages.domain.approvals import order_hash
+from packages.domain.approvals import order_hash, validate_approval_record
+from packages.domain.lifecycle import is_terminal
 from packages.messaging.guard_receipt import GuardedMessage, GuardReceiptError, verify_guard_receipt
 from packages.sie.modes import ExecutionMode
 
@@ -13,25 +15,37 @@ class MockOrderAPI:
     SIMULATED = True
 
     def execute(self, *, order: dict, approval: dict, idempotency_key: str,
-                gateway, guard_decision: str, allow_test_decision: bool = False) -> dict:
+                gateway, guard_decision: str, allow_test_decision: bool = False,
+                now_dt: Optional[datetime] = None,
+                expected_epoch: Optional[str] = None) -> dict:
         if guard_decision == "PASS":
             pass
         elif guard_decision == "TEST_ONLY_PASS" and allow_test_decision:
             pass
         else:
             raise PermissionError("authoritative guard PASS required")
-        approval_id = approval.get("approval_id")
+        if not isinstance(idempotency_key, str) or not idempotency_key.strip():
+            raise ValueError("idempotency_key must be a non-empty string")
+        lc = order.get("lifecycle")
+        if isinstance(lc, dict) and lc.get("state") in ("FAILED", "REJECTED"):
+            raise PermissionError("cannot execute order in terminal state: " + str(lc.get("state")))
+        approval_id = (approval or {}).get("approval_id")
         if not approval_id:
             raise PermissionError("valid approval required")
         recorded = gateway.read_approval(approval_id)
-        if recorded["status"] != "APPROVED" or recorded["order_hash"] != order_hash(order):
-            raise PermissionError("valid approval required")
-        existing = gateway.find_mock_transaction_by_key(idempotency_key)
-        if existing:
-            return existing
+        eff_epoch = expected_epoch if expected_epoch is not None else getattr(gateway, "expected_approval_epoch", None)
+        validate_approval_record(recorded, order, now_dt=now_dt, expected_epoch=eff_epoch)
+        req_hash = order_hash(order)
+        existing_key = gateway.find_mock_transaction_by_key(idempotency_key)
+        if existing_key:
+            if existing_key.get("order_id") != order["order_id"]:
+                raise PermissionError("idempotency_key conflict: bound to a different order")
+            if existing_key.get("order_hash") and existing_key.get("order_hash") != req_hash:
+                raise PermissionError("idempotency_key conflict: payload mismatch")
+            return existing_key
         txn = {"txn_id": "txn-" + uuid.uuid4().hex[:10], "order_id": order["order_id"],
                "idempotency_key": idempotency_key, "status": "EXECUTED_MOCK",
-               "order_hash": order_hash(order), "approval_id": approval_id,
+               "order_hash": req_hash, "approval_id": approval_id,
                "mode": "MOCK", "created_at": datetime.now(timezone.utc).isoformat(),
                "fixture_marker": "SYNTHETIC_TEST_DATA"}
         once = getattr(gateway, "write_mock_transaction_once", None)

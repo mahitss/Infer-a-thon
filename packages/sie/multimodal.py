@@ -9,8 +9,10 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 from .adapter import SIEAdapter
 from .modes import ExecutionMode
@@ -66,11 +68,12 @@ class MultimodalSIEAdapter(SIEAdapter):
                     "status": "MANUAL_TRANSCRIPT_REQUIRED"}
         if len(content) > MAX_AUDIO_BYTES:
             return {"_error": True, "_code": "PAYLOAD_TOO_LARGE"}
+        safe_filename = re.sub(r"[^A-Za-z0-9_.-]", "_", Path(filename or "audio.wav").name)[:120] or "audio.wav"
         boundary = "----orderdeskboundary"
         field = ("--" + boundary + "\r\n"
                  'Content-Disposition: form-data; name="model"\r\n\r\n' + AUDIO_MODEL + "\r\n"
                  "--" + boundary + "\r\n"
-                 'Content-Disposition: form-data; name="file"; filename="' + filename + '"\r\n'
+                 'Content-Disposition: form-data; name="file"; filename="' + safe_filename + '"\r\n'
                  "Content-Type: application/octet-stream\r\n\r\n")
         body = field.encode() + content + ("\r\n--" + boundary + "--\r\n").encode()
         req = urllib.request.Request(

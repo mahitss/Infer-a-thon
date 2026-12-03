@@ -35,13 +35,16 @@ def extract_from_text(text: str, source_ref: str, catalogue: Catalogue = None) -
     for row in sorted(catalogue.rows, key=lambda r: max(len(a) for a in r.aliases), reverse=True):
         for alias in sorted(row.aliases, key=len, reverse=True):
             na = normalize(alias)
-            pos = normalized.find(na)
-            if pos < 0:
+            if not na:
                 continue
+            m_alias = re.search(rf"(?<!\w){re.escape(na)}(?!\w)", normalized)
+            if not m_alias:
+                continue
+            pos = m_alias.start()
             if any(abs(pos - u) < len(na) for u in used):
                 continue
             used.append(pos)
-            window = text[max(0, pos - 40): pos + len(na) + 40]
+            window = normalized[max(0, pos - 40): pos + len(na) + 40]
             qmatch = QTY_RE.search(window)
             quantity = int(qmatch.group(1)) if qmatch else 1
             items.append({

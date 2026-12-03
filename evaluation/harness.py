@@ -74,6 +74,15 @@ def run_scenarios(scenarios: list, gold: dict, workspace: Path = None) -> dict:
             "reply_language": order["language"],
             "approval_required": order["approval_requirement"]["required"],
             "clarifications": order["clarification_requirements"],
+            "extracted_field_names": sorted({
+                f.get("name") for f in (order.get("extraction") or {}).get("fields", [])
+                if f.get("name")
+            }),
+            "extracted_items": [
+                {"sku": i.get("sku"), "requested_quantity": i.get("requested_quantity"),
+                 "effective_quantity": i.get("effective_quantity"), "unit": i.get("unit")}
+                for i in order.get("items", [])
+            ],
             "passed": (order["decision"] == target["expected_decision"]
                        and order["guard_result"].get("decision") == "TEST_ONLY_PASS"
                        and order["language"] == target.get("expected_language", scenario["language"])),

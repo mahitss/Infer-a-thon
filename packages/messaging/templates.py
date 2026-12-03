@@ -10,7 +10,7 @@ TEMPLATES = {
         "hinglish": "Confirm: {sku}, {quantity} {unit} rate {price}. Order {order_id} approval ke liye pending hai.",
     },
     "PARTIAL_FULFILMENT": {
-        "en": "Partial confirmation for {sku}: {quantity} {unit}. Remaining items are on hold.",
+        "en": "Partial confirmation for {sku}: {quantity} {unit} at {price}. Remaining items are on hold.",
         "hi": "आंशिक पुष्टि: {sku}, {quantity} {unit}, दर {price}। शेष वस्तुएँ रोक में हैं।",
         "hinglish": "Partial confirm {sku} {quantity} {unit} rate {price}. Baaki items hold mein hain.",
     },
@@ -50,7 +50,36 @@ def verify_parity(reply: str, canonical_values: dict) -> bool:
         value = canonical_values.get(key)
         if value and str(value) not in reply:
             return False
-    if re.search(r"\b\d+\.\d{2}\b", reply):
+    oid = str(canonical_values.get("order_id") or "")
+    # Enforce exact order_id whenever the reply references an order ID or states an order decision with {order_id}.
+    mentioned_oids = re.findall(r"\b(?:ord|m-ord)-[A-Za-z0-9_-]+\b", reply)
+    if oid and mentioned_oids and any(m != oid for m in mentioned_oids):
+        return False
+    if oid and re.search(r"\bOrder\b|ऑर्डर", reply) and oid not in reply:
+        return False
+
+    scrubbed = reply
+    if oid:
+        scrubbed = scrubbed.replace(oid, "")
+    sku = str(canonical_values.get("sku") or "")
+    if sku:
+        scrubbed = scrubbed.replace(sku, "")
+
+    has_commercial = bool(sku or canonical_values.get("price"))
+    if has_commercial and canonical_values.get("quantity") not in (None, "", 0):
+        qty = str(canonical_values["quantity"])
+        if not re.search(rf"(?<!\d){re.escape(qty)}(?!\d)", scrubbed):
+            return False
+        unit = canonical_values.get("unit")
+        if unit and str(unit).lower() not in reply.lower():
+            return False
+        allowed_nums = {qty}
+        price = str(canonical_values.get("price") or "")
+        allowed_nums.update(re.findall(r"\d+(?:\.\d{1,2})?", price))
+        for tok in re.findall(r"\b\d+(?:\.\d{1,2})?\b", scrubbed):
+            if tok not in allowed_nums:
+                return False
+    if re.search(r"\b\d+\.\d{2}\b", scrubbed):
         if not canonical_values.get("price"):
             return False
     return True

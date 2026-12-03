@@ -3,11 +3,15 @@
 - **Workflow:** A small Indian distributor's order-desk operator turns WhatsApp-style orders — messy text, voice notes, photos and PDF purchase orders in mixed languages — into a checked, approved order without retyping.
 - **Input:** Text, voice notes, photographs and PDFs in English, Hindi and Hinglish, plus a synthetic catalogue, inventory, credit and customer ledger.
 - **Action:** The agent extracts typed fields with provenance, matches references to catalogue entries, abstains when ambiguous, applies deterministic stock/credit rules, requests human approval for money commitments, checks the outgoing message with a Guard model, and submits a mock order with a structured JSON result.
-- **Proof:** Five deterministic offline cases across four input formats and three languages, 82 automated tests, 84 scenario benchmarks, an end-to-end runner with real tool traces, single-use Guard receipts and idempotent mock transactions.
+- **Proof:** Five deterministic offline cases across four input formats and three languages, expanded automated unit/regression/adversarial test suites (`tests/`), 84 scenario benchmarks evaluated in isolated temp sandboxes, bounded agent tool execution, single-use Guard receipts, and atomic mock execution with idempotency isolation.
 
 Superlinked has permission to republish this project as an example.
 
-> **Status (M002.7):** Offline competition prototype, verified end to end. All Guard verdicts in the application are `TEST_ONLY_PASS` (`authoritative: false`), messages are simulated, and transactions are mock. Audio/image/PDF model paths are integrated but not live-validated. The official brief's December 7 submission deadline is used as the planning cutoff.
+> **Status (M002.7.1 — Local Remediation Hardened Prototype):** Offline competition prototype hardened against M002.7 findings on local branch `fix/order-desk-m0027.1-integrity-remediation`.
+> - **Actually working locally:** Deterministic text/clause parsing, negation & price-conflict checks, `units_per_carton` conversion, DISCONTINUED SKU blocking, token-boundary catalogue matching, bounded streaming PDF decompression, file signature verification, authoritative lifecycle state machine, SQLite single-use Guard receipts, cross-order idempotency isolation, atomic order/audit commits, local token UI + CSP headers.
+> - **Mock / Simulated (Non-Authoritative):** All Guard verdicts are `TEST_ONLY_PASS` (`authoritative: false`), outbound messages go only to SQLite `outbox` (`MOCK`), financial executions are SQLite `MockOrderAPI` (`EXECUTED_MOCK`), and `ApprovalService` relies on in-memory session authority (explicitly failing closed on server restart).
+> - **Not Implemented / Unavailable:** Live Whisper ASR, GLM-OCR, Docling, Live SIE Guard (`SIE_MODE=LIVE` fails closed without credentials), multi-principal maker-checker SoD across separate accounts (single operator token limitation), and external ERP/banking integrations.
+> **NOT production-ready:** External pilot and production deployment require real identity/SoD authentication, durable KMS-backed approvals, and validated live multimodal/Guard inference.
 
 ## Quickstart
 

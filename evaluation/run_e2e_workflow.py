@@ -1,10 +1,12 @@
 """Offline end-to-end order desk workflow: five competition cases."""
 from __future__ import annotations
 
+import argparse
 import base64
 import json
 import os
 import sys
+import tempfile
 import threading
 import urllib.error
 import urllib.request
@@ -14,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-WORK = Path(os.environ.get("ORDER_DESK_E2E_DIR", str(ROOT / "var" / "e2e")))
+_DEFAULT_WORK = tempfile.mkdtemp(prefix="order-desk-e2e-")
+WORK = Path(os.environ.get("ORDER_DESK_E2E_DIR", _DEFAULT_WORK))
 WORK.mkdir(parents=True, exist_ok=True)
 os.environ["ORDER_DESK_DB"] = str(WORK / "e2e.sqlite3")
 os.environ["ORDER_DESK_EVIDENCE"] = str(WORK / "evidence")
@@ -61,7 +64,12 @@ CASES = [
 ]
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", default=None, help="Optional JSON output path")
+    args, _ = parser.parse_known_args(argv)
+
+    run_id = "run-" + os.urandom(4).hex()
     Handler.ctx = build_context()
     Handler.auth = AuthManager(operator_token=TOKEN)
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -91,7 +99,9 @@ def main():
         ext = {"text": ".txt", "audio": ".wav", "image": ".png", "pdf": ".pdf"}[fmt]
         body = {"filename": "order" + ext, "content_b64": base64.b64encode(raw).decode(),
                 "channel": fmt, "language": case["language"], "sender_ref": case["sender"],
-                "text": case["text"], "allow_partial": False}
+                "allow_partial": False}
+        if fmt == "text":
+            body["text"] = case["text"]
         if case.get("transcript"): body["transcript"] = case["transcript"]
         if case.get("rows"): body["rows"] = case["rows"]
         status, order = call("/api/v1/orders", body, session)
@@ -112,25 +122,31 @@ def main():
             "expected": case["expected"], "actual": order.get("decision"),
             "passed": order.get("decision") == case["expected"],
             "processing_status": order.get("processing_status"),
-            "lifecycle_state": order.get("lifecycle", {}).get("state"),
+            "lifecycle_state": (txn or order).get("lifecycle", {}).get("state"),
             "guard_decision": order.get("guard_result", {}).get("decision"),
             "guard_authoritative": order.get("guard_result", {}).get("authoritative"),
+            "guard_receipt_state": (txn or {}).get("guard_receipt_state", "ISSUED"),
             "receipt_id": order.get("guard_result", {}).get("guard_id"),
             "tool_calls": len(trace.get("trace", [])),
             "transaction_id": (txn or {}).get("mock_transaction", {}).get("txn_id"),
+            "repeat_execution_status": repeated_status,
+            "repeat_execution_blocked": (repeated_status == 409) if txn else None,
             "idempotent_repeat_same_txn": (repeated or {}).get("mock_transaction", {}).get("txn_id") == (txn or {}).get("mock_transaction", {}).get("txn_id") if txn else None,
         })
     server.shutdown()
-    out = ROOT / "evaluation" / "results" / "e2e_workflow_report.json"
-    out.parent.mkdir(exist_ok=True)
-    report = {"date": "2026-12-03", "mode": "OFFLINE_TEST", "external_calls": 0,
-              "credits_used_usd": 0, "results": results,
+    if args.output:
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        out = WORK / "e2e_workflow_report.json"
+    report = {"run_id": run_id, "mode": "OFFLINE_TEST", "external_calls": 0,
+              "credits_used_usd": 0, "workspace": str(WORK), "results": results,
               "passed": sum(1 for r in results if r["passed"]), "total": len(results),
-              "note": "Simulated Guard and mock messaging only; no live SIE inference or customer send."}
+              "note": "Isolated temporary workspace run. Simulated Guard and mock messaging only; no live SIE inference or customer send."}
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for r in results:
         print(r["case_id"], r["format"], r["language"], r["actual"], "PASS" if r["passed"] else "FAIL")
-    print("passed:", report["passed"], "/", report["total"])
+    print("passed:", report["passed"], "/", report["total"], "report:", str(out))
 
 
 if __name__ == "__main__":

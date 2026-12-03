@@ -62,6 +62,25 @@ class EvidenceStore:
                                        "fixture_marker": (metadata or {}).get("fixture_marker", "SYNTHETIC_TEST_DATA"),
                                        **(metadata or {})})
 
+    def save_derived(self, *, parent_evidence_id: str, parent_sha256: str,
+                     text: str, derivation: str, claimed_language: str = "en") -> EvidenceAsset:
+        """Persist extracted/transcribed derived text as separate evidence linked to source bytes."""
+        raw_bytes = (text or "").encode("utf-8")
+        evidence_id = "evd-" + uuid.uuid4().hex[:10]
+        digest = hashlib.sha256(raw_bytes).hexdigest()
+        storage_key = f"{evidence_id}-{derivation}.txt"
+        path = self.root / storage_key
+        path.write_bytes(raw_bytes)
+        return EvidenceAsset(
+            evidence_id=evidence_id, sha256=digest, mime="text/plain; charset=utf-8",
+            format="derived_text", channel="derived", storage_key=storage_key,
+            size_bytes=len(raw_bytes),
+            acquired_at=datetime.now(timezone.utc).isoformat(),
+            metadata={"parent_evidence_id": parent_evidence_id, "parent_sha256": parent_sha256,
+                      "derivation": derivation, "claimed_language": claimed_language,
+                      "fixture_marker": "SYNTHETIC_TEST_DATA"},
+        )
+
     def read(self, asset) -> bytes:
         key = asset.storage_key if hasattr(asset, "storage_key") else asset["storage_key"]
         path = self.root / key
